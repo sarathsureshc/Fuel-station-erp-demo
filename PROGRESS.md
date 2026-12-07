@@ -60,6 +60,8 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-07 | Docs + review | USER_GUIDE.md (what, why, who, how for every screen; routines; demo script; FAQ; glossary). Review: 32 routes × 5 roles error-free, E2E flow passes |
 | 2026-12-07 | Rule fixes | No component imports `db` (fuelChip/tankGauge/docShell take records; form refs via `setRefSource`; resource engine and search moved to `js/modules/shared/`); ~60 static inline styles replaced by token-based utilities in base.css; seed POS sales split into `seed/pos-sales.js`; SCHEMA_VERSION 2 with `db.migrate()` (cashTolerance), also run on backup import; roster no longer prints "null" when a week has no issues |
 | 2026-12-07 | Docs | Illustrated user manual: docs/manual (HTML + 35 screenshots), printed to docs/FuelDesk-User-Manual.pdf (31 pages, A4); fixed near-invisible title on the time clock kiosk |
+| 2026-12-07 | Docs | Manual appendix C: demo sign-in PINs and all 12 employee time clock PINs (now 33 pages) |
+| 2026-12-07 | Localisation | Indian rupees: ₹ symbol, en-IN grouping, lakh/crore compact figures, amounts in words in rupees and paise; demo data rescaled to rupee prices and salaries; schema 3 reseeds old dollar demo data once; POS amount sales now charge exactly the amount typed; manual screenshots retaken |
 
 ## Known limitations (acceptable for a demo)
 - Hourly sales charts count POS receipts only; cash fuel without a receipt is only known from meter readings.

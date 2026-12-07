@@ -1,6 +1,9 @@
 // Pure business formulas. No side effects, no DOM, no storage.
 export const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 export const round3 = (n) => Math.round((Number(n) + Number.EPSILON) * 1000) / 1000;
+// Litres for a preset amount. At ~₹95/L one 0.001 L step is ₹0.09, so 3 decimals cannot
+// reproduce every paisa; 6 decimals keep litres × price equal to the amount the customer asked for.
+export const litresForAmount = (amount, price) => (price > 0 ? Math.round((amount / price) * 1e6) / 1e6 : 0);
 export const sumBy = (rows, fn) => round2(rows.reduce((s, r) => s + (Number(fn(r)) || 0), 0));
 export const groupBy = (rows, fn) => rows.reduce((acc, r) => {
   const k = fn(r);

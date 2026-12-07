@@ -24,9 +24,9 @@
     <p>A practical guide for owners, managers, cashiers, accountants and forecourt staff. From the first dip at 05:55 to closing the day.</p>
   </div>
   <div class="board">
-    <span><i style="background:#16A34A"></i>Unleaded 91 <b>$1.62</b></span>
-    <span><i style="background:#DC2626"></i>Premium 95 <b>$1.84</b></span>
-    <span><i style="background:#CA8A04"></i>Diesel <b>$1.71</b></span>
+    <span><i style="background:#16A34A"></i>Unleaded 91 <b>₹94.72</b></span>
+    <span><i style="background:#DC2626"></i>Premium 95 <b>₹101.85</b></span>
+    <span><i style="background:#CA8A04"></i>Diesel <b>₹87.62</b></span>
   </div>
   <img class="cover-shot" src="img/dashboard.jpg" alt="The FuelDesk dashboard">
 </div>
@@ -51,11 +51,12 @@
   <nav class="toc" style="margin-top:6mm">
     <a href="#help"><span class="n">A</span><span><span class="t">When something looks wrong</span><span class="d">Common questions and quick fixes.</span></span></a>
     <a href="#words"><span class="n">B</span><span><span class="t">Words you will see</span><span class="d">Fuel station and FuelDesk terms explained.</span></span></a>
+    <a href="#pins"><span class="n">C</span><span><span class="t">Demo people and PINs</span><span class="d">Sign-in PINs and every employee's time clock PIN.</span></span></a>
   </nav>
   <div class="how-to-read">
     <div><h4>Read your chapters</h4>Each chapter opens with who uses it. Cashiers need chapters 1 to 4. Managers will use most of the book.</div>
     <div><h4>Follow the numbers</h4>Numbered steps are done in that order. Button names are printed in <span class="ui">bold</span>, exactly as they appear on screen.</div>
-    <div><h4>Keep the back page</h4>The last page is a quick reference: sign-in PINs, keyboard shortcuts and the daily checklist.</div>
+    <div><h4>Keep the back page</h4>The last page is a quick reference: sign-in PINs, keyboard shortcuts and the daily checklist. Every demo PIN is in appendix C.</div>
   </div>
 </section>
 
@@ -171,7 +172,7 @@
   <figure><img src="img/pos-sale.jpg" alt="Point of sale with a fuel sale entered"><figcaption><b>3.1</b> Nozzles are grouped by dispenser, with the attendant's name on each. The coloured edge shows the fuel.</figcaption></figure>
   <ol class="steps">
     <li><b>Tap the nozzle</b> the customer is filling from, for example <i>D2, Nozzle 1, Unleaded 91</i>.</li>
-    <li><b>Choose Amount or Litres</b> and type the figure on the keypad. The other value is worked out for you. The buttons <span class="ui">$10</span>, <span class="ui">$20</span>, <span class="ui">$50</span> and <span class="ui">$100</span> fill in common amounts.</li>
+    <li><b>Choose Amount or Litres</b> and type the figure on the keypad. The other value is worked out for you. The buttons <span class="ui">₹100</span>, <span class="ui">₹500</span>, <span class="ui">₹1,000</span> and <span class="ui">₹2,000</span> fill in common amounts. An amount sale charges exactly the figure typed.</li>
     <li><b>Choose the payment</b> under the keypad: <span class="ui">Cash</span>, <span class="ui">Card</span>, <span class="ui">Mobile</span> or <span class="ui">Fleet / Credit</span>.</li>
     <li>Press <span class="ui">Charge</span>. When the sale is complete, choose <span class="ui">Print receipt</span> or <span class="ui">New sale</span>.</li>
   </ol>
@@ -244,7 +245,7 @@
     <li>Check the meter readings and each person's cash result.</li>
     <li>Press <span class="ui">Approve shift</span> and confirm.</li>
   </ol>
-  <div class="note"><h4>Small differences are normal</h4><p>A cash result within the <b>cash tolerance</b> (normally $20) is shown as a plain figure. Beyond it, the person is marked <b>Short</b> or <b>Excess</b> and the dashboard raises an alert. Approved shortages can be deducted in payroll, depending on the station's settings.</p></div>
+  <div class="note"><h4>Small differences are normal</h4><p>A cash result within the <b>cash tolerance</b> (normally ₹200) is shown as a plain figure. Beyond it, the person is marked <b>Short</b> or <b>Excess</b> and the dashboard raises an alert. Approved shortages can be deducted in payroll, depending on the station's settings.</p></div>
   <figure class="short"><img src="img/shift-approve.jpg" alt="A shift awaiting approval"><figcaption><b>4.3</b> The shift report. <span class="ui">Print report</span> gives a one-page summary for the file.</figcaption></figure>
 </section>
 
@@ -383,7 +384,7 @@
     <div>
       <p>A full-screen kiosk for a tablet at the station. It does not need anyone signed in. Open it from the sign-in screen with <span class="ui">Staff time clock</span>.</p>
       <ol class="steps">
-        <li>Type your own <b>4-digit PIN</b>.</li>
+        <li>Type your own <b>4-digit PIN</b>. The demo PINs are listed in <a href="#pins">appendix C</a>.</li>
         <li>Check your name, today's shift and your post.</li>
         <li>Press <span class="ui">Clock in</span>, <span class="ui">Start break</span>, <span class="ui">End break</span> or <span class="ui">Clock out</span>.</li>
       </ol>
@@ -531,7 +532,7 @@
   <table>
     <thead><tr><th style="width:34mm">Tab</th><th>Main settings</th></tr></thead>
     <tbody>
-      <tr><td>General</td><td>Station name, address and tax ID; currency and volume unit; wet-stock tolerance (0.5%); <b>cash variance tolerance</b> ($20); low-tank alert (25%); whether going over a credit limit <b>blocks</b> the sale or only <b>warns</b>; opening cash balance; theme.</td></tr>
+      <tr><td>General</td><td>Station name, address and tax ID; currency and volume unit; wet-stock tolerance (0.5%); <b>cash variance tolerance</b> (₹200); low-tank alert (25%); whether going over a credit limit <b>blocks</b> the sale or only <b>warns</b>; opening cash balance; theme.</td></tr>
       <tr><td>Shift templates</td><td>Name, start, end and break for each shift.</td></tr>
       <tr><td>HR &amp; payroll</td><td>Late grace (10 minutes), overtime multiplier (1.5), maximum weekly hours (48), minimum rest between shifts (8 hours), working days per month (26), payroll due day (5th), and how cash shortages are deducted.</td></tr>
       <tr><td>Users &amp; roles</td><td>Each user's name, job title, role, PIN and linked employee.</td></tr>
@@ -557,7 +558,7 @@
       <tr><td>A fleet sale was stopped</td><td>The customer is over their credit limit. A manager can override with a reason, the customer can pay first, or the owner can switch the rule to <i>warn only</i>.</td></tr>
       <tr><td>I can't edit a sale, dip or expense</td><td>Its date is on or before a closed day, so it is locked on purpose.</td></tr>
       <tr><td>A menu item is missing</td><td>Your role doesn't include it. Typing its address sends you back to your home screen.</td></tr>
-      <tr><td>A shift is a few dollars short but not marked <i>Short</i></td><td>It is within the cash tolerance, normally $20. The owner can change it in Settings.</td></tr>
+      <tr><td>A shift is a few rupees short but not marked <i>Short</i></td><td>It is within the cash tolerance, normally ₹200. The owner can change it in Settings.</td></tr>
       <tr><td>Today's sales on the dashboard differ from the shift report</td><td>While a shift is open, fuel figures are estimates from POS receipts. After closing they come from the meters, which are the final word.</td></tr>
       <tr><td>My HR says <i>No employee record linked</i></td><td>The owner links your user to your employee record in Settings, Users &amp; roles.</td></tr>
       <tr><td>A tank shows a large variance</td><td>Check the dip was read correctly and entered in millimetres, check for unrecorded deliveries or test litres, then look for leaks or meter drift.</td></tr>
@@ -595,6 +596,49 @@
   </table>
 </section>
 
+<!-- C Demo people and PINs -->
+<section class="chapter" id="pins">
+  <header class="ch-head"><div class="ch-num">C</div><div>
+    <h1>Demo people and PINs</h1>
+    <p class="lead">The demo comes with five sign-in users and twelve employees. Use these PINs to try FuelDesk as each of them.</p>
+  </div></header>
+
+  <h2>Sign-in PINs</h2>
+  <p>Type one of these on the sign-in screen to open FuelDesk as that person. What you can see depends on the role; see the role table in <a href="#ch1">chapter 1</a>.</p>
+  <table class="keep">
+    <thead><tr><th>User</th><th>Job title</th><th>Role</th><th>Can use</th><th>PIN</th></tr></thead>
+    <tbody>
+      <tr><td>Alex Morgan</td><td>Station owner</td><td>Admin</td><td>Everything, including settings and users</td><td><b>1111</b></td></tr>
+      <tr><td>Daniel Brooks</td><td>Station manager</td><td>Manager</td><td>Operations, staff and approvals</td><td><b>2222</b></td></tr>
+      <tr><td>Sofia Alvarez</td><td>Cashier</td><td>Cashier</td><td>Point of sale, own shift, My HR</td><td><b>3333</b></td></tr>
+      <tr><td>Priya Nair</td><td>Accountant</td><td>Accountant</td><td>Back office, payroll and reports</td><td><b>4444</b></td></tr>
+      <tr><td>James Carter</td><td>Forecourt attendant</td><td>Staff</td><td>My HR only</td><td><b>5555</b></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="new-page">Time clock PINs</h2>
+  <p>Each employee types their own PIN on the <span class="ui">Staff time clock</span> kiosk to clock in, take a break and clock out. In the demo, the PIN is the last two digits of the employee code, typed twice.</p>
+  <table class="keep">
+    <thead><tr><th>Code</th><th>Name</th><th>Job</th><th>Department</th><th>Pay</th><th>Clock PIN</th></tr></thead>
+    <tbody>
+      <tr><td>EMP-001</td><td>Daniel Brooks</td><td>Manager</td><td>Office</td><td>Monthly</td><td><b>0101</b></td></tr>
+      <tr><td>EMP-002</td><td>Priya Nair</td><td>Accountant</td><td>Office</td><td>Monthly</td><td><b>0202</b></td></tr>
+      <tr><td>EMP-003</td><td>Marcus Lee</td><td>Supervisor</td><td>Forecourt</td><td>Monthly</td><td><b>0303</b></td></tr>
+      <tr><td>EMP-004</td><td>Sofia Alvarez</td><td>Cashier</td><td>Shop</td><td>Monthly</td><td><b>0404</b></td></tr>
+      <tr><td>EMP-005</td><td>Omar Haddad</td><td>Cashier</td><td>Shop</td><td>Monthly</td><td><b>0505</b></td></tr>
+      <tr><td>EMP-006</td><td>James Carter</td><td>Attendant</td><td>Forecourt</td><td>Monthly</td><td><b>0606</b></td></tr>
+      <tr><td>EMP-007</td><td>Aisha Bello</td><td>Attendant</td><td>Forecourt</td><td>Monthly</td><td><b>0707</b></td></tr>
+      <tr><td>EMP-008</td><td>Ravi Kumar</td><td>Attendant</td><td>Forecourt</td><td>Monthly</td><td><b>0808</b></td></tr>
+      <tr><td>EMP-009</td><td>Lucas Silva</td><td>Attendant</td><td>Forecourt</td><td>Daily</td><td><b>0909</b></td></tr>
+      <tr><td>EMP-010</td><td>Mei Chen</td><td>Attendant</td><td>Forecourt</td><td>Monthly</td><td><b>1010</b></td></tr>
+      <tr><td>EMP-011</td><td>Tom Becker</td><td>Attendant</td><td>Forecourt</td><td>Daily</td><td><b>1111</b></td></tr>
+      <tr><td>EMP-012</td><td>Peter Novak</td><td>Helper</td><td>Forecourt</td><td>Daily</td><td><b>1212</b></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><h4>Two different PINs</h4><p>Sign-in PINs and time clock PINs are separate. Daniel Brooks signs in with 2222 but clocks in with 0101. Tom Becker's clock PIN and the owner's sign-in PIN are both 1111; they are used on different screens, so they never clash.</p></div>
+  <div class="note warn"><h4>If a PIN does not work</h4><p>Someone may have changed it on the employee profile or in Settings, Users &amp; roles. <span class="ui">Reset demo data</span> in Settings puts every PIN back to the values on this page. At a real station, give everyone their own PIN and do not print them.</p></div>
+</section>
+
 <!-- Back page -->
 <div class="sheet back">
   <h1>Quick reference</h1>
@@ -609,7 +653,7 @@
         <tr><td>Priya Nair</td><td>Accountant</td><td>4444</td></tr>
         <tr><td>James Carter</td><td>Staff</td><td>5555</td></tr>
       </tbody></table>
-      <p class="muted" style="margin:2mm 0 0;font-size:8.4pt">Time clock PINs in the demo: the last two digits of the employee code, twice. EMP-007 uses 0707.</p>
+      <p class="muted" style="margin:2mm 0 0;font-size:8.4pt">Time clock PINs: the last two digits of the employee code, twice (EMP-007 uses 0707). Full list in appendix C.</p>
     </section>
     <section>
       <h3>Keyboard</h3>

@@ -384,7 +384,7 @@ Permissions are strings (`shifts.approve`, `pos.void`…) mapped to roles in `co
 ---
 
 ## 9. Seed data (deterministic, `seed/generator.js`)
-- Station "FuelDesk Demo Station"; currency from settings (default `$`, editable).
+- Station "FuelDesk Demo Station"; currency from settings (default `₹`, editable).
 - Fuels: Unleaded 91, Premium 95, Diesel; optional CNG disabled.
 - 4 tanks (Unleaded 20 kL, Premium 15 kL, Diesel 2 × 20 kL), each with a horizontal-cylinder calibration chart.
 - 4 dispensers × 2 nozzles = 8 nozzles.

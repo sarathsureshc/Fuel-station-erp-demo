@@ -12,8 +12,11 @@ import { setRefSource } from './components/form.js';
 const root = document.getElementById('root');
 const outlet = h('div', { class: 'contents' });
 
+// Demo data seeded before schema 3 was priced in dollars, so it is rebuilt once in rupees.
+const needsSeed = () => !db.isSeeded() || (db.meta().schemaVersion || 1) < 3;
+
 async function boot() {
-  if (!db.isSeeded()) {
+  if (needsSeed()) {
     root.replaceChildren(h('div', { class: 'splash' }, h('div', { class: 'stack items-center' }, h('div', { class: 'signin-brand' }, 'FuelDesk'), h('p', { class: 'muted' }, 'Preparing 30 days of demo data…'))));
     await seedDemo();
   }

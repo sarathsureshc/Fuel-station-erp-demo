@@ -2,20 +2,28 @@
 import { db } from './db.js';
 
 const settings = () => db.settings();
-const nf = (min, max) => new Intl.NumberFormat('en-US', { minimumFractionDigits: min, maximumFractionDigits: max });
+const nf = (min, max) => new Intl.NumberFormat('en-IN', { minimumFractionDigits: min, maximumFractionDigits: max });
 const NF0 = nf(0, 0);
 const NF2 = nf(2, 2);
 const NF1 = nf(0, 1);
 
-export const currencySymbol = () => settings().currency || '$';
+export const currencySymbol = () => settings().currency || '₹';
 
-export function money(n, { sign = false, compact = false } = {}) {
+// whole: rupees without paise, for headline figures where width is tight.
+export function money(n, { sign = false, compact = false, whole = false } = {}) {
   const v = Number(n) || 0;
   const cur = currencySymbol();
   const abs = Math.abs(v);
-  const body = !compact ? NF2.format(abs) : abs >= 1000 ? compactNum(abs) : NF0.format(abs);
+  const body = compact ? (abs >= 1000 ? compactMoney(abs) : NF0.format(abs)) : (whole ? NF0 : NF2).format(abs);
   const prefix = v < 0 ? '−' : sign && v > 0 ? '+' : '';
   return `${prefix}${cur}${body}`;
+}
+
+// Indian convention for money: lakh (1,00,000) and crore (1,00,00,000).
+function compactMoney(abs) {
+  if (abs >= 1e7) return `${nf(0, 2).format(abs / 1e7)} Cr`;
+  if (abs >= 1e5) return `${nf(0, 2).format(abs / 1e5)} L`;
+  return `${nf(0, 1).format(abs / 1e3)}k`;
 }
 
 function compactNum(abs) {
@@ -66,12 +74,13 @@ function words(n) {
   if (n < 20) return ONES[n];
   if (n < 100) return `${TENS[Math.floor(n / 10)]}${n % 10 ? `-${ONES[n % 10]}` : ''}`;
   if (n < 1000) return `${ONES[Math.floor(n / 100)]} Hundred${n % 100 ? ` ${words(n % 100)}` : ''}`;
-  if (n < 1e6) return `${words(Math.floor(n / 1000))} Thousand${n % 1000 ? ` ${words(n % 1000)}` : ''}`;
-  return `${words(Math.floor(n / 1e6))} Million${n % 1e6 ? ` ${words(n % 1e6)}` : ''}`;
+  if (n < 1e5) return `${words(Math.floor(n / 1000))} Thousand${n % 1000 ? ` ${words(n % 1000)}` : ''}`;
+  if (n < 1e7) return `${words(Math.floor(n / 1e5))} Lakh${n % 1e5 ? ` ${words(n % 1e5)}` : ''}`;
+  return `${words(Math.floor(n / 1e7))} Crore${n % 1e7 ? ` ${words(n % 1e7)}` : ''}`;
 }
 
 export function amountInWords(n) {
   const whole = Math.floor(Math.abs(n));
-  const cents = Math.round((Math.abs(n) - whole) * 100);
-  return `${words(whole) || 'Zero'}${cents ? ` and ${cents}/100` : ''} only`;
+  const paise = Math.round((Math.abs(n) - whole) * 100);
+  return `Rupees ${words(whole) || 'Zero'}${paise ? ` and ${words(paise)} Paise` : ''} only`;
 }

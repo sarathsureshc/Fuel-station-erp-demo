@@ -30,14 +30,14 @@ export function buildFinance({ m, people, ops, start, rnd }) {
     }
   });
   const cabs = m.customers.find((c) => c.name === 'City Cabs Co.');
-  F.customerPayments.push(row('cpm', addDays(start, 4), { customerId: cabs.id, date: addDays(start, 4), amount: 300, method: 'cash', ref: 'Part payment' }));
+  F.customerPayments.push(row('cpm', addDays(start, 4), { customerId: cabs.id, date: addDays(start, 4), amount: 15000, method: 'cash', ref: 'Part payment' }));
 
   // Supplier payments for fuel bills older than 6 days; lubricant opening balance part-paid.
   ops.supplierBills.forEach((b) => {
     const payDate = addDays(b.date, 6);
     if (payDate < today) F.supplierPayments.push(row('spm', payDate, { supplierId: b.supplierId, date: payDate, amount: b.amount, method: 'bank', ref: `TRF-${rnd.int(100000, 999999)}` }));
   });
-  F.supplierPayments.push(row('spm', addDays(start, 9), { supplierId: m.suppliers[1].id, date: addDays(start, 9), amount: 400, method: 'bank', ref: 'On account' }));
+  F.supplierPayments.push(row('spm', addDays(start, 9), { supplierId: m.suppliers[1].id, date: addDays(start, 9), amount: 14000, method: 'bank', ref: 'On account' }));
 
   buildPurchases(F, m, ops, start, today);
   buildExpenses(F, people, start, today, rnd);
@@ -102,19 +102,19 @@ function buildExpenses(F, people, start, today, rnd) {
   const add = (date, name, amount, paidFrom, note) => date <= today && F.expenses.push(row('exp', date, { date, categoryId: cat[name], amount, paidFrom, note }));
   dateRange(start, today).forEach((date) => {
     if (date.endsWith('-01')) {
-      add(date, 'Rent', 4500, 'bank', 'Monthly site lease');
-      add(date, 'Security', 900, 'bank', 'Guard services');
-      add(date, 'Internet & Phone', 160, 'bank', 'Fibre + mobile plan');
+      add(date, 'Rent', 85000, 'bank', 'Monthly site lease');
+      add(date, 'Security', 30000, 'bank', 'Guard services');
+      add(date, 'Internet & Phone', 2500, 'bank', 'Fibre + mobile plan');
     }
-    if (date.endsWith('-05')) add(date, 'Electricity', round2(rnd.between(1280, 1460)), 'bank', 'Utility bill');
-    if (date.endsWith('-28')) add(date, 'Bank charges', 25, 'bank', 'Account fees');
+    if (date.endsWith('-05')) add(date, 'Electricity', round2(rnd.between(38000, 46000)), 'bank', 'Utility bill');
+    if (date.endsWith('-28')) add(date, 'Bank charges', 590, 'bank', 'Account fees');
   });
-  dateRange(start, today).filter((_, i) => i % 7 === 2).forEach((date) => add(date, 'Cleaning', 85, 'cash', 'Forecourt deep clean'));
-  add(addDays(start, 9), 'Maintenance', 240, 'cash', 'Nozzle hose replacement D3');
-  add(addDays(start, 19), 'Maintenance', 380, 'bank', 'Generator service');
-  add(addDays(start, 13), 'Miscellaneous', 46, 'cash', 'Office supplies');
-  add(addDays(start, 26), 'Miscellaneous', 32, 'cash', 'Drinking water');
-  add(addDays(today, -1), 'Maintenance', 120, 'cash', 'Canopy light replacement');
+  dateRange(start, today).filter((_, i) => i % 7 === 2).forEach((date) => add(date, 'Cleaning', 1500, 'cash', 'Forecourt deep clean'));
+  add(addDays(start, 9), 'Maintenance', 4800, 'cash', 'Nozzle hose replacement D3');
+  add(addDays(start, 19), 'Maintenance', 12500, 'bank', 'Generator service');
+  add(addDays(start, 13), 'Miscellaneous', 850, 'cash', 'Office supplies');
+  add(addDays(start, 26), 'Miscellaneous', 600, 'cash', 'Drinking water');
+  add(addDays(today, -1), 'Maintenance', 2200, 'cash', 'Canopy light replacement');
 }
 
 function buildBank(F, ops, bank, start, today) {
@@ -122,7 +122,7 @@ function buildBank(F, ops, bank, start, today) {
     const prev = addDays(date, -1);
     const shifts = ops.shifts.filter((s) => s.date === prev && s.settlements.length);
     const cash = shifts.reduce((a, s) => a + s.settlements.reduce((x, st) => x + st.counted, 0), 0);
-    if (cash > 0) F.bankTxns.push(row('btx', date, { bankAccountId: bank.id, date, type: 'deposit', amount: Math.floor((cash - 600) / 100) * 100, ref: `Cash deposit for ${prev}` }));
+    if (cash > 0) F.bankTxns.push(row('btx', date, { bankAccountId: bank.id, date, type: 'deposit', amount: Math.floor((cash - 10000) / 1000) * 1000, ref: `Cash deposit for ${prev}` }));
     const cards = ops.sales.filter((s) => dateOf(s.at) === prev).reduce((a, s) => a + s.payments.filter((p) => p.method === 'card' || p.method === 'mobile').reduce((x, p) => x + p.amount, 0), 0);
     if (cards > 0) {
       F.bankTxns.push(row('btx', date, { bankAccountId: bank.id, date, type: 'settlement', amount: round2(cards * 0.985), ref: `Card & mobile settlement ${prev}` }));

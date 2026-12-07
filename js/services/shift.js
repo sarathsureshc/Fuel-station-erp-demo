@@ -10,7 +10,7 @@ export const shiftTemplates = () => db.settings().shiftTemplates || [];
 export const openShifts = () => db.filter('shifts', (s) => s.status === 'open');
 export const currentShift = () => openShifts().sort((a, b) => b.openedAt.localeCompare(a.openedAt))[0] || null;
 // Cash differences within this many currency units are normal counting noise, not exceptions.
-export const cashTolerance = () => db.settings().cashTolerance ?? 20;
+export const cashTolerance = () => db.settings().cashTolerance ?? 200;
 export const isCashException = (v) => v !== null && v !== undefined && Math.abs(v) > cashTolerance();
 export const shiftSales = (shiftId) => db.filter('sales', (s) => s.shiftId === shiftId && s.status !== 'void');
 const NON_CASH = ['card', 'mobile', 'credit', 'fleet'];

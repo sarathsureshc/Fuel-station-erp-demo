@@ -300,7 +300,7 @@ Staff on the shift are clocked out automatically when it closes.
 #### Approve a shift
 1. Open a shift marked **Awaiting approval**.
 2. Check the meter readings and each person's cash result.
-3. Results within the **cash tolerance** (default $20) are shown as a plain figure. Beyond it, they are badged **Short** or **Excess**.
+3. Results within the **cash tolerance** (default ₹200) are shown as a plain figure. Beyond it, they are badged **Short** or **Excess**.
 4. Press **Approve shift**. Shortages flow into payroll as possible deductions, depending on the payroll settings.
 
 **Shift detail** also has **Print report** (a one-page shift report) and the list of POS receipts in that shift.
@@ -602,7 +602,7 @@ HR in FuelDesk is built around the forecourt. Shifts, nozzles and cash all link 
 4. The highlights show the top seller, the best sales per hour, litres by staff, cash shortages and incentives earned.
 
 **Incentive rules** (set in Station setup):
-- *Forecourt volume bonus:* attendants and helpers earn $0.01 per litre above 1,500 L a day.
+- *Forecourt volume bonus:* attendants and helpers earn ₹0.10 per litre above 1,500 L a day.
 - *Shop sales commission:* cashiers earn 2% of shop sales for the month.
 
 ---
@@ -826,7 +826,7 @@ Each tab works the same way: **New**, click a row to edit, deactivate rather tha
 
 | Tab | Settings |
 |---|---|
-| **General** | Station name, address, tax ID, currency symbol, volume unit (L or gal); **wet-stock variance tolerance %** (0.5); **cash variance tolerance** (20: smaller shorts are not flagged); default low-tank alert % (25); **over credit limit**: block (manager override) or warn only; opening cash balance; theme (light, dark, follow system) |
+| **General** | Station name, address, tax ID, currency symbol, volume unit (L or gal); **wet-stock variance tolerance %** (0.5); **cash variance tolerance** (₹200: smaller shorts are not flagged); default low-tank alert % (25); **over credit limit**: block (manager override) or warn only; opening cash balance; theme (light, dark, follow system) |
 | **Shift templates** | Name, start, end, break minutes. **Add shift** / **Remove** → **Save templates** |
 | **HR & payroll** | Late grace (10 min); overtime multiplier (1.5); max weekly hours (48); min rest between shifts (8 h); working days per month (26); payroll due by day (5); **cash shortage deduction**: in full, up to a cap (10% of gross), or not at all |
 | **Users & roles** | Each user's name, job title, role, PIN and **linked employee** (needed for My HR) |
@@ -879,7 +879,7 @@ Each tab works the same way: **New**, click a row to edit, deactivate rather tha
 - tank **T2 out of tolerance** on one day;
 - **City Cabs Co.** over its credit limit, with an overdue invoice;
 - low stock on brake fluid and sandwiches;
-- one older shift **short $23.50**;
+- one older shift **short ₹1,200**;
 - in HR:
   - a late attendant today;
   - a missing clock-out;
@@ -930,7 +930,7 @@ Open one from Shifts (or use the button on the POS screen). You cannot sell with
 The customer is over their credit limit. A manager can override with a reason, record a payment first, or the owner can switch the rule to *warn only* in Settings.
 
 **A shift shows a small short but no "Short" badge.**
-It is within the cash tolerance (default $20). Change the tolerance in Settings → General.
+It is within the cash tolerance (default ₹200). Change the tolerance in Settings → General.
 
 **A menu item is missing.**
 Your role doesn't include it, and opening its address sends you back to your home screen. See [Roles](#2-roles-who-can-do-what).

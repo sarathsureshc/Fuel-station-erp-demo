@@ -77,9 +77,9 @@ export function buildHrEvents(people, users, rnd, hrStart) {
     { id: sid('hol'), name: 'Harvest Festival', date: addDays(today, 20) },
   ];
   const advances = [
-    { id: sid('adv'), employeeId: e[5].id, date: addDays(hrStart, 6), type: 'advance', amount: 150, instalment: 150, note: 'Medical bill', recoveries: [] },
-    { id: sid('adv'), employeeId: e[10].id, date: addDays(hrStart, -40), type: 'loan', amount: 1200, instalment: 200, note: 'Motorbike repair', recoveries: [] },
-    { id: sid('adv'), employeeId: e[7].id, date: addDays(today, -10), type: 'advance', amount: 200, instalment: 200, note: 'School fees', recoveries: [] },
+    { id: sid('adv'), employeeId: e[5].id, date: addDays(hrStart, 6), type: 'advance', amount: 3000, instalment: 3000, note: 'Medical bill', recoveries: [] },
+    { id: sid('adv'), employeeId: e[10].id, date: addDays(hrStart, -40), type: 'loan', amount: 24000, instalment: 4000, note: 'Motorbike repair', recoveries: [] },
+    { id: sid('adv'), employeeId: e[7].id, date: addDays(today, -10), type: 'advance', amount: 4000, instalment: 4000, note: 'School fees', recoveries: [] },
   ];
   const absences = new Set([`${e[5].id}|${addDays(today, -12)}`, `${e[8].id}|${addDays(today, -5)}`, `${e[11].id}|${addDays(today, -24)}`]);
   return { leaveRequests, holidays, advances, absences };

@@ -2,13 +2,13 @@
 import { h } from '../../core/dom.js';
 import { db } from '../../core/db.js';
 import { money, dec, litres as fmtLitres } from '../../core/format.js';
-import { round2, round3 } from '../../services/calc.js';
+import { round2, round3, litresForAmount } from '../../services/calc.js';
 import { nozzleLabel, productOfNozzle, employeeName } from '../../services/station.js';
 import { button, emptyState, fuelColor, seg } from '../../components/ui.js';
 import { keypad } from '../../components/widgets.js';
 import { paymentBlock, charge } from './pos-payment.js';
 
-const QUICK = { amount: [10, 20, 50, 100], litres: [10, 20, 40, 60] };
+const QUICK = { amount: [100, 500, 1000, 2000], litres: [10, 20, 40, 60] };
 
 function nozzleTile(shift, state, redraw, r) {
   const n = db.get('nozzles', r.nozzleId);
@@ -37,7 +37,7 @@ export function fuelTiles(shift, state, redraw) {
 
 function calc(state, price) {
   const v = Number(state.value) || 0;
-  const qty = state.mode === 'amount' ? round3(v / price) : round3(v);
+  const qty = state.mode === 'amount' ? litresForAmount(v, price) : round3(v);
   return { qty, amount: round2(qty * price) };
 }
 
@@ -86,7 +86,7 @@ export function fuelPanel(shift, state, redraw) {
       seg({ items: [{ key: 'amount', label: 'Amount' }, { key: 'litres', label: 'Litres' }], active: state.mode, onChange: (k) => { state.mode = k; state.value = ''; redraw(); } })),
     input, result,
     keypad(press),
-    h('div', { class: 'chips' }, QUICK[state.mode].map((q) => h('button', { class: 'chip', type: 'button', onClick: () => { state.value = String(q); input.value = q; update(); } }, state.mode === 'amount' ? money(q) : `${q} L`))),
+    h('div', { class: 'chips' }, QUICK[state.mode].map((q) => h('button', { class: 'chip', type: 'button', onClick: () => { state.value = String(q); input.value = q; update(); } }, state.mode === 'amount' ? money(q, { whole: true }) : `${q} L`))),
     paymentBlock(state, { productId: p.id, onChange: (full) => (full ? redraw() : null) }),
     h('div', { class: 'row between pos-total' }, h('span', { class: 'muted' }, 'Total'), totalEl),
     chargeBtn);

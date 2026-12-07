@@ -3,7 +3,7 @@
 Storage key: `fd:v1:<collection>`, holding a JSON array of records.
 Every record has `id` (string, `<prefix>_<random8>`), `createdAt` and `updatedAt` (ISO strings).
 Meta keys: `fd:meta` = `{ schemaVersion, seededAt, counters: { INV: 12, SH: 88 … }, closedUntil: 'YYYY-MM-DD' }`.
-Schema history: v1 initial; v2 adds `settings.cashTolerance` (the migration in `db.js` sets 20 on older data and older backups).
+Schema history: v1 initial; v2 adds `settings.cashTolerance` (the migration in `db.js` sets 20 on older data and older backups); v3 moves the station to Indian rupees (`$` becomes `₹`, a tolerance of 20 becomes 200; dollar-priced demo data is reseeded once at boot).
 
 Types: `str`, `num`, `bool`, `date` (YYYY-MM-DD), `dt` (ISO datetime), `ref:<collection>`, `enum(a|b)`, `[]` = embedded array.
 
@@ -12,7 +12,7 @@ Types: `str`, `num`, `bool`, `date` (YYYY-MM-DD), `dt` (ISO datetime), `ref:<col
 | field | type | note |
 |---|---|---|
 | stationName, address, phone, taxId | str | |
-| currency | str | symbol, default `$` |
+| currency | str | symbol, default `₹`; amounts use Indian grouping (12,34,567.00) and lakh/crore in compact figures |
 | decimals | num | 2 |
 | volumeUnit | enum(L\|gal) | |
 | dateFormat | str | `DD MMM YYYY` |

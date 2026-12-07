@@ -66,12 +66,12 @@ function figures(t, limited) {
   const lastWeek = addDays(t, -7);
   const fuelHint = fuels().map((p) => `${p.name} ${litres(now.fuel.byProduct[p.id]?.litres || 0, { compact: true })}`).join(', ');
   return h('div', { class: ['grid kpis dash', limited && 'lim'] },
-    kpi({ label: 'Sales today so far', value: money(now.total), hero: true, hint: `Last ${dayName(lastWeek)} full day: ${money(dayFigures(lastWeek).total)}` }),
+    kpi({ label: 'Sales today so far', value: money(now.total, { whole: true }), hero: true, hint: `Last ${dayName(lastWeek)} full day: ${money(dayFigures(lastWeek).total, { whole: true })}` }),
     kpi({ label: 'Fuel sold today', value: litres(now.fuel.litres, { compact: true }), hint: fuelHint }),
-    kpi({ label: 'Shop sales today', value: money(now.shopAmount), hint: `${int(salesByDate(t).filter((s) => s.type === 'shop').length)} receipts` }),
-    kpi({ label: 'Credit sales today', value: money(now.credit), hint: 'Fleet and account customers' }),
-    !limited && kpi({ label: 'Yesterday’s sales', value: money(y.total), delta: deltaPct(y.total, wk.total), deltaLabel: `vs ${dayName(addDays(t, -8))} before` }),
-    !limited && kpi({ label: 'Yesterday’s margin', value: money(y.margin), delta: deltaPct(y.margin, wk.margin), deltaLabel: `vs ${dayName(addDays(t, -8))} before` }),
+    kpi({ label: 'Shop sales today', value: money(now.shopAmount, { whole: true }), hint: `${int(salesByDate(t).filter((s) => s.type === 'shop').length)} receipts` }),
+    kpi({ label: 'Credit sales today', value: money(now.credit, { compact: true }), hint: 'Fleet and account customers' }),
+    !limited && kpi({ label: 'Yesterday’s sales', value: money(y.total, { compact: true }), delta: deltaPct(y.total, wk.total), deltaLabel: `vs ${dayName(addDays(t, -8))} before` }),
+    !limited && kpi({ label: 'Yesterday’s margin', value: money(y.margin, { compact: true }), delta: deltaPct(y.margin, wk.margin), deltaLabel: `vs ${dayName(addDays(t, -8))} before` }),
   );
 }
 

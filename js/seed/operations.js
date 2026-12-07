@@ -25,8 +25,8 @@ export function buildOperations(ctx) {
   const product = (id) => m.products.find((p) => p.id === id);
   const fuelOfTank = (t) => product(t.productId);
 
-  addPriceChange(S, m.fuels.u91, 1.62, addDays(start, 12), manager);
-  addPriceChange(S, m.fuels.dsl, 1.71, addDays(start, 21), manager);
+  addPriceChange(S, m.fuels.u91, 94.72, addDays(start, 12), manager);
+  addPriceChange(S, m.fuels.dsl, 87.62, addDays(start, 21), manager);
   const priceOf = (pid, iso) => S.prices.filter((p) => p.productId === pid && p.effectiveFrom <= iso).sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom))[0].price;
 
   dateRange(start, today).forEach((date, dayIdx) => {
@@ -150,7 +150,7 @@ function buildShift(c) {
   const shift = {
     id: shiftId, createdAt: openedAt, updatedAt: closed ? closedAt : openedAt, number, date, template,
     status: !closed ? 'open' : pendingApproval ? 'pending' : 'closed', openedAt, openedBy: manager.id, cashierId: staff.cashier,
-    openingFloat: 200, prices, readings: readings.map(({ _litres, _price, ...r }) => r), settlements: [],
+    openingFloat: 5000, prices, readings: readings.map(({ _litres, _price, ...r }) => r), settlements: [],
     closedAt: closed ? closedAt : null, approvedAt: null, approvedBy: null, _tank: litresByTank, _litresByTank: litresByTank,
   };
   if (closed) settle(c, shift, readings, sales, pendingApproval);
@@ -169,8 +169,8 @@ function settle(c, shift, readings, sales, pending) {
     const shop = own.filter((s) => s.type === 'shop').reduce((a, s) => a + shopTotal(s), 0);
     const expected = round2(fuel + shop - own.reduce((a, s) => a + nonCash(s), 0));
     const roll = rnd.next();
-    let variance = roll < 0.8 ? Math.round(rnd.between(-3, 3) * 2) / 2 : roll < 0.95 ? -rnd.int(8, 35) : rnd.int(5, 20);
-    if (date === addDays(today, -7) && shift.template === 'Evening' && employeeId === readings[0].attendantId) variance = -120;
+    let variance = roll < 0.8 ? Math.round(rnd.between(-40, 40)) : roll < 0.95 ? -rnd.int(80, 350) : rnd.int(50, 200);
+    if (date === addDays(today, -7) && shift.template === 'Evening' && employeeId === readings[0].attendantId) variance = -1200;
     return { employeeId, counted: round2(expected + variance), expected, variance };
   });
   shift.settlements = per.map(({ employeeId, counted }) => ({ employeeId, counted }));
