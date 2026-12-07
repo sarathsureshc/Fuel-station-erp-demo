@@ -1,0 +1,20 @@
+/* Print: hide the app shell and print only the #print-area document. */
+#print-area { display: none; }
+@media print {
+  body > *:not(#print-area) { display: none !important; }
+  #print-area { display: block; color: #000; font-family: var(--font); font-size: 12px; }
+  #print-area .doc { max-width: 800px; margin: 0 auto; }
+  #print-area .doc.receipt { max-width: 300px; font-size: 11px; }
+  #print-area h1 { font-size: 18px; }
+  #print-area table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  #print-area th, #print-area td { border-bottom: 1px solid #ccc; padding: 5px 6px; text-align: left; }
+  #print-area th { background: #f0f0f0; }
+  #print-area .num { text-align: right; }
+  #print-area .doc-head { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 10px; }
+  #print-area .doc-foot { margin-top: 30px; font-size: 10px; color: #555; display: flex; justify-content: space-between; }
+  #print-area .sig { display: flex; justify-content: space-between; margin-top: 50px; }
+  #print-area .sig span { border-top: 1px solid #000; padding-top: 4px; width: 180px; text-align: center; }
+  #print-area .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  #print-area .total-row td { font-weight: 700; border-top: 2px solid #000; }
+  @page { margin: 14mm; }
+}

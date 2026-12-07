@@ -1,0 +1,99 @@
+/* HR module styles: roster, register, attendance board, kiosk, payroll steps. */
+.span-3 { grid-column: 1 / -1; }
+
+/* Roster & register grids */
+.cal.roster td { padding: 4px 3px; }
+.cal.roster td:first-child, .cal.register td:first-child { padding: 8px 14px; }
+.cal.roster tfoot td { background: var(--surface-2); border-top: 2px solid var(--border); padding: 8px 4px; }
+.coverage { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.coverage span { font-size: 10.5px; font-weight: 600; padding: 1px 5px; border-radius: 4px; color: var(--text); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.shift-cell { border-top: none; border-right: none; border-bottom: none; color: var(--text-muted); width: 100%; }
+.shift-cell:disabled, .shift-cell:not([onclick]) { cursor: default; }
+.cal.register td { padding: 4px 2px; }
+.reg-cell { position: relative; border: none; background: none; padding: 0; cursor: pointer; }
+.reg-cell .code { min-width: 26px; height: 22px; font-size: 10px; }
+.ot-dot { position: absolute; top: -2px; right: -2px; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); border: 1.5px solid var(--surface); }
+.ot-dot.static { position: static; display: inline-block; border: none; }
+
+/* Profile register strip */
+.register-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+.reg-day { display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 5px 2px; cursor: pointer; }
+.reg-day:hover { background: var(--surface-2); }
+
+/* Attendance board */
+.att-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--sp-3); }
+.att-card { text-align: left; padding: 14px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; font: inherit; color: inherit; }
+.att-card:hover { box-shadow: var(--shadow-2); }
+
+/* Leave month calendar */
+.month-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.mc-head { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; text-align: center; }
+.mc-day { min-height: 84px; border: 1px solid var(--border); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 3px; background: var(--surface); }
+.mc-day.weekend { background: var(--surface-2); }
+.mc-day.today { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.mc-day.empty { border: none; background: none; }
+.mc-num { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.mc-item { font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--info-soft); color: var(--info); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mc-item.pending { background: var(--warning-soft); color: var(--warning); border: 1px dashed var(--warning); }
+.mc-item.hol { background: var(--accent-soft); color: var(--warning); }
+
+/* Staff sales */
+.fuel-bars { display: flex; flex-direction: column; gap: 3px; min-width: 190px; }
+.fuel-bar { display: grid; grid-template-columns: 30px 1fr 52px; align-items: center; gap: 6px; }
+.fuel-bar .bar { height: 6px; }
+.rank { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); font-weight: 700; font-size: 12px; }
+tr:nth-child(1) .rank { background: var(--rank-1-bg); color: var(--rank-1-fg); }
+tr:nth-child(2) .rank { background: var(--rank-2-bg); color: var(--rank-2-fg); }
+tr:nth-child(3) .rank { background: var(--rank-3-bg); color: var(--rank-3-fg); }
+
+/* Payroll */
+.step-tabs { display: flex; gap: 4px; padding: 10px 14px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.step-tab { display: flex; align-items: center; gap: 8px; border: none; background: none; padding: 7px 12px; border-radius: var(--r-sm); cursor: pointer; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+.step-tab .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-size: 11px; font-weight: 700; }
+.step-tab.done .n { background: var(--success); color: var(--on-primary); }
+.step-tab.active { background: var(--primary-soft); color: var(--primary); }
+.step-tab.active .n { background: var(--primary); color: var(--on-primary); }
+.adj-row { display: grid; grid-template-columns: 1fr 130px; gap: 8px; }
+.payslip-preview { font-size: 13px; }
+.payslip-preview .doc-head { display: flex; justify-content: space-between; border-bottom: 2px solid var(--text); padding-bottom: 10px; margin-bottom: 12px; }
+.payslip-preview h1 { font-size: 17px; }
+.payslip-preview table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.payslip-preview th, .payslip-preview td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+.payslip-preview th { background: var(--surface-2); font-size: 11px; text-transform: uppercase; color: var(--text-muted); }
+.payslip-preview .num { text-align: right; }
+.payslip-preview .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.payslip-preview .total-row td { font-weight: 700; border-top: 2px solid var(--text); }
+.payslip-preview .sig { display: flex; justify-content: space-between; margin-top: 36px; }
+.payslip-preview .sig span { border-top: 1px solid var(--text); padding-top: 4px; width: 160px; text-align: center; color: var(--text-muted); }
+.payslip-preview .doc-foot { display: flex; justify-content: space-between; margin-top: 20px; font-size: 11px; color: var(--text-muted); }
+
+/* My HR */
+.my-roster { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.my-day { display: flex; flex-direction: column; gap: 4px; }
+.my-day.today .shift-cell { outline: 2px solid var(--primary); }
+
+/* Kiosk */
+.kiosk-date { color: var(--ink-muted); margin-top: 2px; }
+.kiosk-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); min-height: 380px; }
+.kiosk-hint { color: var(--ink-text); font-size: var(--fs-lg); }
+.kiosk-demo { color: var(--ink-muted); font-size: var(--fs-xs); }
+.kiosk-emp { display: flex; gap: 16px; align-items: center; text-align: left; }
+.kiosk-name { font-size: 24px; font-weight: 700; color: var(--ink-text); }
+.kiosk-sub { color: var(--ink-muted); }
+.kiosk-info { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kiosk-info div { background: var(--ink-surface); border: 1px solid var(--ink-border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.kiosk-info span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
+.kiosk-info b { color: var(--ink-text); font-size: 14px; }
+.kiosk-actions .kiosk-cancel { grid-column: 1 / -1; height: 44px; color: var(--ink-muted); }
+.kiosk-actions .btn:only-child { grid-column: 1 / -1; }
+.kiosk-done { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 30px; color: var(--ink-text); font-size: var(--fs-lg); }
+.kiosk-check { color: var(--success); }
+.kiosk-back { color: var(--ink-muted); display: inline-flex; align-items: center; gap: 6px; }
+
+@media (max-width: 767px) {
+  .my-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kiosk-info { grid-template-columns: 1fr; }
+  .month-cal { gap: 3px; }
+  .mc-day { min-height: 60px; padding: 3px; }
+}
+.lb-name { white-space: nowrap; }

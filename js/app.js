@@ -1,0 +1,45 @@
+// Bootstrap: seed on first run, theme, auth guard, router, keyboard shortcuts.
+import { db } from './core/db.js';
+import { startRouter, navigate } from './core/router.js';
+import { can, currentUser, homeFor } from './core/auth.js';
+import { ROUTES } from './routes.js';
+import { buildShell, updateShell, shellContent, applyTheme } from './shell.js';
+import { seedDemo } from './seed/seed.js';
+import { openSearch } from './components/search.js';
+import { h } from './core/dom.js';
+
+const root = document.getElementById('root');
+const outlet = h('div', { style: { display: 'contents' } });
+
+async function boot() {
+  if (!db.isSeeded()) {
+    root.replaceChildren(h('div', { class: 'splash' }, h('div', { class: 'stack', style: { alignItems: 'center' } }, h('div', { class: 'brand-name', style: { fontSize: '28px' } }, 'Fuel', h('span', { style: { color: 'var(--accent)' } }, 'Desk')), h('p', 'Preparing 30 days of demo data…'))));
+    await seedDemo();
+  }
+  applyTheme();
+  startRouter({ table: ROUTES, el: outlet, onChange: onRoute });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && currentUser()) { e.preventDefault(); openSearch(); }
+    if (e.key === 'F2' && can('pos.use')) { e.preventDefault(); navigate('/pos'); }
+  });
+}
+
+// Guards + shell switching. Returns false to cancel rendering.
+function onRoute(route) {
+  const user = currentUser();
+  if (route.redirect) { navigate(user ? homeFor(user) : '/login'); return false; }
+  if (!route.public && !user) { navigate('/login'); return false; }
+  if (route.perm && !can(route.perm)) { navigate(homeFor(user)); return false; }
+  if (route.bare) {
+    if (root.firstChild !== outlet) root.replaceChildren(outlet);
+    return true;
+  }
+  if (!shellContent() || !root.contains(shellContent())) buildShell(root);
+  const content = shellContent();
+  if (outlet.parentNode !== content) content.replaceChildren(outlet);
+  updateShell(route);
+  return true;
+}
+
+window.addEventListener('error', (e) => console.error(e.error || e.message));
+boot();
