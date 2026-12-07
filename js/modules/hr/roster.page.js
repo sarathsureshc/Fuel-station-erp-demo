@@ -19,7 +19,7 @@ export function shiftCell(r, { conflict, leave, holiday, onClick } = {}) {
     return h('button', { class: ['shift-cell', 'off', conflict && 'conflict'], onClick, title: conflict?.join('\n') }, h('b', r ? 'Off' : '—'), leave ? h('span', 'On leave') : h('span', ' '));
   }
   return h('button', { class: ['shift-cell', conflict && 'conflict'], style: { '--c': SHIFT_COLOR[r.template] || 'var(--primary)' }, onClick, title: conflict?.join('\n') || `${r.template} ${r.start}–${r.end}` },
-    h('b', `${r.template}${leave ? ' · Leave' : ''}${holiday ? ' · Hol' : ''}`), h('span', `${r.start}–${r.end}`), r.post ? h('span', { class: 'muted ellipsis', style: { maxWidth: '110px' } }, r.post) : null);
+    h('b', `${r.template}${leave ? ', Leave' : ''}${holiday ? ', Hol' : ''}`), h('span', `${r.start}–${r.end}`), r.post ? h('span', { class: 'muted ellipsis maxw-md' }, r.post) : null);
 }
 
 function editCell(emp, date, onSaved) {
@@ -33,7 +33,7 @@ function editCell(emp, date, onSaved) {
     t.name === 'Off' ? 'Off' : `${t.name} ${t.start}–${t.end}`)));
   drawChips();
   const m = openModal({
-    title: `${emp.name} · ${dayName(date)} ${fmtDate(date)}`,
+    title: `${emp.name}, ${dayName(date)} ${fmtDate(date)}`,
     body: h('div', { class: 'stack' }, h('div', { class: 'field' }, h('label', 'Shift'), chips), h('div', { class: 'field' }, h('label', 'Post / position'), postSel),
       leaveOn(emp.id, date) && h('div', { class: 'demo-banner small' }, icon('plane', 16), 'Employee has approved leave on this day.')),
     actions: [button({ label: 'Cancel', onClick: () => m.close() }), button({ label: 'Save', variant: 'primary', icon: 'check', onClick: () => {
@@ -59,7 +59,7 @@ export function render(el, _p, query) {
       const c = conflicts(emp.id, monday);
       issues += Object.keys(c.byDate).length + c.week.length;
       return h('tr', {},
-        h('td', {}, empCell(emp, `${emp.designation} · ${emp.department}`)),
+        h('td', {}, empCell(emp, `${emp.designation}, ${emp.department}`)),
         dates.map((d) => h('td', { class: [isWeekend(d) && 'weekend'] }, shiftCell(rosterFor(emp.id, d), {
           conflict: c.byDate[d], leave: Boolean(leaveOn(emp.id, d)), holiday: Boolean(holidayOn(d)),
           onClick: editable ? () => editCell(emp, d, draw) : null,
@@ -68,9 +68,9 @@ export function render(el, _p, query) {
     });
     const cov = dates.map(coverage);
     host.replaceChildren(
-      issues ? h('div', { class: 'demo-banner', style: { margin: '12px 16px 0' } }, icon('alert', 18), `${issues} roster issue${issues > 1 ? 's' : ''} this week (double booking, short rest or excess hours) — outlined in red.`) : null,
+      issues ? h('div', { class: 'demo-banner inset' }, icon('alert', 18), `${issues} roster issue${issues > 1 ? 's' : ''} this week (double booking, short rest or excess hours) — outlined in red.`) : '',
       h('div', { class: 'table-wrap' }, h('table', { class: 'cal roster' },
-        h('thead', h('tr', h('th', 'Employee'), dates.map((d) => h('th', { class: [isWeekend(d) && 'weekend', d === today() && 'today'] }, `${dayName(d)} ${shortDate(d)}`, holidayOn(d) ? h('div', { class: 'xs', style: { color: 'var(--warning)' } }, holidayOn(d).name) : null)), h('th', { class: 'num' }, 'Hours'))),
+        h('thead', h('tr', h('th', 'Employee'), dates.map((d) => h('th', { class: [isWeekend(d) && 'weekend', d === today() && 'today'] }, `${dayName(d)} ${shortDate(d)}`, holidayOn(d) ? h('div', { class: 'xs warn-text' }, holidayOn(d).name) : null)), h('th', { class: 'num' }, 'Hours'))),
         h('tbody', rows),
         h('tfoot', h('tr', h('td', h('b', 'Coverage')), cov.map((c) => h('td', {}, h('div', { class: 'coverage' },
           ['Morning', 'Evening', 'Night'].map((t) => h('span', { title: `${t}: ${c[t]} staff`, style: { '--c': SHIFT_COLOR[t] } }, `${t[0]} ${c[t]}`))))), h('td'))))));
@@ -85,12 +85,12 @@ export function render(el, _p, query) {
   };
 
   el.append(
-    pageHeader({ title: 'Roster planner', crumbs: 'HR', desc: 'Plan who works which shift and post. The roster pre-fills attendants when a shift is opened.',
+    pageHeader({ title: 'Roster planner', desc: 'Plan who works which shift and post. The roster pre-fills attendants when a shift is opened.',
       actions: [editable && button({ label: 'Copy last week', icon: 'copy', onClick: copy })] }),
     card({
       title: h('span', { class: 'row' }, button({ icon: 'chevronLeft', title: 'Previous week', variant: 'ghost', size: 'sm', onClick: () => shift(-1) }), title, button({ icon: 'chevronRight', title: 'Next week', variant: 'ghost', size: 'sm', onClick: () => shift(1) })),
       actions: [button({ label: 'This week', size: 'sm', onClick: () => { monday = startOfWeek(today()); draw(); } }),
-        h('div', { class: 'legend', style: { marginTop: 0 } }, Object.entries(SHIFT_COLOR).map(([k, c]) => h('span', {}, h('span', { class: 'dot', style: { color: c } }), k))),
+        h('div', { class: 'legend mt-0' }, Object.entries(SHIFT_COLOR).map(([k, c]) => h('span', {}, h('span', { class: 'dot', style: { color: c } }), k))),
         !editable && badge('View only')],
       flush: true, body: host,
     }));

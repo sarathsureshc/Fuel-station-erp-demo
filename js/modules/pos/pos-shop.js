@@ -40,7 +40,7 @@ function cartLine(state, line, redraw) {
   return h('div', { class: 'cart-line' },
     h('div', { class: 'grow' }, h('div', { class: 'small strong ellipsis' }, line.product.name), h('div', { class: 'xs muted' }, money(line.product.price))),
     h('div', { class: 'qty' }, h('button', { type: 'button', 'aria-label': 'Decrease', onClick: () => step(-1) }, '−'), h('span', line.qty), h('button', { type: 'button', 'aria-label': 'Increase', onClick: () => step(line.qty < line.product.stockQty ? 1 : 0) }, '+')),
-    h('div', { class: 'num strong', style: { width: '80px' } }, money(line.qty * line.product.price)));
+    h('div', { class: 'num strong w-sm' }, money(line.qty * line.product.price)));
 }
 
 export function shopPanel(shift, state, attendantId, redraw) {
@@ -59,7 +59,7 @@ export function shopPanel(shift, state, attendantId, redraw) {
   return h('div', { class: 'stack' },
     h('div', {}, state.cart.map((l) => cartLine(state, l, redraw))),
     h('div', { class: 'row' }, h('span', { class: 'grow small muted' }, 'Discount'),
-      h('input', { class: 'input num', type: 'number', min: 0, step: 'any', style: { width: '120px' }, value: state.discount || '', 'aria-label': 'Discount amount', onChange: (e) => { state.discount = e.target.value; redraw(); } })),
+      h('input', { class: 'input num w-md', type: 'number', min: 0, step: 'any', value: state.discount || '', 'aria-label': 'Discount amount', onChange: (e) => { state.discount = e.target.value; redraw(); } })),
     statList([{ label: 'Subtotal', value: money(sub) }, discount && { label: 'Discount', value: `−${money(discount)}`, tone: 'neg' }, { label: 'Tax included', value: money(tax) }, { label: 'Total', value: money(total), total: true }]),
     paymentBlock(state, { allowSplit: true, onChange: (full) => (full ? redraw() : null) }),
     button({ label: `Charge ${money(total)}`, variant: 'primary', size: 'lg', icon: 'check', cls: 'pos-charge', onClick: doCharge }));

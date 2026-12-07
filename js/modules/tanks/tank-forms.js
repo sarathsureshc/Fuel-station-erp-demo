@@ -9,7 +9,7 @@ import { dipToLitres, round2 } from '../../services/calc.js';
 import { recordDip, recordReceipt, tankStock } from '../../services/tank.js';
 import { activeTanks, productName } from '../../services/station.js';
 
-const tankOptions = () => activeTanks().map((t) => ({ value: t.id, label: `${t.code} · ${productName(t.productId)}` }));
+const tankOptions = () => activeTanks().map((t) => ({ value: t.id, label: `${t.code}, ${productName(t.productId)}` }));
 
 export function openDipDrawer(onDone, tankId = '') {
   const preview = h('div');
@@ -96,7 +96,7 @@ export function openReceiptDrawer(onDone, tankId = '') {
     if (v.dipAfterMm <= v.dipBeforeMm) return toast('Dip after must be higher than dip before', 'warning');
     try {
       const r = recordReceipt({ ...v, salesDuring: v.salesDuring || 0 });
-      toast(`${r.number} received: ${litres(r.receivedLitres)}${r.shortage > 0 ? ` · short ${litres(r.shortage)}` : ''}`);
+      toast(`${r.number} received: ${litres(r.receivedLitres)}${r.shortage > 0 ? `, short ${litres(r.shortage)}` : ''}`);
       drawer.close();
       onDone?.();
     } catch (err) { toast(err.message, 'danger'); }

@@ -3,6 +3,7 @@
 Storage key: `fd:v1:<collection>`, holding a JSON array of records.
 Every record has `id` (string, `<prefix>_<random8>`), `createdAt` and `updatedAt` (ISO strings).
 Meta keys: `fd:meta` = `{ schemaVersion, seededAt, counters: { INV: 12, SH: 88 … }, closedUntil: 'YYYY-MM-DD' }`.
+Schema history: v1 initial; v2 adds `settings.cashTolerance` (the migration in `db.js` sets 20 on older data and older backups).
 
 Types: `str`, `num`, `bool`, `date` (YYYY-MM-DD), `dt` (ISO datetime), `ref:<collection>`, `enum(a|b)`, `[]` = embedded array.
 
@@ -16,6 +17,7 @@ Types: `str`, `num`, `bool`, `date` (YYYY-MM-DD), `dt` (ISO datetime), `ref:<col
 | volumeUnit | enum(L\|gal) | |
 | dateFormat | str | `DD MMM YYYY` |
 | varianceTolerancePct | num | 0.5 |
+| cashTolerance | num | 20 (shift cash differences up to this amount are not flagged) |
 | lowTankPct | num | 20 |
 | creditMode | enum(block\|warn) | |
 | theme | enum(light\|dark\|system) | |

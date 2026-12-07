@@ -38,7 +38,7 @@ function overview(emp) {
       kpi({ label: 'My sales this month', value: money(series.reduce((a, d) => a + d.total, 0), { compact: true }), icon: 'trending' }),
       kpi({ label: 'Incentive earned', value: money(incentive), icon: 'award', tone: 'accent' }),
       kpi({ label: `${annual?.type.name || 'Leave'} left`, value: `${annual?.left ?? 0} days`, icon: 'plane' })),
-    card({ title: 'My roster · this week & next', body: rosterStrip(emp) }),
+    card({ title: 'My roster, this week & next', body: rosterStrip(emp) }),
     owed > 0 ? h('div', { class: 'demo-banner' }, `Outstanding advance/loan balance: ${money(owed)} — recovered through payroll.`) : null);
 }
 
@@ -53,8 +53,8 @@ export function render(el, _p, query) {
   const draw = () => {
     const body = {
       overview: () => overview(emp),
-      timesheet: () => card({ title: `My daily timings · ${monthName(state.month)}`, flush: true, body: timingsView(emp.id, state.month, draw) }),
-      sales: () => card({ title: `My sales · ${monthName(state.month)}`, body: salesView(emp.id, `${state.month}-01`, today()) }),
+      timesheet: () => card({ title: `My daily timings, ${monthName(state.month)}`, flush: true, body: timingsView(emp.id, state.month, draw) }),
+      sales: () => card({ title: `My sales, ${monthName(state.month)}`, body: salesView(emp.id, `${state.month}-01`, today()) }),
       leave: () => leaveView(emp.id, draw, true),
       advances: () => card({ title: 'My advances & loans', flush: true, body: advancesTable(db.filter('advances', (a) => a.employeeId === emp.id)) }),
       payslips: () => card({ title: 'My payslips', sub: 'Click a payslip to view or print it.', flush: true, body: payslipsView(emp.id) }),
@@ -62,7 +62,7 @@ export function render(el, _p, query) {
     host.replaceChildren(tabs({ items: TABS, active: state.tab, onChange: (k) => { state.tab = k; draw(); } }), body);
   };
   el.append(
-    pageHeader({ title: `Hi, ${emp.name.split(' ')[0]}`, crumbs: 'My HR', desc: h('span', { class: 'row' }, avatar(emp.name), `${emp.designation} · ${emp.code} · today`, dayChip(daySummary(emp.id, today()))),
+    pageHeader({ title: 'My HR', desc: h('span', { class: 'row' }, avatar(emp.name), `${emp.name}, ${emp.designation} (${emp.code}). Today:`, dayChip(daySummary(emp.id, today()))),
       actions: [h('a', { class: 'btn btn-primary', href: '#/time-clock' }, 'Open time clock'), badge('Self-service', 'info')] }),
     host);
   draw();

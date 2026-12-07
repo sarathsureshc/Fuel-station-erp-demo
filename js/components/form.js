@@ -1,13 +1,17 @@
 // Form fields and a config-driven form with validation.
 import { h } from '../core/dom.js';
-import { db } from '../core/db.js';
+import { currencySymbol } from '../core/format.js';
+
+// Rows for `ref` selects come from a source the app registers at boot, so this component never touches storage.
+let refRows = () => [];
+export const setRefSource = (fn) => { refRows = fn; };
 
 // Options for selects: static [{value,label}] or a reference to another collection.
 export function optionsFor(f, values = {}) {
   if (typeof f.options === 'function') return f.options(values);
   if (f.options) return f.options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
   if (f.ref) {
-    const rows = db.all(f.ref).filter(f.refFilter || (() => true));
+    const rows = refRows(f.ref).filter(f.refFilter || (() => true));
     return rows.map((r) => ({ value: r.id, label: f.refLabel ? f.refLabel(r) : r.name || r.code || r.plate || r.id }));
   }
   return [];
@@ -28,7 +32,7 @@ function control(f, value, values) {
     min: f.min, max: f.max, step: f.step ?? (type === 'number' ? 'any' : null), placeholder: f.placeholder,
     maxlength: f.maxlength, inputmode: type === 'number' ? 'decimal' : null,
   });
-  if (f.type === 'money') return h('div', { class: 'input-wrap' }, h('span', { class: 'prefix' }, db.settings().currency || '$'), input);
+  if (f.type === 'money') return h('div', { class: 'input-wrap' }, h('span', { class: 'prefix' }, currencySymbol()), input);
   return input;
 }
 

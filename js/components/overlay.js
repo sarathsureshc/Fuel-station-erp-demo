@@ -37,7 +37,7 @@ export function openModal({ title, body, actions = [], wide = false }) {
   const overlay = h('div', { class: 'overlay' });
   const box = h('div', { class: ['modal', wide && 'wide'], role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
     h('div', { class: 'row' }, h('h2', { class: 'grow' }, title), button({ icon: 'x', variant: 'ghost', size: 'sm', title: 'Close', onClick: () => close() })),
-    body, actions.length ? h('div', { class: 'row', style: { justifyContent: 'flex-end' } }, actions) : null);
+    body, actions.length ? h('div', { class: 'row justify-end' }, actions) : null);
   const untrap = trapEsc(() => close());
   function close() {
     untrap();

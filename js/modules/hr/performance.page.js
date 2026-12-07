@@ -43,7 +43,7 @@ export function render(el) {
     const maxL = Math.max(...rows.flatMap((r) => Object.values(r.litresByProduct)), 1);
     const columns = [
       { key: 'rank', label: '#', sortable: false, render: (r) => h('span', { class: 'rank' }, rows.indexOf(r) + 1) },
-      { key: 'name', label: 'Employee', sort: (r) => r.emp.name, render: (r) => h('div', { class: 'row lb-name' }, avatar(r.emp.name), h('div', {}, h('div', { class: 'strong' }, r.emp.name), h('div', { class: 'xs muted' }, `${r.emp.designation} · ${r.shifts} shift${r.shifts > 1 ? 's' : ''}`))), csv: (r) => r.emp.name },
+      { key: 'name', label: 'Employee', sort: (r) => r.emp.name, render: (r) => h('div', { class: 'row lb-name' }, avatar(r.emp.name), h('div', {}, h('div', { class: 'strong' }, r.emp.name), h('div', { class: 'xs muted' }, `${r.emp.designation}, ${r.shifts} shift${r.shifts > 1 ? 's' : ''}`))), csv: (r) => r.emp.name },
       { key: 'litres', label: 'Fuel litres', width: '220px', render: (r) => fuelMiniBars(r.litresByProduct, maxL), total: (all) => litres(sum(all, (r) => r.litres)), csv: (r) => r.litres },
       { key: 'fuelAmount', label: 'Fuel sales', align: 'right', render: (r) => money(r.fuelAmount), total: (all) => money(sum(all, (r) => r.fuelAmount)) },
       { key: 'shopAmount', label: 'Shop sales', align: 'right', render: (r) => money(r.shopAmount), total: (all) => money(sum(all, (r) => r.shopAmount)) },
@@ -62,12 +62,12 @@ export function render(el) {
         kpi({ label: 'Cash shortages', value: money(sum(rows, (r) => r.shortages)), icon: 'alert', tone: 'danger' }),
         kpi({ label: 'Incentives earned', value: money(sum(rows, (r) => r.incentive)), icon: 'star', tone: 'info' })),
       card({
-        title: 'Leaderboard', sub: `${shortDate(state.from)} – ${shortDate(state.to)} · click a row to see the trend`, flush: true,
+        title: 'Leaderboard', sub: `${shortDate(state.from)} – ${shortDate(state.to)}, click a row to see the trend`, flush: true,
         actions: [h('button', { class: 'btn btn-secondary btn-sm', onClick: () => download(`staff-sales_${state.from}_${state.to}.csv`, toCSV(columns.filter((c) => c.key !== 'rank'), rows)) }, 'Export CSV')],
         body: table({ columns, rows, pageSize: 20, footer: true, onRowClick: (r) => { state.selected = r.employeeId; draw(); } }),
       }),
       card({
-        title: `${sel.emp.name} · daily sales trend`, sub: sel.incentives.map((i) => `${i.rule.name}: ${money(i.amount)}`).join(' · ') || 'No incentives earned in this period',
+        title: `${sel.emp.name}, daily sales trend`, sub: sel.incentives.map((i) => `${i.rule.name}: ${money(i.amount)}`).join(', ') || 'No incentives earned in this period',
         actions: [h('button', { class: 'btn btn-secondary btn-sm', onClick: () => navigate(`/hr/employees/${sel.employeeId}?tab=sales`) }, 'Open profile')],
         body: trend(sel, state.from, state.to),
       }));
@@ -76,7 +76,7 @@ export function render(el) {
   const segWrap = h('span');
   const drawSeg = () => segWrap.replaceChildren(seg({ items: PERIODS, active: state.period, onChange: (k) => { state.period = k; drawSeg(); draw(); } }));
   el.append(pageHeader({
-    title: 'Staff sales performance', crumbs: 'HR', desc: 'Sales done by each employee per day — from nozzle meter readings and POS transactions.',
+    title: 'Staff sales performance', desc: 'Sales done by each employee per day — from nozzle meter readings and POS transactions.',
     actions: [custom, segWrap],
   }), host);
   drawSeg();

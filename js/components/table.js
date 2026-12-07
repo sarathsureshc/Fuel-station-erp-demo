@@ -24,19 +24,26 @@ export function table({ columns, rows, onRowClick, empty, pageSize = 25, sortKey
 
   function headCell(c) {
     const sortable = c.sortable !== false && (c.sort || c.key);
-    const arrow = state.sortKey === c.key ? (state.sortDir === 'asc' ? ' ↑' : ' ↓') : '';
+    const active = state.sortKey === c.key;
+    const arrow = active ? (state.sortDir === 'asc' ? ' ↑' : ' ↓') : '';
+    const sortBy = () => {
+      state.sortDir = active && state.sortDir === 'desc' ? 'asc' : 'desc';
+      state.sortKey = c.key;
+      draw();
+    };
     return h('th', {
       scope: 'col', class: [c.align === 'right' && 'num', sortable && 'sortable'], style: c.width ? { width: c.width } : null,
-      onClick: sortable ? () => {
-        state.sortDir = state.sortKey === c.key && state.sortDir === 'desc' ? 'asc' : 'desc';
-        state.sortKey = c.key;
-        draw();
-      } : null,
+      tabindex: sortable ? '0' : null, 'aria-sort': active ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : null,
+      onClick: sortable ? sortBy : null,
+      onKeydown: sortable ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(); } } : null,
     }, c.label, arrow);
   }
 
   function bodyRow(row) {
-    return h('tr', { class: onRowClick && 'clickable', onClick: onRowClick ? () => onRowClick(row) : null },
+    return h('tr', {
+      class: onRowClick && 'clickable', tabindex: onRowClick ? '0' : null, onClick: onRowClick ? () => onRowClick(row) : null,
+      onKeydown: onRowClick ? (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onRowClick(row); } : null,
+    },
       columns.map((c) => h('td', { class: c.align === 'right' && 'num' }, c.render ? c.render(row) : row[c.key] ?? '—')));
   }
 
@@ -60,7 +67,7 @@ export function table({ columns, rows, onRowClick, empty, pageSize = 25, sortKey
         `${state.page * pageSize + 1}–${Math.min(all.length, (state.page + 1) * pageSize)} of ${all.length}`,
         h('span', { class: 'right row' },
           h('button', { class: 'btn btn-ghost btn-sm btn-icon', disabled: state.page === 0, 'aria-label': 'Previous page', onClick: () => { state.page--; draw(); } }, icon('chevronLeft', 16)),
-          `Page ${state.page + 1} / ${pages}`,
+          `Page ${state.page + 1} of ${pages}`,
           h('button', { class: 'btn btn-ghost btn-sm btn-icon', disabled: state.page >= pages - 1, 'aria-label': 'Next page', onClick: () => { state.page++; draw(); } }, icon('chevronRight', 16)))),
     ].filter(Boolean));
   }

@@ -48,14 +48,7 @@ export function icon(name, size = 18) {
   return h('span', {
     class: 'ico',
     'aria-hidden': 'true',
-    html: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`,
+    html: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`,
   });
 }
 
-// Hash string to a stable color (avatars).
-export function hashColor(text) {
-  const palette = ['#0B5C8A', '#0D9488', '#7C3AED', '#DB2777', '#CA8A04', '#16A34A', '#DC2626', '#2563EB', '#9333EA', '#EA580C'];
-  let n = 0;
-  for (const ch of String(text)) n = (n * 31 + ch.charCodeAt(0)) >>> 0;
-  return palette[n % palette.length];
-}

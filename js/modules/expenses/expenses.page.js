@@ -60,7 +60,7 @@ function recurringCard(month) {
   const cats = db.filter('expenseCategories', (c) => c.recurring);
   const posted = (c) => db.find('expenses', (e) => e.categoryId === c.id && monthOf(e.date) === month);
   const post = (c) => {
-    db.insert('expenses', { date: today(), categoryId: c.id, amount: c.defaultAmount, paidFrom: 'bank', note: `${c.name} · ${monthName(month)} (recurring)` });
+    db.insert('expenses', { date: today(), categoryId: c.id, amount: c.defaultAmount, paidFrom: 'bank', note: `${c.name}, ${monthName(month)} (recurring)` });
     toast(`${c.name} posted for ${monthName(month)}`);
     refresh();
   };
@@ -68,7 +68,7 @@ function recurringCard(month) {
     title: 'Recurring expenses', sub: monthName(month),
     body: cats.length ? h('div', { class: 'stack tight' }, cats.map((c) => {
       const done = posted(c);
-      return h('div', { class: 'row between', style: { padding: '6px 0' } },
+      return h('div', { class: 'row between py-1' },
         h('div', {}, h('div', { class: 'strong' }, c.name), h('div', { class: 'xs muted' }, money(c.defaultAmount))),
         done ? badge(`Posted ${date(done.date)}`, 'success') : can('expenses.edit') ? button({ label: 'Post now', size: 'sm', icon: 'check', onClick: () => post(c) }) : badge('Due', 'warning'));
     })) : emptyState({ icon: 'calendar', title: 'No recurring categories', text: 'Mark a category as recurring in Station Setup.' }),

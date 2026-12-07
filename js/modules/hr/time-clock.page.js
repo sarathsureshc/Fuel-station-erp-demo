@@ -20,16 +20,16 @@ function message(emp, type) {
   const now = new Date();
   const r = rosterFor(emp.id, today());
   if (type === 'in') {
-    if (!r || r.template === 'Off') return `Clocked in at ${time(now.toISOString())} · not rostered today (counts as overtime)`;
+    if (!r || r.template === 'Off') return `Clocked in at ${time(now.toISOString())}, not rostered today (counts as overtime)`;
     const diff = Math.round((now - parseDate(today())) / 60000 - minutesOf(r.start));
-    return `Clocked in at ${time(now.toISOString())} · ${diff > 0 ? `${diff} min late` : `${-diff} min early`} for ${r.template} ${r.start}`;
+    return `Clocked in at ${time(now.toISOString())}, ${diff > 0 ? `${diff} min late` : `${-diff} min early`} for ${r.template} ${r.start}`;
   }
   if (type === 'out') {
     const ts = db.filter('timesheets', (t) => t.employeeId === emp.id).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
     const s = ts ? daySummary(emp.id, ts.date) : null;
-    return `Clocked out at ${time(now.toISOString())}${s ? ` · worked ${hours(s.worked)}${s.ot ? `, overtime ${hours(s.ot)}` : ''}` : ''}. Have a good rest!`;
+    return `Clocked out at ${time(now.toISOString())}${s ? `, worked ${hours(s.worked)}${s.ot ? `, overtime ${hours(s.ot)}` : ''}` : ''}. Have a good rest!`;
   }
-  return type === 'breakStart' ? `Break started at ${time(now.toISOString())}. Enjoy!` : `Welcome back · break ended at ${time(now.toISOString())}`;
+  return type === 'breakStart' ? `Break started at ${time(now.toISOString())}. Enjoy!` : `Welcome back, break ended at ${time(now.toISOString())}`;
 }
 
 export function render(el) {
@@ -56,7 +56,7 @@ export function render(el) {
         if (!emp) return showPin('PIN not recognised — try again');
         showEmployee(emp);
       } }),
-      h('p', { class: 'kiosk-demo' }, 'Demo PINs: ', demo.map((e) => `${e.name.split(' ')[0]} ${e.pin}`).join(' · ')));
+      h('p', { class: 'kiosk-demo' }, 'Demo PINs: ', demo.map((e) => `${e.name.split(' ')[0]} ${e.pin}`).join(', ')));
   }
 
   function showEmployee(emp) {
@@ -66,7 +66,7 @@ export function render(el) {
     const since = open?.punches.at(-1);
     stage.replaceChildren(
       h('div', { class: 'kiosk-emp' }, avatar(emp.name, 'lg'), h('div', {},
-        h('div', { class: 'kiosk-name' }, emp.name), h('div', { class: 'kiosk-sub' }, `${emp.designation} · ${emp.code}`))),
+        h('div', { class: 'kiosk-name' }, emp.name), h('div', { class: 'kiosk-sub' }, `${emp.designation}, ${emp.code}`))),
       h('div', { class: 'kiosk-info' },
         h('div', {}, h('span', 'Today'), h('b', r && r.template !== 'Off' ? `${r.template} ${r.start}–${r.end}` : 'Not rostered')),
         h('div', {}, h('span', 'Post'), h('b', r?.post || '—')),
@@ -90,13 +90,13 @@ export function render(el) {
   }
 
   const user = currentUser();
-  el.append(h('div', { class: 'splash' }, h('div', { class: 'kiosk' },
-    h('div', { class: 'brand', style: { padding: 0, justifyContent: 'center' } }, h('span', { class: 'brand-logo' }, icon('clock', 18)),
-      h('div', { class: 'brand-name' }, 'Staff ', h('span', 'Time Clock'))),
+  el.append(h('div', { class: 'splash ink' }, h('div', { class: 'kiosk' },
+    h('div', { class: 'brand centered' }, h('span', { class: 'brand-logo' }, icon('clock', 18)),
+      h('div', { class: 'brand-name' }, 'Staff time clock')),
     h('div', {}, clock, dateLine),
     stage,
     h('a', { class: 'kiosk-back', href: `#${user ? homeFor(user) : '/login'}` }, icon('chevronLeft', 16), user ? 'Back to FuelDesk' : 'Sign in to FuelDesk'))));
-  document.title = 'Time Clock · FuelDesk';
+  document.title = 'Staff time clock, FuelDesk';
   tick();
   showPin();
 }

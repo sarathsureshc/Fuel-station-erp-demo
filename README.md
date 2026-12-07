@@ -40,6 +40,8 @@ You can switch roles at any time from the user menu (top right). Staff **time cl
 9. Switch to dark mode, and to **Staff** to show self-service My HR.
 
 ## Docs
+- [USER_GUIDE.md](USER_GUIDE.md): every screen explained (what, why, who, how), daily and monthly routines, demo script, FAQ
+- [docs/FuelDesk-User-Manual.pdf](docs/FuelDesk-User-Manual.pdf): illustrated user manual for station staff (source: `docs/manual/manual.html`, printed to PDF from Edge)
 - [AGENTS.md](AGENTS.md): coding rules and conventions
 - [PLAN.md](PLAN.md): scope, architecture, features, workflows
 - [DATA_MODEL.md](DATA_MODEL.md): collections and fields

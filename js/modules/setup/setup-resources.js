@@ -2,11 +2,11 @@
 import { h } from '../../core/dom.js';
 import { db } from '../../core/db.js';
 import { money, litres, qty } from '../../core/format.js';
-import { defineResource } from '../../components/resource.js';
+import { defineResource } from '../shared/resource.js';
 import { badge, fuelChip } from '../../components/ui.js';
 import { openModal } from '../../components/overlay.js';
 import { cylinderCalibration } from '../../services/calc.js';
-import { fuels } from '../../services/station.js';
+import { fuels, productById } from '../../services/station.js';
 
 const EDIT = { edit: 'setup.edit' };
 const ACTIVE = { key: 'active', label: 'Status', type: 'checkbox', checkLabel: 'Active' };
@@ -19,7 +19,7 @@ export const PRODUCTS = defineResource({
   search: ['name', 'code'], filters: ['kind'], defaults: { kind: 'shop', taxRate: 10, unit: 'pc', active: true, stockQty: 0, reorderLevel: 10 },
   columns: [
     { key: 'code', label: 'Code' },
-    { key: 'name', label: 'Name', render: (r) => (r.kind === 'fuel' ? fuelChip(r.id) : r.name) },
+    { key: 'name', label: 'Name', render: (r) => (r.kind === 'fuel' ? fuelChip(productById(r.id)) : r.name) },
     { key: 'kind', label: 'Type', render: (r) => badge(r.kind, KIND_TONE[r.kind]) },
     { key: 'category', label: 'Category' },
     { key: 'price', label: 'Price', align: 'right', format: 'money' },
@@ -44,7 +44,7 @@ export const PRODUCTS = defineResource({
 
 function showCalibration(tank) {
   openModal({
-    title: `Calibration chart · ${tank.code}`, wide: true,
+    title: `Calibration chart, ${tank.code}`, wide: true,
     body: h('div', { class: 'stack tight' },
       h('p', { class: 'small muted' }, `Horizontal cylinder ${tank.diameterMm} mm diameter, ${litres(tank.capacity)}. Dips are converted by linear interpolation.`),
       h('div', { class: 'calib' }, (tank.calibration || []).map((c) => h('span', h('b', `${c.mm} mm`), litres(c.litres))))),
@@ -57,7 +57,7 @@ export const TANKS = defineResource({
   beforeSave: (v) => ({ ...v, calibration: cylinderCalibration(v.capacity, v.diameterMm) }),
   columns: [
     { key: 'code', label: 'Tank' },
-    { key: 'productId', label: 'Product', render: (r) => fuelChip(r.productId) },
+    { key: 'productId', label: 'Product', render: (r) => fuelChip(productById(r.productId)) },
     { key: 'capacity', label: 'Capacity', align: 'right', render: (r) => litres(r.capacity) },
     { key: 'diameterMm', label: 'Diameter', align: 'right', render: (r) => `${r.diameterMm} mm` },
     { key: 'lowPct', label: 'Low alert', align: 'right', render: (r) => `${r.lowPct}%` },
@@ -81,7 +81,7 @@ export const DISPENSERS = defineResource({
   fields: [{ key: 'code', label: 'Code', required: true }, { key: 'make', label: 'Make / model' }, ACTIVE],
 });
 
-const tankLabel = (t) => `${t.code} · ${db.get('products', t.productId)?.name || ''}`;
+const tankLabel = (t) => `${t.code}, ${db.get('products', t.productId)?.name || ''}`;
 export const NOZZLES = defineResource({
   title: 'Nozzles', singular: 'nozzle', collection: 'nozzles', icon: 'droplet', permissions: EDIT, filters: ['dispenserId'], defaults: { active: true, totaliser: 0 },
   sortKey: 'number',
@@ -89,7 +89,7 @@ export const NOZZLES = defineResource({
     { key: 'dispenserId', label: 'Dispenser', ref: 'dispensers' },
     { key: 'number', label: 'Nozzle', render: (r) => `N${r.number}` },
     { key: 'tankId', label: 'Tank', render: (r) => { const t = db.get('tanks', r.tankId); return t ? tankLabel(t) : '—'; } },
-    { key: 'product', label: 'Fuel', sortable: false, render: (r) => fuelChip(db.get('tanks', r.tankId)?.productId) },
+    { key: 'product', label: 'Fuel', sortable: false, render: (r) => fuelChip(productById(db.get('tanks', r.tankId)?.productId)) },
     { key: 'totaliser', label: 'Totaliser', align: 'right', render: (r) => qty(r.totaliser) },
     activeCol,
   ],

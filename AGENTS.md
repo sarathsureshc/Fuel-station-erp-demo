@@ -12,19 +12,19 @@ Pick the **next unchecked task** in PROGRESS.md unless you were told otherwise.
 
 ## 2. Stack (fixed, so don't add to it)
 - Plain HTML + CSS + JavaScript using **ES modules**. No framework, no build step, no TypeScript.
-- No npm dependencies at runtime. The only external resource is the Inter font from Google Fonts, with a system-font fallback.
+- No npm dependencies at runtime. The only external resources are the Public Sans and Barlow Semi Condensed fonts from Google Fonts, with system-font fallbacks.
 - Run it with any static server: `npx serve .` or VS Code "Live Server". ES modules do not load over `file://`.
 - Storage goes **only** through `js/core/db.js`. Never call `localStorage` anywhere else.
 
 ## 3. Code rules
 - **Small files.** Aim for ≤ 200 lines per file and ≤ 40 lines per function. Split when you go over.
 - **Layers:** `components` (UI only, no data access) → `modules` (screens) → `services` (business logic, pure where possible) → `core/db` (storage).
-  A component must never import `db`. A service must never touch the DOM.
-- **Reuse first.** Before you write UI, check `js/components/`. Master-data screens **must** use the resource engine (`defineResource`) and not hand-written CRUD.
+  A component must never import `db`: pass records in as arguments (for example `fuelChip(product)`); `ref` selects in forms read from the source `app.js` registers with `setRefSource`. A service must never touch the DOM.
+- **Reuse first.** Before you write UI, check `js/components/`. Master-data screens **must** use the resource engine (`defineResource` in `js/modules/shared/resource.js`) and not hand-written CRUD. Data-bound UI used by several screens lives in `js/modules/shared/`.
 - **Pure calculations.** All formulas (meter sales, variance, ageing, WAC, tax) go in `js/services/calc.js` as pure functions with no side effects.
 - **Formatting** only through `js/core/format.js` (`money()`, `qty()`, `date()`). Never format inline.
-- **CSS files:** shared styles live in `components.css`; module styles go in `css/ops.css`, `css/hr.css` or `css/backoffice.css`. Positive numbers use `.pos`, and the POS page grid uses `.pos-layout`.
-- **Styling:** use only the CSS variables from `css/tokens.css`. No hex colors in JS or component CSS. No inline styles, except for dynamic values such as a gauge's fill height.
+- **CSS files:** shared controls live in `components.css` and shared domain widgets in `widgets.css`; module styles go in `css/ops.css`, `css/hr.css` or `css/backoffice.css`. Positive numbers use `.pos`, and the POS page grid uses `.pos-layout`.
+- **Styling:** use only the CSS variables from `css/tokens.css`. No hex colors in JS or component CSS. No inline styles, except for dynamic values such as a gauge's fill height; use the layout utilities in `css/base.css` (`gap-*`, `mt-*`, `w-*`, `text-right`…).
 - **Naming:** files `kebab-case.js`; functions `camelCase`; constants `UPPER_SNAKE`; collections plural `camelCase` (`fuelReceipts`).
 - **DOM:** build elements with the `h()` helper from `js/core/dom.js`. Use `innerHTML` only for trusted static SVG icons. Escape all user text.
 - **No dead code**, no commented-out blocks, no `console.log` left behind.
@@ -50,7 +50,7 @@ Pick the **next unchecked task** in PROGRESS.md unless you were told otherwise.
 ## 6. Definition of done
 - Works in the latest Chrome, Edge and Firefox, in light and dark themes, at 1280px and 768px wide.
 - No console errors. Data survives a page reload. "Reset demo data" still works.
-- It follows DESIGN.md: tokens, spacing, empty states, loading and confirm dialogs.
+- It follows DESIGN.md: tokens, spacing, empty states, loading and confirm dialogs. Colour only for exceptions; sentence case; no middot meta strings.
 - Keyboard reachable, with visible focus and labelled inputs.
 - PROGRESS.md is updated.
 

@@ -7,7 +7,7 @@ import { pageHeader, card, button, stepper, fuelChip, statList, emptyState } fro
 import { table, sum } from '../../components/table.js';
 import { toast, openModal } from '../../components/overlay.js';
 import { round2, nozzleLitres } from '../../services/calc.js';
-import { nozzleLabel, employeeName } from '../../services/station.js';
+import { nozzleLabel, employeeName, productById } from '../../services/station.js';
 import { shiftTotals, closeShift } from '../../services/shift.js';
 import { varianceBadge } from './shifts.page.js';
 
@@ -43,9 +43,9 @@ export function render(el, { id }) {
       const out = h('span');
       const update = () => { const l = c.closing === null ? null : round2(c.closing - r.opening - (c.testLitres || 0)); out.textContent = l === null ? '—' : litres(l); out.className = l !== null && l < 0 ? 'neg strong' : 'strong'; drawTotals(); };
       const closingIn = h('input', { class: 'input num', type: 'number', step: 'any', min: r.opening, value: c.closing ?? '', 'aria-label': `Closing ${nozzleLabel(db.get('nozzles', r.nozzleId))}`, onInput: (e) => { c.closing = e.target.value === '' ? null : Number(e.target.value); update(); } });
-      const testIn = h('input', { class: 'input num', type: 'number', step: 'any', min: 0, value: c.testLitres || '', style: { width: '90px' }, 'aria-label': 'Test litres', onInput: (e) => { c.testLitres = Number(e.target.value) || 0; update(); } });
+      const testIn = h('input', { class: 'input num w-sm', type: 'number', step: 'any', min: 0, value: c.testLitres || '', 'aria-label': 'Test litres', onInput: (e) => { c.testLitres = Number(e.target.value) || 0; update(); } });
       update();
-      return h('tr', h('td', { class: 'strong' }, nozzleLabel(db.get('nozzles', r.nozzleId))), h('td', fuelChip(db.get('tanks', db.get('nozzles', r.nozzleId).tankId)?.productId)),
+      return h('tr', h('td', { class: 'strong' }, nozzleLabel(db.get('nozzles', r.nozzleId))), h('td', fuelChip(productById(db.get('tanks', db.get('nozzles', r.nozzleId).tankId)?.productId))),
         h('td', employeeName(r.attendantId)), h('td', { class: 'num' }, dec(r.opening)), h('td', { class: 'num' }, closingIn), h('td', { class: 'num' }, testIn), h('td', { class: 'num' }, out));
     });
     const next = () => {
@@ -122,7 +122,7 @@ function denomCounter(onUse) {
   const recalc = () => { totalEl.textContent = money(DENOMS.reduce((a, d) => a + d * (counts[d] || 0), 0)); };
   const m = openModal({
     title: 'Count cash by denomination',
-    body: h('div', { class: 'stack' }, h('div', { class: 'denoms' }, DENOMS.map((d) => h('label', h('span', { style: { width: '54px' } }, money(d)), '×',
+    body: h('div', { class: 'stack' }, h('div', { class: 'denoms' }, DENOMS.map((d) => h('label', h('span', { class: 'w-xs' }, money(d)), '×',
       h('input', { class: 'input num', type: 'number', min: 0, 'aria-label': `Count of ${d}`, onInput: (e) => { counts[d] = Number(e.target.value) || 0; recalc(); } })))), totalEl),
     actions: [button({ label: 'Cancel', onClick: () => m.close() }), button({ label: 'Use total', variant: 'primary', onClick: () => { onUse(round2(DENOMS.reduce((a, d) => a + d * (counts[d] || 0), 0))); m.close(); } })],
   });

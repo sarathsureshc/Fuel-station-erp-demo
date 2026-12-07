@@ -7,7 +7,7 @@ import { navigate } from '../../core/router.js';
 import { button, fuelChip, badge } from '../../components/ui.js';
 import { form } from '../../components/form.js';
 import { openDrawer, toast } from '../../components/overlay.js';
-import { activeNozzles, nozzleLabel, productOfNozzle, forecourtStaff, cashiers, activeEmployees } from '../../services/station.js';
+import { activeNozzles, nozzleLabel, productOfNozzle, forecourtStaff, cashiers, activeEmployees, productById } from '../../services/station.js';
 import { openShift, openShifts, shiftTemplates } from '../../services/shift.js';
 
 const defaultTemplate = () => {
@@ -34,7 +34,7 @@ export function openShiftDrawer() {
     fields: [
       { key: 'date', label: 'Business date', type: 'date', required: true },
       { key: 'template', label: 'Shift', type: 'select', required: true, options: shiftTemplates().map((t) => ({ value: t.name, label: `${t.name} (${t.start}–${t.end})` })) },
-      { key: 'cashierId', label: 'Shop cashier', type: 'select', options: activeEmployees().map((e) => ({ value: e.id, label: `${e.name} · ${e.designation}` })) },
+      { key: 'cashierId', label: 'Shop cashier', type: 'select', options: activeEmployees().map((e) => ({ value: e.id, label: `${e.name}, ${e.designation}` })) },
       { key: 'openingFloat', label: 'Opening cash float', type: 'money', min: 0 },
     ],
     values: { date: today(), template: defaultTemplate(), openingFloat: 200 },
@@ -56,7 +56,7 @@ export function openShiftDrawer() {
           h('option', { value: '' }, '— not in use —'),
           staff.map((e) => h('option', { value: e.id, selected: e.id === plan.forNozzle(n) }, e.name)));
         selects[n.id] = sel;
-        return h('tr', h('td', { class: 'strong' }, nozzleLabel(n)), h('td', fuelChip(productOfNozzle(n)?.id)), h('td', { class: 'num' }, dec(n.totaliser)), h('td', sel));
+        return h('tr', h('td', { class: 'strong' }, nozzleLabel(n)), h('td', fuelChip(productById(productOfNozzle(n)?.id))), h('td', { class: 'num' }, dec(n.totaliser)), h('td', sel));
       })))
       : h('p', { class: 'muted' }, 'All nozzles are already in an open shift. Close the current shift first.'));
   }
@@ -68,7 +68,7 @@ export function openShiftDrawer() {
     if (!assignments.length) return toast('Assign at least one nozzle', 'warning');
     try {
       const shift = openShift({ ...vals, openingFloat: vals.openingFloat || 0, assignments });
-      toast(`Shift ${shift.number} opened · prices locked`);
+      toast(`Shift ${shift.number} opened, prices locked`);
       drawer.close();
       navigate(`/shifts/${shift.id}`);
     } catch (err) { toast(err.message, 'danger'); }

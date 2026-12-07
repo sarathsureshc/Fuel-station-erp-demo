@@ -1,6 +1,6 @@
 # UI_UX_PLAN.md: FuelDesk UI/UX audit and redesign plan (v2)
 
-Status: **proposal, waiting for approval.** No code has changed yet.
+Status: **approved and implemented on 2026-12-07** (see PROGRESS.md). Deviations: R0 style tile skipped at the user's request to implement directly; low-traffic screens were not merged into tabs, because collapsible nav groups solved the length problem without moving features.
 Date: 2026-12-06. Inputs: 26 screenshots of the current build (light/dark, 1280/768/390px, all 5 roles), WCAG contrast measured on the live tokens, and the workflows in PLAN.md.
 
 v2 replaces the "Petrol & Brass" direction. That palette still followed a "premium SaaS" formula: dark navy, one metallic accent and big rounded cards. This version starts from how fuel stations and industrial operators actually work.

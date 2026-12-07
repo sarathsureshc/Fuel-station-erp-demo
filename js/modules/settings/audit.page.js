@@ -28,7 +28,7 @@ export function render(el) {
   draw();
   const exportCsv = () => download('audit-log.csv', toCSV(columns.map((c) => ({ label: c.label, csv: c.csv || ((r) => r[c.key]) })), rows()));
   el.append(
-    pageHeader({ title: 'Audit Log', desc: 'A tamper-evident trail of who changed what, and when.', actions: button({ label: 'Export CSV', icon: 'download', onClick: exportCsv }) }),
+    pageHeader({ title: 'Audit log', desc: 'A tamper-evident trail of who changed what, and when.', actions: button({ label: 'Export CSV', icon: 'download', onClick: exportCsv }) }),
     card({
       flush: true,
       body: [filterBar({

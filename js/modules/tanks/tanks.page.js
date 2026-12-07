@@ -8,7 +8,7 @@ import { navigate, refresh } from '../../core/router.js';
 import { pageHeader, card, button, tabs, badge, fuelChip, progress, fuelColor } from '../../components/ui.js';
 import { table, sum } from '../../components/table.js';
 import { tankGauge } from '../../components/widgets.js';
-import { activeTanks, userName, supplierName } from '../../services/station.js';
+import { activeTanks, userName, supplierName, productById } from '../../services/station.js';
 import { tankStock, daysOfCover, lastDip, reconciliation } from '../../services/tank.js';
 import { openDipDrawer, openReceiptDrawer } from './tank-forms.js';
 
@@ -19,15 +19,15 @@ export const reconBadge = (r) => ({ ok: badge('Within tolerance', 'success'), ou
 function tanksTab() {
   const tanks = activeTanks();
   return h('div', { class: 'stack' },
-    card({ body: h('div', { class: 'tanks' }, tanks.map((t) => tankGauge({ tank: t, stock: tankStock(t), onClick: () => navigate(`/tanks/${t.id}`) }))) }),
+    card({ body: h('div', { class: 'tanks' }, tanks.map((t) => tankGauge({ tank: t, product: db.get('products', t.productId), stock: tankStock(t), onClick: () => navigate(`/tanks/${t.id}`) }))) }),
     card({ flush: true, body: table({
       rows: tanks, footer: false, onRowClick: (t) => navigate(`/tanks/${t.id}`),
       columns: [
         { key: 'code', label: 'Tank', render: (t) => h('span', { class: 'strong' }, t.code) },
-        { key: 'productId', label: 'Product', render: (t) => fuelChip(t.productId) },
+        { key: 'productId', label: 'Product', render: (t) => fuelChip(productById(t.productId)) },
         { key: 'capacity', label: 'Capacity', align: 'right', render: (t) => litres(t.capacity) },
         { key: 'stock', label: 'Book stock', align: 'right', sort: tankStock, render: (t) => litres(tankStock(t)) },
-        { key: 'fill', label: 'Fill', sortable: false, render: (t) => { const p = (tankStock(t) / t.capacity) * 100; return h('div', { class: 'row', style: { minWidth: '140px' } }, h('div', { class: 'grow' }, progress(p, p < t.lowPct ? 'var(--danger)' : fuelColor(db.get('products', t.productId)))), h('span', { class: 'xs num' }, pct(p, 0))); } },
+        { key: 'fill', label: 'Fill', sortable: false, render: (t) => { const p = (tankStock(t) / t.capacity) * 100; return h('div', { class: 'row minw-lg' }, h('div', { class: 'grow' }, progress(p, p < t.lowPct ? 'var(--danger)' : fuelColor(db.get('products', t.productId)))), h('span', { class: 'xs num' }, pct(p, 0))); } },
         { key: 'ullage', label: 'Ullage', align: 'right', render: (t) => litres(t.capacity * (t.safeFillPct / 100) - tankStock(t)) },
         { key: 'cover', label: 'Days of cover', align: 'right', sort: (t) => daysOfCover(t), render: (t) => { const c = daysOfCover(t); return c === null ? '—' : h('span', { class: c < 2 ? 'neg strong' : '' }, c.toFixed(1)); } },
         { key: 'dip', label: 'Last dip', render: (t) => (lastDip(t.id) ? dateTime(lastDip(t.id).at) : '—') },
@@ -42,7 +42,7 @@ function dipsTab() {
     columns: [
       { key: 'at', label: 'Time', render: (d) => dateTime(d.at) },
       { key: 'tankId', label: 'Tank', render: (d) => tankCode(d.tankId) },
-      { key: 'product', label: 'Product', render: (d) => fuelChip(db.get('tanks', d.tankId)?.productId) },
+      { key: 'product', label: 'Product', render: (d) => fuelChip(productById(db.get('tanks', d.tankId)?.productId)) },
       { key: 'dipMm', label: 'Dip (mm)', align: 'right', render: (d) => int(d.dipMm) },
       { key: 'litres', label: 'Volume', align: 'right', render: (d) => litres(d.litres) },
       { key: 'waterMm', label: 'Water (mm)', align: 'right', render: (d) => (d.waterMm > 5 ? badge(`${d.waterMm}`, 'warning') : String(d.waterMm || 0)) },
@@ -58,9 +58,9 @@ function deliveriesTab() {
     columns: [
       { key: 'number', label: 'Receipt', render: (r) => h('span', { class: 'strong' }, r.number) },
       { key: 'at', label: 'Time', render: (r) => dateTime(r.at) },
-      { key: 'tankId', label: 'Tank', render: (r) => h('span', {}, tankCode(r.tankId), ' ', fuelChip(db.get('tanks', r.tankId)?.productId)) },
+      { key: 'tankId', label: 'Tank', render: (r) => h('span', {}, tankCode(r.tankId), ' ', fuelChip(productById(db.get('tanks', r.tankId)?.productId))) },
       { key: 'supplierId', label: 'Supplier', render: (r) => supplierName(r.supplierId) },
-      { key: 'invoiceNo', label: 'Invoice / tanker', render: (r) => `${r.invoiceNo} · ${r.tankerNo}` },
+      { key: 'invoiceNo', label: 'Invoice / tanker', render: (r) => `${r.invoiceNo}, ${r.tankerNo}` },
       { key: 'invoicedLitres', label: 'Invoiced', align: 'right', render: (r) => litres(r.invoicedLitres), total: (x) => litres(sum(x, (r) => r.invoicedLitres)) },
       { key: 'receivedLitres', label: 'Received', align: 'right', render: (r) => litres(r.receivedLitres), total: (x) => litres(sum(x, (r) => r.receivedLitres)) },
       { key: 'shortage', label: 'Shortage', align: 'right', render: shortageBadge, total: (x) => litres(sum(x, (r) => r.shortage)) },
@@ -71,13 +71,13 @@ function deliveriesTab() {
 
 function reconTab(state, redraw) {
   const rows = activeTanks().map((t) => reconciliation(t.id, state.date));
-  const picker = h('input', { class: 'input', type: 'date', value: state.date, max: today(), 'aria-label': 'Reconciliation date', style: { width: 'auto' }, onChange: (e) => { state.date = e.target.value; redraw(); } });
+  const picker = h('input', { class: 'input w-auto', type: 'date', value: state.date, max: today(), 'aria-label': 'Reconciliation date', onChange: (e) => { state.date = e.target.value; redraw(); } });
   return card({
-    title: `Daily reconciliation · ${fmtDate(state.date)}`, sub: `Book = opening dip + receipts − meter sales. Tolerance ±${db.settings().varianceTolerancePct}% of sales.`, actions: [picker], flush: true,
+    title: `Daily reconciliation, ${fmtDate(state.date)}`, sub: `Book = opening dip + receipts − meter sales. Tolerance ±${db.settings().varianceTolerancePct}% of sales.`, actions: [picker], flush: true,
     body: table({
       rows, footer: false, onRowClick: (r) => navigate(`/tanks/${r.tankId}`),
       columns: [
-        { key: 'tankId', label: 'Tank', render: (r) => h('span', { class: 'row' }, h('b', tankCode(r.tankId)), fuelChip(db.get('tanks', r.tankId)?.productId)) },
+        { key: 'tankId', label: 'Tank', render: (r) => h('span', { class: 'row' }, h('b', tankCode(r.tankId)), fuelChip(productById(db.get('tanks', r.tankId)?.productId))) },
         { key: 'opening', label: 'Opening dip', align: 'right', render: (r) => (r.opening === null ? '—' : litres(r.opening)) },
         { key: 'receipts', label: 'Receipts', align: 'right', render: (r) => litres(r.receipts) },
         { key: 'sales', label: 'Meter sales', align: 'right', render: (r) => litres(r.sales) },
@@ -101,7 +101,7 @@ export function render(el) {
   };
   el.append(
     pageHeader({
-      title: 'Tanks & Wet Stock', desc: 'Physical dips vs book stock, fuel deliveries and daily variance control.',
+      title: 'Tanks & wet stock', desc: 'Physical dips vs book stock, fuel deliveries and daily variance control.',
       actions: [
         can('tanks.dip') && button({ label: 'Record dip', icon: 'droplet', onClick: () => openDipDrawer(refresh) }),
         can('tanks.receive') && button({ label: 'Receive fuel', icon: 'truck', variant: 'primary', onClick: () => openReceiptDrawer(refresh) }),

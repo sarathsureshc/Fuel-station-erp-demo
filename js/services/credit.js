@@ -19,7 +19,7 @@ export function ledger(customerId) {
   const c = db.get('customers', customerId);
   const rows = [
     ...creditSalesOf(customerId).map((s) => ({ date: s.at, type: 'Sale', ref: s.number, debit: creditAmount(s), credit: 0, vehicleId: s.vehicleId })),
-    ...paymentsOf(customerId).map((p) => ({ date: p.date, type: 'Payment', ref: `${p.method}${p.ref ? ` · ${p.ref}` : ''}`, debit: 0, credit: p.amount })),
+    ...paymentsOf(customerId).map((p) => ({ date: p.date, type: 'Payment', ref: `${p.method}${p.ref ? `, ${p.ref}` : ''}`, debit: 0, credit: p.amount })),
   ].sort((a, b) => a.date.localeCompare(b.date));
   let bal = c?.openingBalance || 0;
   const opening = { date: c?.createdAt || '', type: 'Opening balance', ref: '', debit: bal, credit: 0, balance: bal };

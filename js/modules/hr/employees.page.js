@@ -8,7 +8,7 @@ import { today } from '../../core/time.js';
 import { pageHeader, card, button, kpi, statusBadge } from '../../components/ui.js';
 import { table } from '../../components/table.js';
 import { filterBar } from '../../components/widgets.js';
-import { defineResource, openResourceForm } from '../../components/resource.js';
+import { defineResource, openResourceForm } from '../shared/resource.js';
 import { toCSV, download } from '../../core/csv.js';
 import { daySummary } from '../../services/hr/timesheet.js';
 import { empCell, dayChip } from './hr-ui.js';
@@ -75,7 +75,7 @@ export function render(el) {
 
   el.append(
     pageHeader({
-      title: 'Employees', crumbs: 'HR', desc: 'Staff directory, job and pay details. Click a person to open their full profile.',
+      title: 'Employees', desc: 'Staff directory, job and pay details. Click a person to open their full profile.',
       actions: [button({ label: 'Export', icon: 'download', onClick: exportCsv }), can('hr.edit') && button({ label: 'New employee', icon: 'plus', variant: 'primary', onClick: () => editEmployee(null, () => navigate('/hr/employees')) })],
     }),
     h('div', { class: 'grid kpis' },

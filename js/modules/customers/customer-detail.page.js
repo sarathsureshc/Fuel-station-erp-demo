@@ -8,7 +8,7 @@ import { pageHeader, card, button, badge, statusBadge, avatar, statList, progres
 import { table, sum } from '../../components/table.js';
 import { printDoc, toast, confirm } from '../../components/overlay.js';
 import { docShell } from '../../components/widgets.js';
-import { openResourceForm, resourceView } from '../../components/resource.js';
+import { openResourceForm, resourceView } from '../shared/resource.js';
 import { urlTabs } from '../../components/page-tabs.js';
 import { ledger, ageing, customerSummary, unbilledSales, createInvoice, invoiceStatus } from '../../services/credit.js';
 import { creditAmount } from '../../services/sales.js';
@@ -25,11 +25,11 @@ function header(c, s) {
       avatar(c.name, 'lg'),
       h('div', { class: 'grow' },
         h('div', { class: 'row wrap' }, h('h1', c.name), badge(c.type, 'primary'), s.overLimit && badge('Over credit limit', 'danger'), c.active === false && badge('Inactive')),
-        h('div', { class: 'small muted' }, [c.phone, c.email, c.taxId && `Tax ID ${c.taxId}`, `${c.termsDays}-day terms`].filter(Boolean).join(' · '))),
+        h('div', { class: 'small muted' }, [c.phone, c.email, c.taxId && `Tax ID ${c.taxId}`, `${c.termsDays}-day terms`].filter(Boolean).join(', '))),
       h('div', { class: 'mini-stats' },
         h('div', {}, h('b', { class: s.overLimit ? 'neg' : '' }, money(s.outstanding)), h('span', 'Outstanding')),
         h('div', {}, h('b', money(c.creditLimit)), h('span', 'Credit limit')),
-        h('div', { style: { minWidth: '140px' } }, h('b', pct(s.utilisation, 0)), progress(s.utilisation, s.overLimit ? 'var(--danger)' : 'var(--primary)'), h('span', 'Utilisation')))),
+        h('div', { class: 'minw-lg' }, h('b', pct(s.utilisation, 0)), progress(s.utilisation, s.overLimit ? 'var(--danger)' : 'var(--primary)'), h('span', 'Utilisation')))),
   });
 }
 
@@ -52,7 +52,7 @@ function ledgerTable(c) {
     columns: [
       { key: 'date', label: 'Date', sort: (r) => r.i, render: (r) => (r.type === 'Opening balance' ? '—' : dateTime(r.date)) },
       { key: 'type', label: 'Type', render: (r) => (r.type === 'Payment' ? badge('Payment', 'success') : r.type === 'Sale' ? badge('Sale', 'info') : badge(r.type)) },
-      { key: 'ref', label: 'Reference', render: (r) => [r.ref, r.vehicleId ? ` · ${plate(r.vehicleId)}` : ''].join('') },
+      { key: 'ref', label: 'Reference', render: (r) => [r.ref, r.vehicleId ? `, ${plate(r.vehicleId)}` : ''].join('') },
       { key: 'debit', label: 'Charge', align: 'right', render: (r) => (r.debit ? money(r.debit) : '') },
       { key: 'credit', label: 'Paid', align: 'right', render: (r) => (r.credit ? h('span', { class: 'up' }, money(r.credit)) : '') },
       { key: 'balance', label: 'Balance', align: 'right', render: (r) => h('span', { class: 'strong' }, money(r.balance)) },
@@ -106,11 +106,11 @@ function unbilledCard(c) {
 function printInvoice(inv) {
   const c = db.get('customers', inv.customerId);
   const sales = inv.saleIds.map((id) => db.get('sales', id)).filter(Boolean).map(saleRow);
-  printDoc(docShell({
-    title: 'Tax Invoice', number: inv.number, dateStr: inv.date,
+  printDoc(docShell({ station: db.settings(),
+    title: 'Tax invoice', number: inv.number, dateStr: inv.date,
     body: h('div', {},
-      h('p', h('b', 'Bill to: '), c.name, ` · ${c.address || ''} · Tax ID ${c.taxId || '—'}`),
-      h('p', `Period ${date(inv.periodFrom)} – ${date(inv.periodTo)} · Due ${date(inv.dueDate)}`),
+      h('p', h('b', 'Bill to: '), c.name, `, ${c.address || ''}, Tax ID ${c.taxId || '—'}`),
+      h('p', `Period ${date(inv.periodFrom)} – ${date(inv.periodTo)}, Due ${date(inv.dueDate)}`),
       h('table', h('thead', h('tr', ['Date', 'Receipt', 'Vehicle', 'Product', 'Qty', 'Amount'].map((t) => h('th', t)))),
         h('tbody', sales.map((s) => h('tr', h('td', date(s.at)), h('td', s.number), h('td', s.plate), h('td', s.product), h('td', { class: 'num' }, litres(s.qty)), h('td', { class: 'num' }, money(s.amount))))),
         h('tfoot', h('tr', { class: 'total-row' }, h('td', { colspan: 5 }, `Total (incl. tax ${money(inv.tax)})`), h('td', { class: 'num' }, money(inv.amount))))),
@@ -120,12 +120,12 @@ function printInvoice(inv) {
 
 function printStatement(c) {
   const rows = ledger(c.id);
-  printDoc(docShell({
+  printDoc(docShell({ station: db.settings(),
     title: 'Statement of Account', number: c.name, dateStr: new Date().toISOString().slice(0, 10),
     body: h('div', {},
       h('table', h('thead', h('tr', ['Date', 'Type', 'Reference', 'Charge', 'Paid', 'Balance'].map((t) => h('th', t)))),
         h('tbody', rows.map((r) => h('tr', h('td', r.type === 'Opening balance' ? '' : date(r.date)), h('td', r.type), h('td', r.ref), h('td', { class: 'num' }, r.debit ? money(r.debit) : ''), h('td', { class: 'num' }, r.credit ? money(r.credit) : ''), h('td', { class: 'num' }, money(r.balance)))))),
-      h('div', { class: 'two' }, h('div', AGE_BUCKETS.map((b) => h('div', `${b} days: ${money(ageing(c.id)[b])}`))), h('h1', { style: { textAlign: 'right' } }, `Balance due ${money(rows.at(-1).balance)}`))),
+      h('div', { class: 'two' }, h('div', AGE_BUCKETS.map((b) => h('div', `${b} days: ${money(ageing(c.id)[b])}`))), h('h1', { class: 'text-right' }, `Balance due ${money(rows.at(-1).balance)}`))),
   }));
 }
 
@@ -138,7 +138,7 @@ export function render(el, { id }, query) {
   const monthSales = sumBy(db.filter('sales', (x) => x.customerId === id && x.status !== 'void' && dateOf(x.at) >= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)), creditAmount);
   const views = {
     ledger: () => h('div', { class: 'grid c2-1' }, card({ title: 'Account ledger', flush: true, body: ledgerTable(c) }), h('div', { class: 'stack' }, ageingCard(c),
-      card({ title: 'Account summary', body: statList([{ label: 'Credit sales (30 days)', value: money(monthSales) }, { label: 'Last payment', value: lastPay ? `${money(lastPay.amount)} · ${date(lastPay.date)}` : '—' }, { label: 'Available credit', value: money(Math.max(0, c.creditLimit - s.outstanding)), tone: s.overLimit ? 'neg' : 'up' }]) }))),
+      card({ title: 'Account summary', body: statList([{ label: 'Credit sales (30 days)', value: money(monthSales) }, { label: 'Last payment', value: lastPay ? `${money(lastPay.amount)}, ${date(lastPay.date)}` : '—' }, { label: 'Available credit', value: money(Math.max(0, c.creditLimit - s.outstanding)), tone: s.overLimit ? 'neg' : 'up' }]) }))),
     invoices: () => card({ title: 'Invoices', flush: true, body: invoiceTable(c) }),
     unbilled: () => unbilledCard(c),
     vehicles: () => resourceView(vehicleResource(id)),

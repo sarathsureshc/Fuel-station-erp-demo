@@ -40,7 +40,7 @@ function overview(emp) {
   return h('div', { class: 'grid c3' },
     card({ title: 'Personal', body: statList([
       { label: 'Phone', value: emp.phone }, { label: 'Date of birth', value: fmtDate(emp.dob) }, { label: 'National ID', value: emp.nationalId || '—' },
-      { label: 'Address', value: emp.address || '—' }, { label: 'Emergency contact', value: emp.emergencyContact ? `${emp.emergencyContact.name} · ${emp.emergencyContact.phone}` : '—' },
+      { label: 'Address', value: emp.address || '—' }, { label: 'Emergency contact', value: emp.emergencyContact ? `${emp.emergencyContact.name}, ${emp.emergencyContact.phone}` : '—' },
     ]) }),
     card({ title: 'Job', body: statList([
       { label: 'Code', value: emp.code }, { label: 'Designation', value: emp.designation }, { label: 'Department', value: emp.department },
@@ -72,9 +72,9 @@ export function render(el, { id }, query) {
 
   const views = {
     overview: () => overview(emp),
-    timings: () => card({ title: `Daily work timings · ${monthName(state.month)}`, sub: 'Scheduled vs actual. Click a day to view punches or correct it.', actions: [monthBar()], flush: true, body: timingsView(emp.id, state.month, rerender) }),
-    attendance: () => card({ title: `Attendance · ${monthName(state.month)}`, actions: [monthBar()], body: registerRow(emp.id, state.month) }),
-    sales: () => card({ title: `Sales performance · ${monthName(state.month)}`, sub: 'Litres and amounts from nozzles assigned in shifts, plus POS sales.', actions: [monthBar()], body: salesView(emp.id, `${state.month}-01`, monthDays(state.month).at(-1) < today() ? monthDays(state.month).at(-1) : today()) }),
+    timings: () => card({ title: `Daily work timings, ${monthName(state.month)}`, sub: 'Scheduled vs actual. Click a day to view punches or correct it.', actions: [monthBar()], flush: true, body: timingsView(emp.id, state.month, rerender) }),
+    attendance: () => card({ title: `Attendance, ${monthName(state.month)}`, actions: [monthBar()], body: registerRow(emp.id, state.month) }),
+    sales: () => card({ title: `Sales performance, ${monthName(state.month)}`, sub: 'Litres and amounts from nozzles assigned in shifts, plus POS sales.', actions: [monthBar()], body: salesView(emp.id, `${state.month}-01`, monthDays(state.month).at(-1) < today() ? monthDays(state.month).at(-1) : today()) }),
     leave: () => leaveView(emp.id, rerender),
     advances: () => card({ title: 'Advances & loans', flush: true, actions: [can('payroll.prepare') && button({ label: 'Issue advance', icon: 'plus', size: 'sm', variant: 'primary', onClick: () => openAdvanceForm(emp.id, rerender) })], body: advancesTable(db.filter('advances', (a) => a.employeeId === emp.id)) }),
     payslips: () => card({ title: 'Payslips', flush: true, body: payslipsView(emp.id) }),
@@ -87,8 +87,8 @@ export function render(el, { id }, query) {
         avatar(fresh.name, 'lg'),
         h('div', { class: 'grow' },
           h('div', { class: 'row wrap' }, h('h1', fresh.name), badge(fresh.designation, 'primary'), statusBadge(fresh.status)),
-          h('div', { class: 'muted small' }, `${fresh.code} · ${fresh.department} · ${fresh.phone} · joined ${fmtDate(fresh.joinDate)}`),
-          h('div', { class: 'row', style: { marginTop: '6px' } }, h('span', { class: 'small muted' }, 'Today:'), dayChip(daySummary(fresh.id, today())))),
+          h('div', { class: 'muted small' }, `${fresh.code}, ${fresh.department}, ${fresh.phone}, joined ${fmtDate(fresh.joinDate)}`),
+          h('div', { class: 'row mt-1' }, h('span', { class: 'small muted' }, 'Today:'), dayChip(daySummary(fresh.id, today())))),
         monthStats(fresh, monthOf(today()))) }),
       tabs({ items: TABS, active: state.tab, onChange: (k) => { state.tab = k; draw(); } }),
       views[state.tab]());

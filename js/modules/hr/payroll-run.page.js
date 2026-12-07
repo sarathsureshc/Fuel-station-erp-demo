@@ -60,7 +60,7 @@ function openAdjust(run, line) {
   const read = (rows) => rows.map((r) => ({ label: r.label.value.trim(), amount: Number(r.amount.value) })).filter((r) => r.label && r.amount > 0);
   const block = (title, rows) => h('div', { class: 'stack tight' }, h('h3', title), rows.map((r) => h('div', { class: 'adj-row' }, r.label, r.amount)));
   const d = openDrawer({
-    title: `Adjust · ${empName(line.employeeId)}`, sub: `${monthName(run.month)} · e.g. bonus, uniform, fine`,
+    title: `Adjust, ${empName(line.employeeId)}`, sub: `${monthName(run.month)}, e.g. bonus, uniform, fine`,
     body: h('div', { class: 'stack' }, block('Other earnings', earn), block('Other deductions', ded)),
     actions: [button({ label: 'Cancel', onClick: () => d.close() }), button({ label: 'Save adjustments', variant: 'primary', icon: 'check', onClick: () => {
       setAdjustments(run.id, line.employeeId, { otherEarnings: read(earn), otherDeductions: read(ded) });
@@ -84,7 +84,7 @@ export function render(el, { id }) {
   const host = h('div');
   const stepHost = h('div');
   const draft = run.status === 'draft';
-  const nameCol = { key: 'name', label: 'Employee', sort: (l) => empName(l.employeeId), render: (l) => empCell(db.get('employees', l.employeeId), `${db.get('employees', l.employeeId).designation} · ${l.salaryType}`), csv: (l) => empName(l.employeeId) };
+  const nameCol = { key: 'name', label: 'Employee', sort: (l) => empName(l.employeeId), render: (l) => empCell(db.get('employees', l.employeeId), `${db.get('employees', l.employeeId).designation}, ${l.salaryType}`), csv: (l) => empName(l.employeeId) };
   const actionCol = { key: 'act', label: '', sortable: false, render: (l) => h('div', { class: 'row' },
     draft && can('payroll.prepare') && button({ label: 'Adjust', size: 'sm', variant: 'ghost', icon: 'edit', onClick: (e) => { e.stopPropagation(); openAdjust(run, l); } }),
     button({ label: 'Payslip', size: 'sm', variant: 'ghost', icon: 'eye', onClick: (e) => { e.stopPropagation(); payslipPreview(run, l); } })) };
@@ -94,12 +94,12 @@ export function render(el, { id }) {
     host.replaceChildren(table({ columns: [nameCol, ...VIEWS[view], actionCol], rows: run.lines, pageSize: 50, sortKey: 'name', sortDir: 'asc', onRowClick: (l) => payslipPreview(run, l) }));
   };
   const registerCsv = () => download(`salary-register_${run.month}.csv`, toCSV([nameCol, ...VIEWS[0], ...VIEWS[1], ...VIEWS[2], ...VIEWS[4].slice(2)].map((c) => ({ label: c.label, csv: c.csv || ((l) => (c.key === 'other' ? '' : l[c.key])) })), run.lines));
-  const printAll = () => printDoc(h('div', {}, run.lines.map((l) => h('div', { style: { pageBreakAfter: 'always' } }, payslipDoc(run, l)))));
+  const printAll = () => printDoc(h('div', {}, run.lines.map((l) => h('div', { class: 'page-break' }, payslipDoc(run, l)))));
 
   el.append(
     pageHeader({
-      title: `Payroll · ${monthName(run.month)}`, crumbs: h('a', { href: '#/hr/payroll' }, '← Payroll runs'),
-      desc: h('span', { class: 'row' }, statusBadge(run.status), run.approvedAt ? h('span', { class: 'small muted' }, `Approved ${dateTime(run.approvedAt)}`) : null, run.paidAt ? h('span', { class: 'small muted' }, `· Paid ${dateTime(run.paidAt)}`) : null),
+      title: `Payroll, ${monthName(run.month)}`, crumbs: h('a', { href: '#/hr/payroll' }, '← Payroll runs'),
+      desc: h('span', { class: 'row' }, statusBadge(run.status), run.approvedAt ? h('span', { class: 'small muted' }, `Approved ${dateTime(run.approvedAt)}`) : null, run.paidAt ? h('span', { class: 'small muted' }, `Paid ${dateTime(run.paidAt)}`) : null),
       actions: [
         button({ label: 'Salary register', icon: 'download', onClick: registerCsv }),
         run.status !== 'draft' && button({ label: 'Print payslips', icon: 'printer', onClick: printAll }),

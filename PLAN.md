@@ -72,7 +72,7 @@ export default defineResource({
   permissions: { view: 'setup.view', edit: 'setup.edit' },
 });
 ```
-`components/resource.js#resourceView` turns this into: a card with a search/filter bar, a data table (sort, paginate, CSV export), a drawer form (create/edit) and a delete confirm.
+`modules/shared/resource.js#resourceView` turns this into: a card with a search/filter bar, a data table (sort, paginate, CSV export), a drawer form (create/edit) and a delete confirm.
 
 ---
 
@@ -93,11 +93,11 @@ export default defineResource({
 │  ├─ components/  ui.js (button, badge, card, kpi, page header, tabs, avatar, chips, stepper…)
 │  │               form.js table.js overlay.js (drawer, modal, toast, print) chart.js
 │  │               widgets.js (tank gauge, filter bar, pin pad, time bar, doc shell)
-│  │               resource.js (defineResource + resourceView) search.js
 │  ├─ services/    calc.js shift.js sales.js stock.js tank.js purchase.js
 │  │               credit.js cashbook.js day-close.js reports.js alerts.js
 │  │               hr/ roster.js timesheet.js leave.js performance.js payroll.js
 │  ├─ modules/
+│  │   shared/ resource.js (defineResource + resourceView) search.js (global search)
 │  │   dashboard/ setup/ pricing/ shifts/ pos/ tanks/ purchases/ inventory/
 │  │   customers/ expenses/ accounts/ reports/ settings/ auth/
 │  │   hr/ employees/ roster/ time-clock/ timesheets/ leave/ performance/

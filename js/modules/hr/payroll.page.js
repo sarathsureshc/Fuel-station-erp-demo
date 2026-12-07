@@ -40,16 +40,16 @@ export function render(el) {
   const last = withTotals[0];
   el.append(
     pageHeader({
-      title: 'Payroll', crumbs: 'HR', desc: 'Salary management: attendance-based pay, overtime, incentives, deductions and payslips.',
+      title: 'Payroll', desc: 'Salary management: attendance-based pay, overtime, incentives, deductions and payslips.',
       actions: [can('payroll.prepare') && button({ label: 'Run payroll', icon: 'play', variant: 'primary', onClick: startRun })],
     }),
     h('div', { class: 'grid kpis' },
-      kpi({ label: 'Last payroll (net)', value: last ? money(last.totals.net) : '—', hint: last ? `${monthName(last.month)} · ${last.status}` : '', icon: 'wallet', tone: 'accent' }),
+      kpi({ label: 'Last payroll (net)', value: last ? money(last.totals.net) : '—', hint: last ? `${monthName(last.month)}, ${last.status}` : '', icon: 'wallet', tone: 'accent' }),
       kpi({ label: `Paid in ${year}`, value: money(paid.filter((r) => r.month.startsWith(year)).reduce((a, r) => a + r.totals.net, 0)), icon: 'checkCircle', tone: 'success' }),
       kpi({ label: 'Overtime paid (last run)', value: last ? money(last.totals.overtimePay) : '—', icon: 'clock' }),
       kpi({ label: 'Incentives (last run)', value: last ? money(last.totals.incentives) : '—', icon: 'award', tone: 'info' })),
     card({ body: h('div', { class: 'row between wrap' }, stepper(['Attendance', 'Earnings', 'Deductions', 'Review & approve', 'Pay & payslips'], 5),
-      h('span', { class: 'small muted' }, `Working days/month: ${hrSettings().workingDays} · OT ${hrSettings().otMultiplier}× · shortage policy: ${hrSettings().shortagePolicy}`)) }),
+      h('span', { class: 'small muted' }, `Working days/month: ${hrSettings().workingDays}, OT ${hrSettings().otMultiplier}×, shortage policy: ${hrSettings().shortagePolicy}`)) }),
     card({
       title: 'Payroll runs', flush: true,
       body: table({

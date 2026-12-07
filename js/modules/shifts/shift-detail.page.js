@@ -8,14 +8,14 @@ import { pageHeader, kpi, card, button, statusBadge, fuelChip, statList, emptySt
 import { table, sum } from '../../components/table.js';
 import { toast, confirm, printDoc } from '../../components/overlay.js';
 import { docShell } from '../../components/widgets.js';
-import { nozzleLabel, employeeName, userName } from '../../services/station.js';
+import { nozzleLabel, employeeName, userName, productById } from '../../services/station.js';
 import { shiftTotals, shiftSales, approveShift } from '../../services/shift.js';
 import { saleTotal, methodLabel } from '../../services/sales.js';
 import { varianceBadge } from './shifts.page.js';
 
 const readingColumns = (open) => [
   { key: 'nozzle', label: 'Nozzle', render: (r) => h('span', { class: 'strong' }, nozzleLabel(db.get('nozzles', r.nozzleId))) },
-  { key: 'product', label: 'Product', render: (r) => fuelChip(r.productId) },
+  { key: 'product', label: 'Product', render: (r) => fuelChip(productById(r.productId)) },
   { key: 'attendant', label: 'Attendant', render: (r) => employeeName(r.attendantId) },
   { key: 'opening', label: 'Opening', align: 'right', render: (r) => dec(r.opening) },
   { key: 'closing', label: 'Closing', align: 'right', render: (r) => (r.closing === null ? h('span', { class: 'muted' }, open ? 'running' : '—') : dec(r.closing)) },
@@ -41,16 +41,16 @@ export const printTable = (heads, rows) => h('table',
   h('tbody', rows.map((r) => h('tr', r.map((c, i) => h('td', { class: i ? 'num' : '' }, c))))));
 
 function printReport(shift, t) {
-  printDoc(docShell({
-    title: 'Shift Report', number: shift.number, dateStr: shift.date,
+  printDoc(docShell({ station: db.settings(),
+    title: 'Shift report', number: shift.number, dateStr: shift.date,
     body: h('div', {},
-      h('p', `${shift.template} shift · ${dateTime(shift.openedAt)} → ${dateTime(shift.closedAt)} · Status: ${shift.status}`),
+      h('p', `${shift.template} shift, ${dateTime(shift.openedAt)} → ${dateTime(shift.closedAt)}, Status: ${shift.status}`),
       printTable(['Nozzle', 'Attendant', 'Opening', 'Closing', 'Test', 'Litres', 'Amount'], [
         ...t.perNozzle.map((r) => [nozzleLabel(db.get('nozzles', r.nozzleId)), employeeName(r.attendantId), dec(r.opening), dec(r.closing), dec(r.testLitres), dec(r.litres), money(r.amount)]),
         ['Total', '', '', '', '', dec(t.litres), money(t.fuelAmount)],
       ]),
       printTable(['Employee', 'Expected', 'Counted', 'Variance'], t.perEmployee.map((p) => [employeeName(p.employeeId), money(p.expected), money(p.counted), money(p.variance)])),
-      h('p', `Fuel ${money(t.fuelAmount)} · Shop ${money(t.shopAmount)} · Non-cash ${money(t.nonCashTotal)} · Expected cash ${money(t.expectedCash)} · Counted ${money(t.countedCash)}`),
+      h('p', `Fuel ${money(t.fuelAmount)}, Shop ${money(t.shopAmount)}, Non-cash ${money(t.nonCashTotal)}, Expected cash ${money(t.expectedCash)}, Counted ${money(t.countedCash)}`),
       h('div', { class: 'sig' }, h('span', 'Cashier'), h('span', 'Manager'))),
   }));
 }
@@ -67,7 +67,7 @@ export function render(el, { id }) {
   el.append(
     pageHeader({
       crumbs: h('a', { href: '#/shifts' }, '← Shifts'), title: h('span', { class: 'row' }, `${shift.template} shift ${shift.number}`, statusBadge(shift.status)),
-      desc: `${fmtDate(shift.date)} · opened ${time(shift.openedAt)} by ${userName(shift.openedBy)}${shift.closedAt ? ` · closed ${time(shift.closedAt)}` : ''}${shift.approvedAt ? ` · approved by ${userName(shift.approvedBy)}` : ''}`,
+      desc: `${fmtDate(shift.date)}, opened ${time(shift.openedAt)} by ${userName(shift.openedBy)}${shift.closedAt ? `, closed ${time(shift.closedAt)}` : ''}${shift.approvedAt ? `, approved by ${userName(shift.approvedBy)}` : ''}`,
       actions: [
         !open && button({ label: 'Print report', icon: 'printer', onClick: () => printReport(shift, t) }),
         open && can('pos.use') && button({ label: 'Go to POS', icon: 'pos', onClick: () => navigate('/pos') }),
@@ -78,7 +78,7 @@ export function render(el, { id }) {
     h('div', { class: 'grid kpis k3' },
       kpi({ label: 'Fuel sold', value: open ? 'Running' : litres(t.litres), icon: 'fuel', tone: 'accent', hint: open ? 'Known at closing readings' : money(t.fuelAmount) }),
       kpi({ label: 'Shop sales', value: money(t.shopAmount), icon: 'store', tone: 'info' }),
-      kpi({ label: 'Non-cash collected', value: money(t.nonCashTotal), icon: 'card', hint: `Card ${money(t.nonCash.card)} · Mobile ${money(t.nonCash.mobile)} · Credit ${money(t.nonCash.credit + t.nonCash.fleet)}` }),
+      kpi({ label: 'Non-cash collected', value: money(t.nonCashTotal), icon: 'card', hint: `Card ${money(t.nonCash.card)}, Mobile ${money(t.nonCash.mobile)}, Credit ${money(t.nonCash.credit + t.nonCash.fleet)}` }),
       !open && kpi({ label: 'Expected cash', value: money(t.expectedCash), icon: 'cash', tone: 'success' }),
       !open && kpi({ label: 'Counted cash', value: money(t.countedCash), icon: 'wallet' }),
       !open && kpi({ label: 'Cash result', value: t.variance === null ? '—' : money(t.variance, { sign: true }), icon: 'alert', tone: (t.variance || 0) < 0 ? 'danger' : 'success' })),

@@ -38,7 +38,7 @@ function bookView(kind, range) {
       kpi({ label: 'Money in', value: money(b.totalIn), icon: 'download', tone: 'success' }),
       kpi({ label: 'Money out', value: money(b.totalOut), icon: 'upload', tone: 'danger' }),
       kpi({ label: 'Closing balance', value: money(b.closing), icon: kind === 'cash' ? 'cash' : 'bank', tone: 'accent' })),
-    card({ title: kind === 'cash' ? 'Cash book' : 'Bank book', sub: kind === 'cash' ? 'Derived from shift settlements, receipts, expenses, payroll and deposits' : 'Operating account · deposits, settlements, transfers and charges', flush: true, body: bookTable(b) }));
+    card({ title: kind === 'cash' ? 'Cash book' : 'Bank book', sub: kind === 'cash' ? 'Derived from shift settlements, receipts, expenses, payroll and deposits' : 'Operating account, deposits, settlements, transfers and charges', flush: true, body: bookTable(b) }));
 }
 
 function plLine(label, value, cls = '') {
@@ -108,7 +108,7 @@ export function render(el, _params, query) {
   const range = { from: query.from || addDays(today(), -29), to: query.to || today() };
   el.append(
     pageHeader({
-      title: 'Cash & Bank', desc: 'Cash on hand, bank balance and profitability.',
+      title: 'Cash & bank', desc: 'Cash on hand, bank balance and profitability.',
       actions: [can('accounts.edit') && button({ label: 'Bank transaction', icon: 'bank', variant: 'primary', onClick: openBankTxn }), button({ label: 'Day close', icon: 'lock', onClick: () => navigate('/day-close') })],
     }),
     h('div', { class: 'grid kpis' },

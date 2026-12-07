@@ -15,11 +15,11 @@ import { activeEmployees } from '../../services/station.js';
 export const empName = (id) => db.get('employees', id)?.name || '—';
 
 export function empCell(emp, sub) {
-  return h('div', { class: 'row' }, avatar(emp.name), h('div', { class: 'grow', style: { minWidth: 0 } },
-    h('div', { class: 'strong ellipsis' }, emp.name), h('div', { class: 'xs muted ellipsis' }, sub ?? `${emp.designation} · ${emp.code}`)));
+  return h('div', { class: 'row' }, avatar(emp.name), h('div', { class: 'grow minw-0' },
+    h('div', { class: 'strong ellipsis' }, emp.name), h('div', { class: 'xs muted ellipsis' }, sub ?? `${emp.designation}, ${emp.code}`)));
 }
 
-export const dayChip = (s) => h('span', { class: 'row', style: { gap: '6px' } }, codeChip(s.status), h('span', { class: 'small' }, s.status === 'NA' ? (s.upcoming ? 'Upcoming' : s.notIn ? 'Not in yet' : '—') : CODE_LABELS[s.status]));
+export const dayChip = (s) => h('span', { class: 'row gap-1' }, codeChip(s.status), h('span', { class: 'small' }, s.status === 'NA' ? (s.upcoming ? 'Upcoming' : s.notIn ? 'Not in yet' : '—') : CODE_LABELS[s.status]));
 
 const minsFrom = (date, iso) => Math.round((new Date(iso) - parseDate(date)) / 60000);
 const toLocalInput = (iso) => {
@@ -67,9 +67,9 @@ export function openTimesheetDrawer(employeeId, dateStr, onSaved) {
     onSaved?.();
   };
   const body = h('div', { class: 'stack' },
-    h('div', { class: 'row between' }, dayChip(s), s.corrected ? badge('Corrected', 'warning') : null, locked ? badge('Payroll paid · locked', '') : null),
+    h('div', { class: 'row between' }, dayChip(s), s.corrected ? badge('Corrected', 'warning') : null, locked ? badge('Payroll paid, locked', '') : null),
     dayTimeBar(s),
-    h('div', { class: 'legend' }, h('span', {}, h('span', { class: 'dot', style: { color: 'var(--text-muted)' } }), 'Scheduled'), h('span', {}, h('span', { class: 'dot', style: { color: 'var(--success)' } }), 'Worked'), h('span', {}, h('span', { class: 'dot', style: { color: 'var(--warning)' } }), 'Late'), h('span', {}, h('span', { class: 'dot', style: { color: 'var(--primary)' } }), 'Overtime')),
+    h('div', { class: 'legend' }, h('span', {}, h('span', { class: 'dot tone-muted' }), 'Scheduled'), h('span', {}, h('span', { class: 'dot tone-success' }), 'Worked'), h('span', {}, h('span', { class: 'dot tone-warning' }), 'Late'), h('span', {}, h('span', { class: 'dot tone-primary' }), 'Overtime')),
     statList([
       { label: 'Roster', value: s.roster ? `${s.roster.template}${s.roster.template !== 'Off' ? ` ${s.roster.start}–${s.roster.end}` : ''}` : 'Not rostered' },
       { label: 'Post', value: s.roster?.post || '—' },
@@ -81,11 +81,11 @@ export function openTimesheetDrawer(employeeId, dateStr, onSaved) {
       { label: 'Overtime', value: s.ot ? hours(s.ot) : '—', tone: s.ot ? 'pos' : '' },
     ]),
     s.reason && h('div', { class: 'demo-banner small' }, h('b', 'Correction note: '), s.reason),
-    ts?.punches?.length ? h('div', {}, h('h3', { style: { marginBottom: '6px' } }, 'Punches'),
-      h('div', { class: 'timeline' }, ts.punches.map((p) => h('div', {}, h('span', { class: 'strong num', style: { width: '50px' } }, time(p.at)), h('span', { class: 'grow' }, PUNCH_LABEL[p.type]), badge(p.source))))) : null,
+    ts?.punches?.length ? h('div', {}, h('h3', { class: 'mb-1' }, 'Punches'),
+      h('div', { class: 'timeline' }, ts.punches.map((p) => h('div', {}, h('span', { class: 'strong num w-xs' }, time(p.at)), h('span', { class: 'grow' }, PUNCH_LABEL[p.type]), badge(p.source))))) : null,
     editable && h('div', { class: 'stack tight' }, h('h3', 'Correct timesheet'), f.el));
   const d = openDrawer({
-    title: empName(employeeId), sub: `Timesheet · ${fmtDate(dateStr)}`, body,
+    title: empName(employeeId), sub: `Timesheet, ${fmtDate(dateStr)}`, body,
     actions: editable ? [button({ label: 'Close', onClick: () => d.close() }), button({ label: 'Save correction', variant: 'primary', icon: 'check', onClick: save })] : [],
   });
 }
@@ -101,15 +101,15 @@ export function payslipDoc(run, l) {
   const tableOf = (title, rows, total) => h('table', h('thead', h('tr', h('th', title), h('th', { class: 'num' }, 'Amount'))),
     h('tbody', rows.map(([k, v]) => line2(k, money(v))), rows.length ? null : line2('—', money(0))),
     h('tfoot', h('tr', { class: 'total-row' }, h('td', `Total ${title.toLowerCase()}`), h('td', { class: 'num' }, money(total)))));
-  return docShell({
+  return docShell({ station: db.settings(),
     title: 'Payslip', number: monthName(run.month), dateStr: l.paidAt || run.approvedAt,
     body: h('div', {},
       h('table', h('tbody',
-        h('tr', h('td', h('b', 'Employee')), h('td', `${emp.name} (${emp.code})`), h('td', h('b', 'Designation')), h('td', `${emp.designation} · ${emp.department}`)),
-        h('tr', h('td', h('b', 'Pay type')), h('td', `${l.salaryType} · ${money(l.basic)}`), h('td', h('b', 'Payment')), h('td', `${l.payMode === 'bank' ? `Bank ${emp.bank?.account || ''}` : 'Cash'} ${l.paidRef || ''}`)),
-        h('tr', h('td', h('b', 'Paid days')), h('td', `${l.paidDays} (LOP ${l.lopDays})`), h('td', h('b', 'Attendance')), h('td', `P ${l.present} · Late ${l.late} · A ${l.absent} · Leave ${l.leave} · OT ${hours(l.otHours)}`)))),
+        h('tr', h('td', h('b', 'Employee')), h('td', `${emp.name} (${emp.code})`), h('td', h('b', 'Designation')), h('td', `${emp.designation}, ${emp.department}`)),
+        h('tr', h('td', h('b', 'Pay type')), h('td', `${l.salaryType}, ${money(l.basic)}`), h('td', h('b', 'Payment')), h('td', `${l.payMode === 'bank' ? `Bank ${emp.bank?.account || ''}` : 'Cash'} ${l.paidRef || ''}`)),
+        h('tr', h('td', h('b', 'Paid days')), h('td', `${l.paidDays} (LOP ${l.lopDays})`), h('td', h('b', 'Attendance')), h('td', `P ${l.present}, Late ${l.late}, A ${l.absent}, Leave ${l.leave}, OT ${hours(l.otHours)}`)))),
       h('div', { class: 'two' }, tableOf('Earnings', earnings, l.gross), tableOf('Deductions', deductions, l.totalDeductions)),
-      h('h1', { style: { marginTop: '12px' } }, `Net pay: ${money(l.net)}`),
+      h('h1', { class: 'mt-3' }, `Net pay: ${money(l.net)}`),
       h('p', h('i', amountInWords(l.net))),
       h('div', { class: 'sig' }, h('span', 'Employer'), h('span', 'Employee'))),
   });
@@ -119,7 +119,7 @@ export function payslipPreview(run, l) {
   const doc = payslipDoc(run, l);
   doc.classList.add('payslip-preview');
   const d = openDrawer({
-    title: `Payslip · ${empName(l.employeeId)}`, sub: monthName(run.month), body: doc, wide: true,
+    title: `Payslip, ${empName(l.employeeId)}`, sub: monthName(run.month), body: doc, wide: true,
     actions: [button({ label: 'Close', onClick: () => d.close() }), button({ label: 'Print payslip', variant: 'primary', icon: 'printer', onClick: () => printDoc(payslipDoc(run, l)) })],
   });
 }
@@ -148,11 +148,11 @@ export function openLeaveRequest({ employeeId, onSaved } = {}) {
 }
 
 export function monthInput(value, onChange) {
-  return h('input', { class: 'input', type: 'month', value, 'aria-label': 'Month', style: { width: 'auto' }, onChange: (e) => e.target.value && onChange(e.target.value) });
+  return h('input', { class: 'input w-auto', type: 'month', value, 'aria-label': 'Month', onChange: (e) => e.target.value && onChange(e.target.value) });
 }
 
 export function dateInput(value, onChange, label = 'Date') {
-  return h('input', { class: 'input', type: 'date', value, 'aria-label': label, style: { width: 'auto' }, onChange: (e) => e.target.value && onChange(e.target.value) });
+  return h('input', { class: 'input w-auto', type: 'date', value, 'aria-label': label, onChange: (e) => e.target.value && onChange(e.target.value) });
 }
 
 export const kv = (label, value) => h('div', {}, h('b', {}, String(value)), h('span', {}, label));

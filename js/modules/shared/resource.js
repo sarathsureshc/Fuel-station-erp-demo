@@ -1,14 +1,14 @@
 // Resource engine: one config → searchable list + filters + CSV export + drawer form + delete.
-import { h } from '../core/dom.js';
-import { db } from '../core/db.js';
-import { can } from '../core/auth.js';
-import * as fmt from '../core/format.js';
-import { toCSV, download } from '../core/csv.js';
-import { button, card, statusBadge, badge, emptyState } from './ui.js';
-import { table } from './table.js';
-import { form } from './form.js';
-import { openDrawer, confirm, toast } from './overlay.js';
-import { filterBar } from './widgets.js';
+import { h } from '../../core/dom.js';
+import { db } from '../../core/db.js';
+import { can } from '../../core/auth.js';
+import * as fmt from '../../core/format.js';
+import { toCSV, download } from '../../core/csv.js';
+import { button, card, statusBadge, badge, emptyState } from '../../components/ui.js';
+import { table } from '../../components/table.js';
+import { form } from '../../components/form.js';
+import { openDrawer, confirm, toast } from '../../components/overlay.js';
+import { filterBar } from '../../components/widgets.js';
 
 export const defineResource = (config) => ({ search: [], filters: [], defaults: {}, ...config });
 

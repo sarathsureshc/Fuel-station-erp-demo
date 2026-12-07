@@ -53,7 +53,7 @@ function summaryCard(snap) {
         { label: 'Cash short / excess', value: money(snap.cashVariance, { sign: true }), tone: snap.cashVariance < 0 ? 'neg' : 'up' },
         { label: 'Total sales', value: money(snap.sales), total: true },
       ]),
-      snap.shorts.length ? h('div', { class: 'stack tight' }, h('h3', 'Staff cash differences'), snap.shorts.map((s) => h('div', { class: 'row between small' }, h('span', `${s.employee} · ${s.shift}`), h('span', { class: s.variance < 0 ? 'neg strong' : 'up strong' }, money(s.variance, { sign: true }))))) : null),
+      snap.shorts.length ? h('div', { class: 'stack tight' }, h('h3', 'Staff cash differences'), snap.shorts.map((s) => h('div', { class: 'row between small' }, h('span', `${s.employee}, ${s.shift}`), h('span', { class: s.variance < 0 ? 'neg strong' : 'up strong' }, money(s.variance, { sign: true }))))) : null),
   });
 }
 
@@ -63,7 +63,7 @@ function varianceCard(snap) {
     body: table({
       rows: snap.variances, footer: false,
       columns: [
-        { key: 'tank', label: 'Tank', render: (r) => `${r.tank} · ${r.product}` },
+        { key: 'tank', label: 'Tank', render: (r) => `${r.tank}, ${r.product}` },
         { key: 'variance', label: 'Variance', align: 'right', render: (r) => (r.variance === null ? '—' : h('span', { class: r.variance < 0 ? 'neg' : 'up' }, litres(r.variance))) },
         { key: 'pct', label: '%', align: 'right', render: (r) => (r.pct === null ? '—' : pct(r.pct, 2)) },
         { key: 'status', label: 'Status', render: (r) => (r.status === 'ok' ? badge('Within tolerance', 'success') : r.status === 'out' ? badge('Investigate', 'danger') : badge('Awaiting dip', 'warning')) },
@@ -104,10 +104,10 @@ export function render(el, _params, query) {
       navigate('/day-close');
     } catch (err) { toast(err.message, 'danger'); }
   };
-  const picker = h('input', { class: 'input', type: 'date', value: d, max: today(), 'aria-label': 'Business date', style: { width: 'auto' }, onChange: (e) => navigate(`/day-close?date=${e.target.value}`) });
+  const picker = h('input', { class: 'input w-auto', type: 'date', value: d, max: today(), 'aria-label': 'Business date', onChange: (e) => navigate(`/day-close?date=${e.target.value}`) });
   el.append(
     pageHeader({
-      title: 'Day Close', desc: 'Reconcile and lock a business day. Closed days are read-only everywhere.',
+      title: 'Day close', desc: 'Reconcile and lock a business day. Closed days are read-only everywhere.',
       actions: [picker, locked ? statusBadge('closed') : can('dayclose.do') && button({ label: 'Close day', icon: 'lock', variant: 'primary', disabled: !ready, title: ready ? '' : 'Complete the checklist first', onClick: doClose })],
     }),
     h('div', { class: 'grid kpis' },

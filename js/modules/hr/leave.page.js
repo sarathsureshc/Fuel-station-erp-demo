@@ -16,7 +16,7 @@ import { openLeaveRequest, monthInput, empName, empCell } from './hr-ui.js';
 async function decide(l, status, redraw) {
   let note = '';
   if (status === 'rejected') {
-    note = await promptText({ title: 'Reject leave request', message: `${empName(l.employeeId)} · ${leaveTypeName(l.leaveTypeId)}`, label: 'Reason for rejection', okLabel: 'Reject' });
+    note = await promptText({ title: 'Reject leave request', message: `${empName(l.employeeId)}, ${leaveTypeName(l.leaveTypeId)}`, label: 'Reason for rejection', okLabel: 'Reject' });
     if (!note) return;
   }
   decideLeave(l.id, status, note);
@@ -55,13 +55,13 @@ function calendarCard(state, redraw) {
   const cells = [...Array(lead).fill(null), ...days];
   const holidays = db.all('holidays');
   return card({
-    title: `Leave calendar · ${monthName(state.month)}`, actions: [monthInput(state.month, (m) => { state.month = m; redraw(); })],
+    title: `Leave calendar, ${monthName(state.month)}`, actions: [monthInput(state.month, (m) => { state.month = m; redraw(); })],
     body: h('div', { class: 'month-cal' },
       ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => h('div', { class: 'mc-head' }, d)),
       cells.map((d) => (d ? h('div', { class: ['mc-day', isWeekend(d) && 'weekend', d === today() && 'today'] },
         h('div', { class: 'mc-num' }, Number(d.slice(8))),
         holidays.filter((x) => x.date === d).map((x) => h('div', { class: 'mc-item hol' }, x.name)),
-        leaves.filter((x) => x.date === d).map((x) => h('div', { class: ['mc-item', x.req.status], title: `${empName(x.req.employeeId)} · ${leaveTypeName(x.req.leaveTypeId)} (${x.req.status})` }, empName(x.req.employeeId).split(' ')[0])))
+        leaves.filter((x) => x.date === d).map((x) => h('div', { class: ['mc-item', x.req.status], title: `${empName(x.req.employeeId)}, ${leaveTypeName(x.req.leaveTypeId)} (${x.req.status})` }, empName(x.req.employeeId).split(' ')[0])))
         : h('div', { class: 'mc-day empty' })))),
   });
 }
@@ -102,7 +102,7 @@ function holidaysCard(redraw) {
     title: 'Public holidays', sub: 'Staff working on a holiday are paid overtime for the whole shift.', flush: true,
     actions: [can('hr.edit') && button({ label: 'Add holiday', icon: 'plus', size: 'sm', onClick: () => addHoliday(redraw) })],
     body: table({ rows, columns: [
-      { key: 'date', label: 'Date', render: (x) => `${fmtDate(x.date)} · ${dayName(x.date)}` }, { key: 'name', label: 'Holiday' },
+      { key: 'date', label: 'Date', render: (x) => `${fmtDate(x.date)}, ${dayName(x.date)}` }, { key: 'name', label: 'Holiday' },
       { key: 'state', label: '', sortable: false, render: (x) => (x.date < today() ? badge('Past') : badge('Upcoming', 'accent')) },
     ] }),
   });
@@ -124,6 +124,6 @@ export function render(el) {
       tabs({ items: [{ key: 'requests', label: 'Requests', count: all.filter((l) => l.status === 'pending').length }, { key: 'calendar', label: 'Calendar' }, { key: 'balances', label: 'Balances' }, { key: 'holidays', label: 'Holidays' }], active: state.tab, onChange: (k) => { state.tab = k; draw(); } }),
       view);
   };
-  el.append(pageHeader({ title: 'Leave management', crumbs: 'HR', desc: 'Approve requests, see who is away and track balances.', actions: [button({ label: 'New leave request', icon: 'plus', variant: 'primary', onClick: () => openLeaveRequest({ onSaved: draw }) })] }), host);
+  el.append(pageHeader({ title: 'Leave management', desc: 'Approve requests, see who is away and track balances.', actions: [button({ label: 'New leave request', icon: 'plus', variant: 'primary', onClick: () => openLeaveRequest({ onSaved: draw }) })] }), host);
   draw();
 }

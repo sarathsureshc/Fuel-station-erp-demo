@@ -1,7 +1,12 @@
 // The only gateway to browser storage: CRUD per collection, numbering, audit log, events, backup.
 const PREFIX = 'fd:v1:';
 const META_KEY = 'fd:meta';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
+
+// Each entry upgrades stored data from version n - 1 to n.
+const MIGRATIONS = {
+  2: () => { if (db.settings().cashTolerance === undefined) db.saveSettings({ cashTolerance: 20 }); },
+};
 
 const AUDITED = new Set([
   'shifts', 'sales', 'dips', 'fuelReceipts', 'prices', 'purchaseOrders', 'supplierBills', 'supplierPayments',
@@ -138,6 +143,14 @@ export const db = {
     db.clearAll();
     Object.entries(backup.data).forEach(([col, rows]) => db.replaceAll(col, rows));
     localStorage.setItem(META_KEY, JSON.stringify(backup.meta));
+    db.migrate();
+  },
+
+  // Brings stored data (or an older backup) up to SCHEMA_VERSION; safe to run on every boot.
+  migrate() {
+    const from = db.meta().schemaVersion || 1;
+    for (let v = from + 1; v <= SCHEMA_VERSION; v++) MIGRATIONS[v]?.();
+    if (from !== SCHEMA_VERSION) db.setMeta({ schemaVersion: SCHEMA_VERSION });
   },
 
   clearAll() {

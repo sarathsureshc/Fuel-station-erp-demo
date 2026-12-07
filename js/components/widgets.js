@@ -1,22 +1,37 @@
-// Domain widgets: tank gauge, filter bar, PIN pad, time bar, print document shell.
+// Domain widgets: tank cylinder, keypad, stacked bar, filter bar, PIN pad, time bar, print document shell.
 import { h, icon } from '../core/dom.js';
-import { db } from '../core/db.js';
 import { litres, date, dateTime } from '../core/format.js';
 import { fuelColor } from './ui.js';
 import { optionsFor } from './form.js';
 
-export function tankGauge({ tank, stock, onClick }) {
-  const product = db.get('products', tank.productId);
+// Horizontal cylinder: level, reorder mark and figures printed beside the fill. Red only when below reorder level.
+export function tankGauge({ tank, product, stock, onClick, extra }) {
   const pctFill = Math.max(0, Math.min(100, (stock / tank.capacity) * 100));
   const low = pctFill < tank.lowPct;
-  return h('button', { class: 'tank', style: { background: 'none', border: 'none', cursor: onClick ? 'pointer' : 'default' }, onClick, 'aria-label': `${tank.code} ${Math.round(pctFill)}%` },
-    h('div', { class: 'tank-body' },
-      h('div', { class: 'tank-fill', style: { height: `${pctFill}%`, background: fuelColor(product) } }),
-      h('div', { class: 'tank-low', style: { bottom: `${tank.lowPct}%` } }),
-      h('div', { class: 'tank-pct' }, `${Math.round(pctFill)}%`)),
-    h('div', { class: 'strong' }, tank.code, ' · ', product?.name),
-    h('div', { class: ['small', low ? 'neg strong' : 'muted'] }, `${litres(stock)} / ${litres(tank.capacity, { compact: true })}`),
-    low && h('span', { class: 'badge danger' }, icon('alert', 12), 'Low level'));
+  const label = `${tank.code} ${product?.name || ''}, ${Math.round(pctFill)}% full${low ? ', below reorder level' : ''}`;
+  return h(onClick ? 'button' : 'div', { class: ['tank', low && 'low'], type: onClick ? 'button' : null, onClick, 'aria-label': label },
+    h('div', { class: 'tank-top' },
+      h('span', { class: 'fuel-chip' }, h('span', { class: 'dot', style: { color: fuelColor(product) } }), h('b', tank.code), product?.name),
+      h('span', { class: 'tank-pct' }, `${Math.round(pctFill)}%`)),
+    h('div', { class: 'tank-cyl', 'aria-hidden': 'true' },
+      h('span', { class: 'tank-fill', style: { width: `${pctFill}%`, '--c': fuelColor(product) } }),
+      h('span', { class: 'tank-reorder', style: { left: `${tank.lowPct}%` } })),
+    h('div', { class: 'tank-foot' },
+      h('span', `${litres(stock)} of ${litres(tank.capacity, { compact: true })}`),
+      low ? h('span', { class: 'tank-alarm' }, 'Below reorder level') : extra));
+}
+
+// Numeric keypad for touch entry; onKey receives '0'-'9', '.', or 'del'.
+export function keypad(onKey) {
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'];
+  return h('div', { class: 'keypad' }, keys.map((k) => h('button', { type: 'button', 'aria-label': k === 'del' ? 'Delete' : k, onClick: () => onKey(k) }, k === 'del' ? '⌫' : k)));
+}
+
+// Proportional bar from [{ value, color, label }].
+export function stackBar(parts, title) {
+  const total = parts.reduce((a, p) => a + Math.max(0, p.value), 0) || 1;
+  return h('div', { class: 'stack-bar', title, role: 'img', 'aria-label': title },
+    parts.filter((p) => p.value > 0).map((p) => h('span', { style: { width: `${(p.value / total) * 100}%`, background: p.color } })));
 }
 
 // filters: [{ key, label, type: 'select'|'date', options|ref }]; returns element; calls onChange(values)
@@ -40,7 +55,7 @@ export function filterBar({ search, filters = [], values = {}, onChange, extra }
 
 export function pinPad({ length = 4, onComplete, dark = false }) {
   let value = '';
-  const dots = h('div', { class: 'pin-dots', style: { color: dark ? '#fff' : 'var(--text)' } });
+  const dots = h('div', { class: ['pin-dots', dark && 'on-ink'] });
   const drawDots = () => dots.replaceChildren(...Array.from({ length }, (_, i) => h('span', { class: i < value.length ? 'on' : '' })));
   const press = (k) => {
     if (k === 'del') value = value.slice(0, -1);
@@ -63,10 +78,10 @@ export function pinPad({ length = 4, onComplete, dark = false }) {
   };
   document.addEventListener('keydown', onKey);
   drawDots();
-  return h('div', { class: 'stack', style: { alignItems: 'center' } }, dots, pad);
+  return h('div', { class: 'stack items-center' }, dots, pad);
 }
 
-// Timeline of a day 00–24h: scheduled (dashed), actual (green), late (amber), overtime (blue).
+// Timeline of a day 00–24h: scheduled (dashed), worked (ink), late (amber), overtime (blue).
 export function timeBar({ schedStart, schedEnd, actStart, actEnd, base = 0, span = 24 }) {
   const pos = (m) => `${Math.max(0, Math.min(100, ((m / 60 - base) / span) * 100))}%`;
   const width = (a, b) => `${Math.max(0, ((b - a) / 60 / span) * 100)}%`;
@@ -81,13 +96,12 @@ export function timeBar({ schedStart, schedEnd, actStart, actEnd, base = 0, span
   return h('div', {}, h('div', { class: 'time-bar' }, parts), h('div', { class: 'time-scale' }, ticks.map((t) => h('span', t))));
 }
 
-// Printable document shell with station header.
-export function docShell({ title, number, dateStr, body, receipt = false }) {
-  const st = db.settings();
+// Printable document shell; `station` is the settings record for the letterhead.
+export function docShell({ station: st, title, number, dateStr, body, receipt = false }) {
   return h('div', { class: ['doc', receipt && 'receipt'] },
     h('div', { class: 'doc-head' },
-      h('div', {}, h('h1', st.stationName), h('div', st.address), h('div', `Tel ${st.phone} · Tax ID ${st.taxId}`)),
-      h('div', { style: { textAlign: 'right' } }, h('h1', title), number && h('div', number), dateStr && h('div', date(dateStr)))),
+      h('div', {}, h('h1', st.stationName), h('div', st.address), h('div', `Tel ${st.phone}, Tax ID ${st.taxId}`)),
+      h('div', { class: 'text-right' }, h('h1', title), number && h('div', number), dateStr && h('div', date(dateStr)))),
     body,
     h('div', { class: 'doc-foot' }, h('span', 'Generated by FuelDesk ERP'), h('span', `Printed ${dateTime(new Date().toISOString())}`)));
 }

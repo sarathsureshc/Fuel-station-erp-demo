@@ -11,7 +11,7 @@ export function buildMasters(start) {
 
   const settings = [{
     id: 'settings', stationName: 'Harbor Point Fuel Station', address: '128 Coastal Highway, Harbor City', phone: '+1 555 0142',
-    taxId: 'TX-88-2041937', currency: '$', volumeUnit: 'L', varianceTolerancePct: 0.5, lowTankPct: 25, creditMode: 'block',
+    taxId: 'TX-88-2041937', currency: '$', volumeUnit: 'L', varianceTolerancePct: 0.5, cashTolerance: 20, lowTankPct: 25, creditMode: 'block',
     theme: 'light', openingCash: 4000,
     shiftTemplates: [
       { name: 'Morning', start: '06:00', end: '14:00', breakMinutes: 30 },
@@ -25,17 +25,17 @@ export function buildMasters(start) {
   const fuels = [fuel('U91', 'Unleaded 91', 'unleaded', 1.62, 1.29), fuel('P95', 'Premium 95', 'premium', 1.84, 1.45), fuel('DSL', 'Diesel', 'diesel', 1.71, 1.36)];
   const shopItem = ([code, name, kind, category, unit, price, cost, stockQty, reorderLevel]) => r('pro', { code, name, kind, category, unit, taxRate: 10, price, cost, stockQty, reorderLevel, active: true });
   const shop = [
-    ['LUB-530-1', 'Engine Oil 5W-30 · 1L', 'lube', 'Lubricants', 'btl', 12.5, 8.2, 46, 20],
-    ['LUB-530-4', 'Engine Oil 5W-30 · 4L', 'lube', 'Lubricants', 'btl', 42, 29.5, 22, 10],
-    ['LUB-1540-5', 'Diesel Engine Oil 15W-40 · 5L', 'lube', 'Lubricants', 'btl', 48, 33, 14, 8],
-    ['LUB-GEAR', 'Gear Oil 80W-90 · 1L', 'lube', 'Lubricants', 'btl', 14, 9.1, 18, 8],
-    ['CC-COOL', 'Coolant Premix · 4L', 'shop', 'Car care', 'btl', 18, 11.4, 25, 10],
-    ['CC-BRAKE', 'Brake Fluid DOT4 · 500ml', 'shop', 'Car care', 'btl', 9.5, 5.8, 6, 10],
-    ['CC-WASH', 'Screen Wash · 2L', 'shop', 'Car care', 'btl', 6.5, 3.4, 40, 15],
-    ['CC-SHAMPOO', 'Car Shampoo · 1L', 'shop', 'Car care', 'btl', 8, 4.5, 24, 10],
+    ['LUB-530-1', 'Engine Oil 5W-30, 1L', 'lube', 'Lubricants', 'btl', 12.5, 8.2, 46, 20],
+    ['LUB-530-4', 'Engine Oil 5W-30, 4L', 'lube', 'Lubricants', 'btl', 42, 29.5, 22, 10],
+    ['LUB-1540-5', 'Diesel Engine Oil 15W-40, 5L', 'lube', 'Lubricants', 'btl', 48, 33, 14, 8],
+    ['LUB-GEAR', 'Gear Oil 80W-90, 1L', 'lube', 'Lubricants', 'btl', 14, 9.1, 18, 8],
+    ['CC-COOL', 'Coolant Premix, 4L', 'shop', 'Car care', 'btl', 18, 11.4, 25, 10],
+    ['CC-BRAKE', 'Brake Fluid DOT4, 500ml', 'shop', 'Car care', 'btl', 9.5, 5.8, 6, 10],
+    ['CC-WASH', 'Screen Wash, 2L', 'shop', 'Car care', 'btl', 6.5, 3.4, 40, 15],
+    ['CC-SHAMPOO', 'Car Shampoo, 1L', 'shop', 'Car care', 'btl', 8, 4.5, 24, 10],
     ['CC-FRESH', 'Air Freshener', 'shop', 'Car care', 'pc', 4.5, 1.9, 60, 20],
-    ['BV-WATER', 'Mineral Water · 500ml', 'shop', 'Beverages', 'btl', 1.5, 0.55, 220, 80],
-    ['BV-ENERGY', 'Energy Drink · 250ml', 'shop', 'Beverages', 'can', 3.2, 1.6, 140, 60],
+    ['BV-WATER', 'Mineral Water, 500ml', 'shop', 'Beverages', 'btl', 1.5, 0.55, 220, 80],
+    ['BV-ENERGY', 'Energy Drink, 250ml', 'shop', 'Beverages', 'can', 3.2, 1.6, 140, 60],
     ['BV-COFFEE', 'Coffee To Go', 'shop', 'Beverages', 'cup', 2.8, 0.7, 400, 100],
     ['SN-CHIPS', 'Potato Chips', 'shop', 'Snacks', 'pkt', 2.2, 1.05, 160, 60],
     ['SN-CHOC', 'Chocolate Bar', 'shop', 'Snacks', 'pc', 1.9, 0.9, 180, 60],

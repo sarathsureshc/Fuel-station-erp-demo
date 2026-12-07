@@ -19,16 +19,16 @@ function lineRows(sale) {
 
 export function receiptDoc(sale) {
   const vehicle = sale.vehicleId ? db.get('vehicles', sale.vehicleId) : null;
-  return docShell({
+  return docShell({ station: db.settings(),
     title: sale.status === 'void' ? 'VOID RECEIPT' : 'Tax Receipt', number: sale.number, dateStr: sale.at, receipt: true,
     body: h('div', {},
       h('table', h('tbody', lineRows(sale),
         h('tr', { class: 'total-row' }, h('td', 'Total'), h('td'), h('td', { class: 'num' }, money(saleTotal(sale)))))),
       h('div', `Incl. tax ${money(taxOf(sale))}`),
       sale.payments.map((p) => h('div', `${methodLabel(p.method)}: ${money(p.amount)}`)),
-      sale.customerId && h('div', `Account: ${customerName(sale.customerId)}${vehicle ? ` · ${vehicle.plate}` : ''}`),
-      h('div', `Served by ${employeeName(sale.attendantId)} · ${dateTime(sale.at)}`),
-      h('p', { style: { textAlign: 'center', marginTop: '10px' } }, 'Thank you for fuelling with us!')),
+      sale.customerId && h('div', `Account: ${customerName(sale.customerId)}${vehicle ? `, ${vehicle.plate}` : ''}`),
+      h('div', `Served by ${employeeName(sale.attendantId)}, ${dateTime(sale.at)}`),
+      h('p', { class: 'text-center mt-2' }, 'Thank you for fuelling with us!')),
   });
 }
 

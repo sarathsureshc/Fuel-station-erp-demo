@@ -36,7 +36,7 @@ export function paymentBlock(state, { onChange, productId, allowSplit = false })
 function splitInputs(state, onChange) {
   return h('div', { class: 'stack tight' }, SPLIT.map((m) => h('div', { class: 'row' },
     h('span', { class: 'grow small' }, METHODS.find((x) => x.key === m).label),
-    h('input', { class: 'input num', type: 'number', step: 'any', min: 0, style: { width: '140px' }, value: state.splits[m] || '', 'aria-label': `${m} amount`,
+    h('input', { class: 'input num w-lg', type: 'number', step: 'any', min: 0, value: state.splits[m] || '', 'aria-label': `${m} amount`,
       onInput: (e) => { state.splits[m] = e.target.value; onChange(false); } }))));
 }
 
@@ -102,10 +102,10 @@ export async function charge({ state, sale, onDone }) {
 function successModal(sale, onDone) {
   const m = openModal({
     title: 'Sale complete',
-    body: h('div', { class: 'stack', style: { alignItems: 'center', textAlign: 'center' } },
-      h('div', { class: 'empty-icon', style: { background: 'var(--success-soft)', color: 'var(--success)', width: '56px', height: '56px', borderRadius: '50%', display: 'grid', placeItems: 'center' } }, icon('check', 28)),
+    body: h('div', { class: 'stack items-center text-center' },
+      h('div', { class: 'done-icon' }, icon('check', 28)),
       h('div', { class: 'big-total' }, money(saleTotal(sale))),
-      h('div', { class: 'muted' }, `${sale.number} · ${sale.payments.map((p) => p.method).join(' + ')}`)),
+      h('div', { class: 'muted' }, `${sale.number}, ${sale.payments.map((p) => p.method).join(' + ')}`)),
     actions: [
       button({ label: 'Print receipt', icon: 'printer', onClick: () => printDoc(receiptDoc(sale)) }),
       button({ label: 'New sale', variant: 'primary', icon: 'plus', onClick: () => { m.close(); onDone(); } }),

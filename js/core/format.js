@@ -7,9 +7,11 @@ const NF0 = nf(0, 0);
 const NF2 = nf(2, 2);
 const NF1 = nf(0, 1);
 
+export const currencySymbol = () => settings().currency || '$';
+
 export function money(n, { sign = false, compact = false } = {}) {
   const v = Number(n) || 0;
-  const cur = settings().currency || '$';
+  const cur = currencySymbol();
   const abs = Math.abs(v);
   const body = !compact ? NF2.format(abs) : abs >= 1000 ? compactNum(abs) : NF0.format(abs);
   const prefix = v < 0 ? '−' : sign && v > 0 ? '+' : '';

@@ -23,9 +23,9 @@ function openAdjust(product) {
   const f = form({
     values: { productId: product?.id, mode: 'count', qty: product?.stockQty },
     fields: [
-      { key: 'productId', label: 'Product', type: 'select', required: true, span: 2, options: () => shopProducts().map((p) => ({ value: p.id, label: `${p.name} · in stock ${p.stockQty}` })) },
+      { key: 'productId', label: 'Product', type: 'select', required: true, span: 2, options: () => shopProducts().map((p) => ({ value: p.id, label: `${p.name}, in stock ${p.stockQty}` })) },
       { key: 'mode', label: 'Adjustment type', type: 'select', required: true, options: [{ value: 'count', label: 'Physical count (set quantity)' }, { value: 'damage', label: 'Damaged / expired (remove)' }, { value: 'adjust', label: 'Correction (+/−)' }] },
-      { key: 'qty', label: 'Quantity', type: 'number', required: true, hint: 'Count: counted qty · Damage: qty removed · Correction: +/− change' },
+      { key: 'qty', label: 'Quantity', type: 'number', required: true, hint: 'Count: counted qty, Damage: qty removed, Correction: +/− change' },
       { key: 'note', label: 'Reason', required: true, span: 2, placeholder: 'e.g. Month-end stock count' },
     ],
   });
@@ -52,7 +52,7 @@ function stockView() {
       .map((p) => ({ ...p, value: value(p), margin: margin(p), low: p.stockQty <= p.reorderLevel })),
     sortKey: 'value', onRowClick: editable ? (p) => openAdjust(p) : null,
     columns: [
-      { key: 'name', label: 'Product', render: (r) => h('div', {}, h('div', { class: 'strong' }, r.name), h('div', { class: 'xs muted' }, `${r.code} · ${r.category}`)) },
+      { key: 'name', label: 'Product', render: (r) => h('div', {}, h('div', { class: 'strong' }, r.name), h('div', { class: 'xs muted' }, `${r.code}, ${r.category}`)) },
       { key: 'stockQty', label: 'In stock', align: 'right', render: (r) => h('span', { class: ['strong', r.low && 'neg'] }, `${int(r.stockQty)} ${r.unit}`) },
       { key: 'level', label: 'Level', width: '140px', sort: (r) => r.stockQty / (r.reorderLevel || 1), render: (r) => progress(Math.min(100, (r.stockQty / (r.reorderLevel * 3 || 1)) * 100), r.low ? 'var(--danger)' : 'var(--success)') },
       { key: 'reorderLevel', label: 'Reorder at', align: 'right', render: (r) => int(r.reorderLevel) },
@@ -104,9 +104,9 @@ function summary() {
   const byCat = Object.entries(groupBy(products, (p) => p.category)).map(([label, rows], i) => ({ label, value: sumBy(rows, value), color: ['var(--primary)', 'var(--accent)', 'var(--series-3)', 'var(--series-4)'][i % 4] }));
   const low = products.filter((p) => p.stockQty <= p.reorderLevel);
   return h('div', { class: 'grid c2-1' },
-    h('div', { class: 'grid kpis', style: { alignContent: 'start' } },
+    h('div', { class: 'grid kpis content-start' },
       kpi({ label: 'Stock value (at cost)', value: money(sumBy(products, value)), icon: 'box', hint: `${products.length} active products` }),
-      kpi({ label: 'Below reorder level', value: String(low.length), icon: 'alert', tone: low.length ? 'danger' : 'success', hint: low.map((p) => p.name.split(' ·')[0]).join(', ') || 'All good' }),
+      kpi({ label: 'Below reorder level', value: String(low.length), icon: 'alert', tone: low.length ? 'danger' : 'success', hint: low.map((p) => p.name.split(', ')[0]).join(', ') || 'All good' }),
       kpi({ label: 'Retail value', value: money(sumBy(products, (p) => p.stockQty * p.price)), icon: 'tag', tone: 'success' }),
       kpi({ label: 'Avg. margin', value: pct(sumBy(products, margin) / (products.length || 1)), icon: 'trending', tone: 'accent' })),
     card({ title: 'Value by category', body: donutChart({ items: byCat, fmt: (v) => money(v, { compact: true }), center: { value: money(sumBy(byCat, (c) => c.value), { compact: true }), label: 'at cost' } }) }));
@@ -116,7 +116,7 @@ export function render(el, _params, query) {
   const tab = query.tab || 'stock';
   el.append(
     pageHeader({
-      title: 'Shop Inventory', desc: 'Lubricants, car care and convenience store stock.',
+      title: 'Shop inventory', desc: 'Lubricants, car care and convenience store stock.',
       actions: [
         can('purchases.view') && button({ label: 'Purchase orders', icon: 'cart', onClick: () => navigate('/purchases') }),
         can('inventory.edit') && button({ label: 'Adjust stock', icon: 'sliders', variant: 'primary', onClick: () => openAdjust(null) }),

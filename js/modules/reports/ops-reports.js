@@ -7,7 +7,7 @@ import { fuelChip, fuelColor } from '../../components/ui.js';
 import { sum } from '../../components/table.js';
 import { barChart, donutChart } from '../../components/chart.js';
 import { round2 } from '../../services/calc.js';
-import { fuels, productName, supplierName, userName } from '../../services/station.js';
+import { fuels, productName, supplierName, userName, productById } from '../../services/station.js';
 import { reconciliation } from '../../services/tank.js';
 import { shiftTotals } from '../../services/shift.js';
 import { dayFigures, dayFuel, salesByDate } from '../../services/ops-stats.js';
@@ -27,7 +27,7 @@ function dsr({ date }) {
   });
   const f = dayFigures(date);
   return {
-    columns: [{ key: 'productId', label: 'Fuel', render: (r) => fuelChip(r.productId), csv: (r) => productName(r.productId) }, L('opening', 'Opening'), L('receipts', 'Receipts'), L('sales', 'Meter sales'), L('book', 'Book'), L('closing', 'Closing dip'), L('variance', 'Variance'),
+    columns: [{ key: 'productId', label: 'Fuel', render: (r) => fuelChip(productById(r.productId)), csv: (r) => productName(r.productId) }, L('opening', 'Opening'), L('receipts', 'Receipts'), L('sales', 'Meter sales'), L('book', 'Book'), L('closing', 'Closing dip'), L('variance', 'Variance'),
       { key: 'pct', label: 'Var %', align: 'right', render: (r) => (r.variance === null || !r.sales ? '—' : pct((r.variance / r.sales) * 100, 2)), csv: (r) => (r.sales ? round2((r.variance / r.sales) * 100) : '') }, M('amount', 'Fuel sales')],
     rows,
     summary: [{ label: 'Total sales', value: money(f.total) }, { label: 'Fuel', value: money(f.fuel.amount) }, { label: 'Shop', value: money(f.shopAmount) }, { label: 'Cash', value: money(f.cash) }, { label: 'Card + mobile', value: money(f.nonCash.card + f.nonCash.mobile) }, { label: 'Credit & fleet', value: money(f.credit) }],
@@ -57,7 +57,7 @@ function byProduct(p) {
   const rows = Object.values(acc).map((r) => ({ ...r, qty: round2(r.qty), amount: round2(r.amount), margin: round2(r.amount - r.cost), kind: db.get('products', r.productId)?.kind }));
   const top = rows.filter((r) => r.kind === 'fuel');
   return {
-    columns: [{ key: 'productId', label: 'Product', render: (r) => (r.kind === 'fuel' ? fuelChip(r.productId) : productName(r.productId)), csv: (r) => productName(r.productId) },
+    columns: [{ key: 'productId', label: 'Product', render: (r) => (r.kind === 'fuel' ? fuelChip(productById(r.productId)) : productName(r.productId)), csv: (r) => productName(r.productId) },
       { key: 'qty', label: 'Quantity', align: 'right', render: (r) => (r.kind === 'fuel' ? litres(r.qty) : dec(r.qty)), csv: (r) => r.qty }, M('amount', 'Sales'), M('margin', 'Gross margin'),
       { key: 'mpct', label: 'Margin %', align: 'right', sort: (r) => r.margin / (r.amount || 1), render: (r) => pct((r.margin / (r.amount || 1)) * 100), csv: (r) => round2((r.margin / (r.amount || 1)) * 100) }],
     rows, summary: [{ label: 'Sales', value: money(sum(rows, (r) => r.amount)) }, { label: 'Gross margin', value: money(sum(rows, (r) => r.margin)) }, { label: 'Fuel litres', value: litres(sum(top, (r) => r.qty)) }],
@@ -96,7 +96,7 @@ function tankRecon(p) {
   const tol = db.settings().varianceTolerancePct ?? 0.5;
   const rows = days(p).flatMap((d) => db.filter('tanks', (t) => t.active !== false).map((t) => ({ ...reconciliation(t.id, d), code: t.code, productId: t.productId })));
   return {
-    columns: [{ key: 'date', label: 'Date', render: (r) => fmtDate(r.date) }, { key: 'code', label: 'Tank' }, { key: 'productId', label: 'Fuel', render: (r) => fuelChip(r.productId), csv: (r) => productName(r.productId) },
+    columns: [{ key: 'date', label: 'Date', render: (r) => fmtDate(r.date) }, { key: 'code', label: 'Tank' }, { key: 'productId', label: 'Fuel', render: (r) => fuelChip(productById(r.productId)), csv: (r) => productName(r.productId) },
       L('opening', 'Opening'), L('receipts', 'Receipts'), L('sales', 'Sales'), L('book', 'Book'), L('closing', 'Dip'), L('variance', 'Variance'),
       { key: 'pct', label: 'Var %', align: 'right', render: (r) => (r.pct === null ? '—' : h('span', { class: Math.abs(r.pct) > tol ? 'neg strong' : '' }, pct(r.pct, 2))), csv: (r) => r.pct }],
     rows, summary: [{ label: 'Net variance', value: litres(sum(rows, (r) => r.variance || 0)) }, { label: 'Days out of tolerance', value: int(rows.filter((r) => r.status === 'out').length) }, { label: 'Tolerance', value: `±${tol}%` }],
@@ -117,7 +117,7 @@ function priceHistory(p) {
   const rows = all.filter((x) => dateOf(x.effectiveFrom) >= p.from && dateOf(x.effectiveFrom) <= p.to)
     .map((x) => ({ ...x, old: all.filter((y) => y.productId === x.productId && y.effectiveFrom < x.effectiveFrom).at(-1)?.price ?? null }));
   return {
-    columns: [{ key: 'effectiveFrom', label: 'Effective', render: (r) => dateTime(r.effectiveFrom) }, { key: 'productId', label: 'Fuel', render: (r) => fuelChip(r.productId), csv: (r) => productName(r.productId) },
+    columns: [{ key: 'effectiveFrom', label: 'Effective', render: (r) => dateTime(r.effectiveFrom) }, { key: 'productId', label: 'Fuel', render: (r) => fuelChip(productById(r.productId)), csv: (r) => productName(r.productId) },
       { key: 'old', label: 'Old price', align: 'right', render: (r) => (r.old === null ? '—' : money(r.old)) }, { key: 'price', label: 'New price', align: 'right', render: (r) => money(r.price) },
       { key: 'changedBy', label: 'Changed by', render: (r) => userName(r.changedBy), csv: (r) => userName(r.changedBy) }, { key: 'note', label: 'Note' }],
     rows, summary: [{ label: 'Price changes', value: int(rows.length) }],
@@ -125,7 +125,7 @@ function priceHistory(p) {
 }
 
 export const OPS_REPORTS = [
-  { key: 'dsr', group: 'Operations', title: 'Daily Sales Report (DSR)', description: 'Per fuel: opening dip, receipts, meter sales, book vs physical closing and amounts.', params: ['date'], build: dsr },
+  { key: 'dsr', group: 'Operations', title: 'Daily sales report (DSR)', description: 'Per fuel: opening dip, receipts, meter sales, book vs physical closing and amounts.', params: ['date'], build: dsr },
   { key: 'shift-report', group: 'Operations', title: 'Shift report', description: 'Litres, sales and cash settlement for every closed shift.', params: ['dateRange'], build: shiftReport },
   { key: 'sales-product', group: 'Operations', title: 'Sales by product', description: 'Fuel (meter) and shop sales with gross margin.', params: ['dateRange'], build: byProduct },
   { key: 'sales-payment', group: 'Operations', title: 'Sales by payment method', description: 'Cash, card, mobile, fleet and credit collections.', params: ['dateRange'], build: byPayment },

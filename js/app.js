@@ -5,17 +5,20 @@ import { can, currentUser, homeFor } from './core/auth.js';
 import { ROUTES } from './routes.js';
 import { buildShell, updateShell, shellContent, applyTheme } from './shell.js';
 import { seedDemo } from './seed/seed.js';
-import { openSearch } from './components/search.js';
+import { openSearch } from './modules/shared/search.js';
 import { h } from './core/dom.js';
+import { setRefSource } from './components/form.js';
 
 const root = document.getElementById('root');
-const outlet = h('div', { style: { display: 'contents' } });
+const outlet = h('div', { class: 'contents' });
 
 async function boot() {
   if (!db.isSeeded()) {
-    root.replaceChildren(h('div', { class: 'splash' }, h('div', { class: 'stack', style: { alignItems: 'center' } }, h('div', { class: 'brand-name', style: { fontSize: '28px' } }, 'Fuel', h('span', { style: { color: 'var(--accent)' } }, 'Desk')), h('p', 'Preparing 30 days of demo data…'))));
+    root.replaceChildren(h('div', { class: 'splash' }, h('div', { class: 'stack items-center' }, h('div', { class: 'signin-brand' }, 'FuelDesk'), h('p', { class: 'muted' }, 'Preparing 30 days of demo data…'))));
     await seedDemo();
   }
+  db.migrate();
+  setRefSource((collection) => db.all(collection));
   applyTheme();
   startRouter({ table: ROUTES, el: outlet, onChange: onRoute });
   document.addEventListener('keydown', (e) => {

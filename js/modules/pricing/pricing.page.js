@@ -8,7 +8,7 @@ import { pageHeader, card, button, fuelColor, fuelChip, badge } from '../../comp
 import { table } from '../../components/table.js';
 import { form } from '../../components/form.js';
 import { openDrawer, toast } from '../../components/overlay.js';
-import { fuels, priceAt, userName } from '../../services/station.js';
+import { fuels, priceAt, userName, productById } from '../../services/station.js';
 import { round2 } from '../../services/calc.js';
 
 const history = () => db.all('prices').slice().sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom));
@@ -19,10 +19,10 @@ function priceCard(p) {
   const margin = round2(price - p.cost);
   const last = history().find((x) => x.productId === p.id);
   return h('div', { class: 'card price-card', style: { '--c': fuelColor(p) } },
-    h('div', { class: 'row between' }, fuelChip(p.id), badge(p.code)),
+    h('div', { class: 'row between' }, fuelChip(productById(p.id)), badge(p.code)),
     h('div', { class: 'price' }, `${money(price)}`, h('span', { class: 'small muted' }, ' / L')),
     h('div', { class: 'row between small' }, h('span', { class: 'muted' }, 'Average cost (WAC)'), h('span', { class: 'strong num' }, money(p.cost))),
-    h('div', { class: 'row between small' }, h('span', { class: 'muted' }, 'Margin per litre'), h('span', { class: ['strong num', margin < 0 ? 'neg' : 'pos'] }, `${money(margin)} · ${pct((margin / price) * 100)}`)),
+    h('div', { class: 'row between small' }, h('span', { class: 'muted' }, 'Margin per litre'), h('span', { class: ['strong num', margin < 0 ? 'neg' : 'pos'] }, `${money(margin)}, ${pct((margin / price) * 100)}`)),
     h('div', { class: 'xs muted' }, last ? `Last change ${dateTime(last.effectiveFrom)}` : ''),
     can('pricing.edit') && button({ label: 'Change price', icon: 'edit', size: 'sm', onClick: () => changePrice(p) }));
 }
@@ -48,14 +48,14 @@ function changePrice(p) {
     refresh();
   };
   const drawer = openDrawer({
-    title: `Change price · ${p.name}`, sub: 'Open shifts keep their locked price. The new price applies to shifts opened after the effective time.',
+    title: `Change price, ${p.name}`, sub: 'Open shifts keep their locked price. The new price applies to shifts opened after the effective time.',
     body: f.el, actions: [button({ label: 'Cancel', onClick: () => drawer.close() }), button({ label: 'Save price', variant: 'primary', icon: 'check', onClick: save })],
   });
 }
 
 export function render(el) {
   el.append(
-    pageHeader({ title: 'Fuel Pricing', desc: 'Pump prices, average cost and margin. Prices are locked per shift for consistent meter settlement.' }),
+    pageHeader({ title: 'Fuel pricing', desc: 'Pump prices, average cost and margin. Prices are locked per shift for consistent meter settlement.' }),
     h('div', { class: 'grid c3' }, fuels().map(priceCard)),
     card({
       title: 'Price history', flush: true,
@@ -63,7 +63,7 @@ export function render(el) {
         rows: history(), sortKey: 'effectiveFrom', pageSize: 15,
         columns: [
           { key: 'effectiveFrom', label: 'Effective from', render: (r) => dateTime(r.effectiveFrom) },
-          { key: 'productId', label: 'Fuel', render: (r) => fuelChip(r.productId) },
+          { key: 'productId', label: 'Fuel', render: (r) => fuelChip(productById(r.productId)) },
           { key: 'old', label: 'Previous', align: 'right', render: (r) => (previousPrice(r) ? money(previousPrice(r)) : '—') },
           { key: 'price', label: 'New price', align: 'right', render: (r) => h('span', { class: 'strong' }, money(r.price)) },
           { key: 'change', label: 'Change', align: 'right', render: (r) => { const o = previousPrice(r); if (!o) return '—'; const d = round2(r.price - o); return h('span', { class: d < 0 ? 'neg' : 'pos' }, `${d > 0 ? '+' : ''}${money(d)}`); } },

@@ -9,6 +9,7 @@ import { table, sum } from '../../components/table.js';
 import { barChart } from '../../components/chart.js';
 import { daySummary } from '../../services/hr/timesheet.js';
 import { employeeSeries } from '../../services/hr/performance.js';
+import { varianceBadge } from '../shifts/shifts.page.js';
 import { balances, requestsOf, leaveTypeName, cancelLeave } from '../../services/hr/leave.js';
 import { advanceBalance, payslipsOf } from '../../services/hr/payroll.js';
 import { fuels } from '../../services/station.js';
@@ -24,7 +25,7 @@ export function timingsView(employeeId, month, onChange) {
       { key: 'roster', label: 'Roster', sortable: false, render: (s) => (s.roster && s.roster.template !== 'Off' ? h('div', {}, h('div', s.roster.template), h('div', { class: 'xs muted' }, `${s.roster.start}–${s.roster.end}`)) : h('span', { class: 'muted' }, 'Off')) },
       { key: 'clockIn', label: 'In', render: (s) => time(s.clockIn) },
       { key: 'clockOut', label: 'Out', render: (s) => (s.clockIn && !s.clockOut ? badge(s.date === today() ? 'On duty' : 'Missing', s.date === today() ? 'success' : 'danger') : time(s.clockOut)) },
-      { key: 'bar', label: 'Timeline', sortable: false, width: '230px', render: (s) => h('div', { style: { minWidth: '200px' } }, dayTimeBar(s)) },
+      { key: 'bar', label: 'Timeline', sortable: false, width: '230px', render: (s) => h('div', { class: 'minw-xl' }, dayTimeBar(s)) },
       { key: 'worked', label: 'Worked', align: 'right', render: (s) => (s.worked ? hours(s.worked) : '—'), total: (r) => hours(sum(r, (s) => s.worked)) },
       { key: 'late', label: 'Late', align: 'right', render: (s) => (s.late ? h('span', { class: 'neg' }, `${s.late}m`) : '—'), total: (r) => `${sum(r, (s) => s.late)}m` },
       { key: 'ot', label: 'OT', align: 'right', render: (s) => (s.ot ? h('span', { class: 'pos' }, hours(s.ot)) : '—'), total: (r) => hours(sum(r, (s) => s.ot)) },
@@ -59,7 +60,7 @@ export function salesView(employeeId, from, to) {
   const tbl = table({
     rows: [...worked].reverse(), pageSize: 31,
     columns: [
-      { key: 'date', label: 'Date', render: (d) => `${shortDate(d.date)} · ${dayName(d.date)}` },
+      { key: 'date', label: 'Date', render: (d) => `${shortDate(d.date)}, ${dayName(d.date)}` },
       ...fl.map((p) => ({ key: p.id, label: p.code, align: 'right', sort: (d) => d.litresByProduct[p.id] || 0, render: (d) => (d.litresByProduct[p.id] ? litres(d.litresByProduct[p.id]) : '—'), total: (r) => litres(sum(r, (d) => d.litresByProduct[p.id] || 0)) })),
       { key: 'fuelAmount', label: 'Fuel', align: 'right', render: (d) => money(d.fuelAmount), total: (r) => money(sum(r, (d) => d.fuelAmount)) },
       { key: 'shopAmount', label: 'Shop', align: 'right', render: (d) => money(d.shopAmount), total: (r) => money(sum(r, (d) => d.shopAmount)) },
@@ -72,7 +73,7 @@ export function salesView(employeeId, from, to) {
   return h('div', { class: 'stack' }, chart, tbl);
 }
 
-export const varianceBadge = (v) => (Math.abs(v) < 0.005 ? h('span', { class: 'muted' }, '—') : badge(money(v, { sign: true }), v < 0 ? 'danger' : 'accent'));
+export { varianceBadge };
 
 export function fuelMiniBars(litresByProduct, maxLitres) {
   return h('div', { class: 'fuel-bars' }, fuels().map((p) => {
@@ -90,8 +91,8 @@ export function leaveView(employeeId, onChange, selfService = false) {
   return h('div', { class: 'stack' },
     h('div', { class: 'grid kpis' }, bal.map((b) => h('div', { class: 'card kpi' }, h('div', { class: 'grow' },
       h('div', { class: 'kpi-label' }, b.type.name), h('div', { class: 'kpi-value' }, `${b.left}`, h('span', { class: 'small muted' }, ` / ${b.quota} days left`)),
-      h('div', { class: 'bar', style: { marginTop: '8px' } }, h('span', { style: { width: `${Math.min(100, ((b.used + b.pending) / (b.quota || 1)) * 100)}%`, background: b.type.paid ? 'var(--info)' : 'var(--text-muted)' } })),
-      h('div', { class: 'xs muted', style: { marginTop: '4px' } }, `Used ${b.used} · Pending ${b.pending}`))))),
+      h('div', { class: 'bar mt-2' }, h('span', { style: { width: `${Math.min(100, ((b.used + b.pending) / (b.quota || 1)) * 100)}%`, background: b.type.paid ? 'var(--info)' : 'var(--text-muted)' } })),
+      h('div', { class: 'xs muted mt-1' }, `Used ${b.used}, Pending ${b.pending}`))))),
     card({
       title: 'Leave requests', flush: true,
       actions: [button({ label: 'Request leave', icon: 'plus', variant: 'primary', size: 'sm', onClick: () => openLeaveRequest({ employeeId, onSaved: onChange }) })],

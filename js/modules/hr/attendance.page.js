@@ -22,7 +22,7 @@ function todayBoard(redraw) {
     empCell(emp),
     h('div', { class: 'row between' }, dayChip(s), s.open ? badge('On duty', 'success') : s.clockOut ? badge('Clocked out') : null),
     h('div', { class: 'xs muted' }, s.roster && s.roster.template !== 'Off'
-      ? h('span', { class: 'row', style: { gap: '6px' } }, h('span', { class: 'dot', style: { color: SHIFT_COLOR[s.roster.template] } }), `${s.roster.template} ${s.roster.start}–${s.roster.end} · ${s.roster.post || ''}`)
+      ? h('span', { class: 'row gap-1' }, h('span', { class: 'dot', style: { color: SHIFT_COLOR[s.roster.template] } }), `${s.roster.template} ${s.roster.start}–${s.roster.end}, ${s.roster.post || ''}`)
       : 'Not rostered'),
     h('div', { class: 'row between small' }, h('span', `In ${time(s.clockIn)}`), h('span', `Out ${s.clockOut ? time(s.clockOut) : '—'}`), s.late ? h('span', { class: 'neg strong' }, `+${s.late} min late`) : null)));
   const off = sums.filter(({ s }) => s.status === 'WO' && !s.clockIn).map(({ emp }) => emp.name);
@@ -45,7 +45,7 @@ function register(month, redraw) {
     const c = (st) => sums.filter((s) => s.status === st).length;
     return h('tr', {},
       h('td', {}, empCell(emp)),
-      sums.map((s) => h('td', { class: isWeekend(s.date) && 'weekend' }, h('button', { class: 'reg-cell', title: `${shortDate(s.date)}: ${CODE_LABELS[s.status]}${s.ot ? ` · OT ${hours(s.ot)}` : ''}`, onClick: () => openTimesheetDrawer(emp.id, s.date, redraw) },
+      sums.map((s) => h('td', { class: isWeekend(s.date) && 'weekend' }, h('button', { class: 'reg-cell', title: `${shortDate(s.date)}: ${CODE_LABELS[s.status]}${s.ot ? `, OT ${hours(s.ot)}` : ''}`, onClick: () => openTimesheetDrawer(emp.id, s.date, redraw) },
         codeChip(s.status), s.ot >= 0.5 ? h('span', { class: 'ot-dot', title: 'Overtime' }) : null))),
       h('td', { class: 'num strong' }, c('P') + c('LT') + c('H') * 0.5),
       h('td', { class: 'num' }, c('LT') || '—'),
@@ -55,10 +55,10 @@ function register(month, redraw) {
   });
   return h('div', {},
     h('div', { class: 'table-wrap' }, h('table', { class: 'cal register' },
-      h('thead', h('tr', h('th', 'Employee'), days.map((d) => h('th', { class: [isWeekend(d) && 'weekend', d === today() && 'today'] }, h('div', d.slice(8)), h('div', { class: 'muted', style: { fontWeight: 400 } }, dayName(d)[0]))),
+      h('thead', h('tr', h('th', 'Employee'), days.map((d) => h('th', { class: [isWeekend(d) && 'weekend', d === today() && 'today'] }, h('div', d.slice(8)), h('div', { class: 'muted weight-normal' }, dayName(d)[0]))),
         ['Present', 'Late', 'Absent', 'Leave', 'OT'].map((t) => h('th', { class: 'num' }, t)))),
       h('tbody', rows))),
-    h('div', { class: 'legend', style: { padding: '12px 16px' } }, ['P', 'LT', 'H', 'A', 'L', 'HOL', 'WO'].map((c) => h('span', {}, codeChip(c), CODE_LABELS[c])), h('span', {}, h('span', { class: 'ot-dot static' }), 'Overtime')));
+    h('div', { class: 'legend pad-box' }, ['P', 'LT', 'H', 'A', 'L', 'HOL', 'WO'].map((c) => h('span', {}, codeChip(c), CODE_LABELS[c])), h('span', {}, h('span', { class: 'ot-dot static' }), 'Overtime')));
 }
 
 function timesheets(state, redraw) {
@@ -83,7 +83,7 @@ function timesheets(state, redraw) {
       values: state, onChange: (v) => { Object.assign(state, v); redraw(); }, extra: exportBtn,
       filters: [{ key: 'employeeId', label: 'Employees', options: activeEmployees().map((e) => ({ value: e.id, label: e.name })) }],
     }),
-    h('div', { class: 'row', style: { padding: '10px 16px', gap: '8px' } }, h('span', { class: 'small muted' }, 'From'), dateInput(state.from, (v) => { state.from = v; redraw(); }, 'From'), h('span', { class: 'small muted' }, 'to'), dateInput(state.to, (v) => { state.to = v; redraw(); }, 'To')),
+    h('div', { class: 'row pad-box' }, h('span', { class: 'small muted' }, 'From'), dateInput(state.from, (v) => { state.from = v; redraw(); }, 'From'), h('span', { class: 'small muted' }, 'to'), dateInput(state.to, (v) => { state.to = v; redraw(); }, 'To')),
     rows.length ? table({ columns, rows, sortKey: 'date', pageSize: 50, onRowClick: (s) => openTimesheetDrawer(s.employeeId, s.date, redraw) }) : emptyState({ icon: 'clock', title: 'No timesheets in this range' }));
 }
 
@@ -92,12 +92,12 @@ export function render(el, _p, query) {
   const host = h('div', { class: 'stack' });
   const draw = () => {
     const body = {
-      today: () => card({ title: `Today · ${shortDate(today())}`, sub: 'Live attendance from the time clock and shift open/close. Click a person to see punches.', body: todayBoard(draw) }),
-      register: () => card({ title: `Attendance register · ${monthName(state.month)}`, sub: 'Click any day to view or correct the timesheet.', actions: [monthInput(state.month, (m) => { state.month = m; draw(); })], flush: true, body: register(state.month, draw) }),
+      today: () => card({ title: `Today, ${shortDate(today())}`, sub: 'Live attendance from the time clock and shift open/close. Click a person to see punches.', body: todayBoard(draw) }),
+      register: () => card({ title: `Attendance register, ${monthName(state.month)}`, sub: 'Click any day to view or correct the timesheet.', actions: [monthInput(state.month, (m) => { state.month = m; draw(); })], flush: true, body: register(state.month, draw) }),
       timesheets: () => card({ title: 'Daily timesheets', sub: 'Scheduled vs actual work timings for each person and day.', flush: true, body: timesheets(state, draw) }),
     }[state.tab]();
     host.replaceChildren(tabs({ items: TABS, active: state.tab, onChange: (k) => { state.tab = k; draw(); } }), body);
   };
-  el.append(pageHeader({ title: 'Attendance', crumbs: 'HR', desc: 'Who is on duty, who is late, and every person’s daily work timings.', actions: [h('a', { class: 'btn btn-secondary', href: '#/time-clock' }, 'Open time clock')] }), host);
+  el.append(pageHeader({ title: 'Attendance', desc: 'Who is on duty, who is late, and every person’s daily work timings.', actions: [h('a', { class: 'btn btn-secondary', href: '#/time-clock' }, 'Open time clock')] }), host);
   draw();
 }

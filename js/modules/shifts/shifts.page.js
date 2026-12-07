@@ -9,7 +9,7 @@ import { pageHeader, kpi, card, button, statusBadge, badge, avatar } from '../..
 import { table, sum } from '../../components/table.js';
 import { filterBar } from '../../components/widgets.js';
 import { employeeName } from '../../services/station.js';
-import { staffOf, shiftTotals } from '../../services/shift.js';
+import { staffOf, shiftTotals, isCashException } from '../../services/shift.js';
 import { fuelOfShift } from '../../services/ops-stats.js';
 import { openShiftDrawer } from './open-shift.js';
 
@@ -21,10 +21,12 @@ function figures(s) {
   return { litres: est.reduce((a, v) => a + v.litres, 0), total: null, variance: null, estimated: true };
 }
 
+// Small differences print as plain figures; only out-of-tolerance ones get a coloured label.
 export const varianceBadge = (v) => {
-  if (v === null || v === undefined) return badge('—');
-  if (Math.abs(v) < 1) return badge('Balanced', 'success');
-  return v < 0 ? badge(`Short ${money(-v)}`, 'danger') : badge(`Excess ${money(v)}`, 'accent');
+  if (v === null || v === undefined) return h('span', { class: 'muted' }, '—');
+  if (Math.abs(v) < 0.005) return h('span', { class: 'muted' }, 'Balanced');
+  if (!isCashException(v)) return h('span', { class: 'num' }, money(v, { sign: true }));
+  return v < 0 ? badge(`Short ${money(-v)}`, 'danger') : badge(`Excess ${money(v)}`, 'warning');
 };
 
 export function render(el) {
@@ -40,7 +42,7 @@ export function render(el) {
       { key: 'date', label: 'Date', render: (s) => fmtDate(s.date) },
       { key: 'template', label: 'Template' },
       { key: 'status', label: 'Status', render: (s) => statusBadge(s.status === 'pending' ? 'pending' : s.status) },
-      { key: 'staff', label: 'Staff', sortable: false, render: (s) => h('div', { class: 'row', style: { gap: '4px' } }, staffOf(s).map((id) => h('span', { title: employeeName(id) }, avatar(employeeName(id))))) },
+      { key: 'staff', label: 'Staff', sortable: false, render: (s) => h('div', { class: 'row gap-1' }, staffOf(s).map((id) => h('span', { title: employeeName(id) }, avatar(employeeName(id))))) },
       { key: 'hours', label: 'Opened – Closed', render: (s) => `${time(s.openedAt)} – ${s.closedAt ? time(s.closedAt) : 'running'}` },
       { key: 'litres', label: 'Litres', align: 'right', sort: (s) => s.f.litres, render: (s) => (s.f.estimated ? h('span', { class: 'muted' }, `~${litres(s.f.litres)}`) : litres(s.f.litres)), total: (r) => litres(sum(r, (s) => s.f.litres)) },
       { key: 'total', label: 'Sales', align: 'right', sort: (s) => s.f.total, render: (s) => (s.f.total === null ? '—' : money(s.f.total)), total: (r) => money(sum(r, (s) => s.f.total)) },
@@ -57,8 +59,8 @@ export function render(el) {
     h('div', { class: 'grid kpis k4' },
       kpi({ label: 'Open now', value: int(db.filter('shifts', (s) => s.status === 'open').length), icon: 'play', tone: 'success' }),
       kpi({ label: 'Awaiting approval', value: int(db.filter('shifts', (s) => s.status === 'pending').length), icon: 'clock', tone: 'accent' }),
-      kpi({ label: 'Litres · last 7 days', value: litres(sum(recent, (s) => s.f.litres), { compact: true }), icon: 'fuel', tone: 'info' }),
-      kpi({ label: 'Net cash variance · 7 days', value: money(sum(recent, (s) => s.f.variance || 0)), icon: 'cash', tone: sum(recent, (s) => s.f.variance || 0) < 0 ? 'danger' : 'success' })),
+      kpi({ label: 'Litres, last 7 days', value: litres(sum(recent, (s) => s.f.litres), { compact: true }), icon: 'fuel', tone: 'info' }),
+      kpi({ label: 'Net cash variance, 7 days', value: money(sum(recent, (s) => s.f.variance || 0)), icon: 'cash', tone: sum(recent, (s) => s.f.variance || 0) < 0 ? 'danger' : 'success' })),
     card({
       flush: true,
       body: [filterBar({

@@ -18,6 +18,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | P9 Accounts + Day close | ✅ | cash book, bank book, P&L, day close + lock |
 | P10 Dashboard + Reports | ✅ | KPIs, charts, alerts, 27 reports (CSV + print) |
 | P11 Polish + QA | ✅ | all routes × 5 roles error-free, light/dark, tablet, workflow test |
+| P12 UI/UX redesign | ✅ | "Control room, ledger paper" system: see UI_UX_PLAN.md and DESIGN.md |
 
 ## Demo story built into the seed
 - Today: Morning shift open; yesterday's Night shift **awaiting approval**; yesterday **not day-closed**.
@@ -39,6 +40,10 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-02 | Shop `stockQty` kept as a running balance alongside `stockMoves` for fast POS |
 | 2026-12-02 | Components grouped into a few files (ui, form, table, overlay, chart, widgets, resource, search) instead of one per component |
 | 2026-12-02 | Per-area stylesheets: `css/ops.css`, `css/hr.css`, `css/backoffice.css` |
+| 2026-12-07 | Colour only for exceptions (ISA-101 style) |
+| 2026-12-07 | Palette reverted to Warm Stone / Carbon Obsidian at the user's request; the layout, type and UX redesign is kept |
+| 2026-12-07 | Cash variance within `cashTolerance` (default 20, editable in Settings) is shown as a plain figure, not a "Short" label; the same rule drives the dashboard alert |
+| 2026-12-07 | Shared widget styles split into `css/widgets.css` to keep files under 200 lines |
 
 ## Work log
 | Date | Task | Notes |
@@ -49,6 +54,12 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-02 | Build | Operations, HRMS, Commercial/Back office/System modules |
 | 2026-12-02 | QA | 32 routes × 5 roles with no console errors; end-to-end workflow script passes |
 | 2026-12-06 | UI/UX | Refined palette to Warm Stone & Carbon Obsidian; flat architectural cards, tonal sidebar, translucent topbar, tokenized all CSS |
+| 2026-12-07 | UI/UX audit | UI_UX_PLAN.md: senior audit, contrast table, design concept |
+| 2026-12-07 | UI/UX redesign | Concrete/paper/asphalt palette, Public Sans + Barlow Semi Condensed, grouped collapsible nav, exceptions-first dashboard with forecourt diagram, cylinder tank gauges, POS by dispenser with keypad and mobile ticket bar, sign-in panel, chart table view, keyboard tabs/tables, ageing bars, sentence case and no middots; 32 routes × 5 roles error-free |
+| 2026-12-07 | Settings | Cash variance tolerance editable in Settings → General → Operations; dashboard "Cash short" alert now uses the same tolerance |
+| 2026-12-07 | Docs + review | USER_GUIDE.md (what, why, who, how for every screen; routines; demo script; FAQ; glossary). Review: 32 routes × 5 roles error-free, E2E flow passes |
+| 2026-12-07 | Rule fixes | No component imports `db` (fuelChip/tankGauge/docShell take records; form refs via `setRefSource`; resource engine and search moved to `js/modules/shared/`); ~60 static inline styles replaced by token-based utilities in base.css; seed POS sales split into `seed/pos-sales.js`; SCHEMA_VERSION 2 with `db.migrate()` (cashTolerance), also run on backup import; roster no longer prints "null" when a week has no issues |
+| 2026-12-07 | Docs | Illustrated user manual: docs/manual (HTML + 35 screenshots), printed to docs/FuelDesk-User-Manual.pdf (31 pages, A4); fixed near-invisible title on the time clock kiosk |
 
 ## Known limitations (acceptable for a demo)
 - Hourly sales charts count POS receipts only; cash fuel without a receipt is only known from meter readings.

@@ -7,10 +7,11 @@ import { pct, dateTime } from '../../core/format.js';
 import { pageHeader, card, button, badge, progress, statList } from '../../components/ui.js';
 import { form } from '../../components/form.js';
 import { confirm, toast } from '../../components/overlay.js';
-import { defineResource, resourceView } from '../../components/resource.js';
+import { defineResource, resourceView } from '../shared/resource.js';
 import { urlTabs } from '../../components/page-tabs.js';
 import { download } from '../../core/csv.js';
 import { applyTheme } from '../../theme.js';
+import { cashTolerance } from '../../services/shift.js';
 import { seedDemo } from '../../seed/seed.js';
 
 const QUOTA = 5 * 1024 * 1024;
@@ -25,7 +26,7 @@ function settingsForm(title, sub, fields, values, toPatch) {
     toast(`${title} saved`);
     refresh();
   };
-  return card({ title, sub, body: h('div', { class: 'stack' }, f.el, h('div', { class: 'row', style: { justifyContent: 'flex-end' } }, button({ label: 'Save changes', icon: 'check', variant: 'primary', onClick: save }))) });
+  return card({ title, sub, body: h('div', { class: 'stack' }, f.el, h('div', { class: 'row justify-end' }, button({ label: 'Save changes', icon: 'check', variant: 'primary', onClick: save }))) });
 }
 
 function generalTab(s) {
@@ -40,11 +41,12 @@ function generalTab(s) {
       { key: 'currency', label: 'Currency symbol', required: true, maxlength: 4 },
       { key: 'volumeUnit', label: 'Volume unit', type: 'select', required: true, options: [{ value: 'L', label: 'Litres (L)' }, { value: 'gal', label: 'Gallons (gal)' }] },
       { key: 'varianceTolerancePct', label: 'Wet-stock variance tolerance %', type: 'number', min: 0, max: 5, step: 0.05, required: true },
+      { key: 'cashTolerance', label: 'Cash variance tolerance', type: 'money', min: 0, required: true, hint: 'Shift cash differences up to this amount show as a plain figure; larger ones are flagged Short or Excess.' },
       { key: 'lowTankPct', label: 'Default low-tank alert %', type: 'number', min: 1, max: 90, required: true },
       { key: 'creditMode', label: 'Over credit limit', type: 'select', required: true, options: [{ value: 'block', label: 'Block the sale (manager override)' }, { value: 'warn', label: 'Warn only' }] },
       { key: 'openingCash', label: 'Opening cash balance', type: 'money', min: 0 },
       { key: 'theme', label: 'Theme', type: 'select', required: true, options: [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'system', label: 'Follow system' }] },
-    ], s, (v) => v));
+    ], { ...s, cashTolerance: cashTolerance() }, (v) => v));
 }
 
 function shiftsTab(s) {
@@ -134,7 +136,7 @@ function dataTab() {
     card({
       title: 'Browser storage', sub: 'localStorage usage for this demo',
       body: h('div', { class: 'storage-meter' },
-        h('div', { class: 'row between' }, h('span', { class: 'strong' }, `${(used / 1024 / 1024).toFixed(2)} MB used`), h('span', { class: 'muted small' }, `of ~5 MB · ${pct(usedPct, 0)}`)),
+        h('div', { class: 'row between' }, h('span', { class: 'strong' }, `${(used / 1024 / 1024).toFixed(2)} MB used`), h('span', { class: 'muted small' }, `of ~5 MB, ${pct(usedPct, 0)}`)),
         progress(usedPct, usedPct > 80 ? 'var(--danger)' : 'var(--primary)'),
         statList([{ label: 'Collections', value: db.collections().length }, { label: 'Sales records', value: db.all('sales').length.toLocaleString() }, { label: 'Demo seeded', value: dateTime(db.meta().seededAt) }])),
     }));

@@ -1,5 +1,6 @@
 // Reports shell: grouped report list, parameters, summary, chart, table, CSV export and print.
 import { h } from '../../core/dom.js';
+import { db } from '../../core/db.js';
 import { navigate } from '../../core/router.js';
 import { date, monthName } from '../../core/format.js';
 import { pageHeader, card, kpi, button, emptyState } from '../../components/ui.js';
@@ -52,10 +53,10 @@ function cellText(c, r) {
 
 function printReport(report, p, result) {
   const cols = result.columns;
-  printDoc(docShell({
+  printDoc(docShell({ station: db.settings(),
     title: report.title, number: periodLabel(p),
     body: h('div', {},
-      result.summary && h('p', result.summary.map((s) => `${s.label}: ${s.value}`).join('  ·  ')),
+      result.summary && h('p', result.summary.map((s) => `${s.label}: ${s.value}`).join(' ,  ')),
       h('table', h('thead', h('tr', cols.map((c) => h('th', { class: c.align === 'right' ? 'num' : '' }, c.label)))),
         h('tbody', result.rows.map((r) => h('tr', cols.map((c) => h('td', { class: c.align === 'right' ? 'num' : '' }, String(cellText(c, r))))))),
         cols.some((c) => c.total) && h('tfoot', h('tr', { class: 'total-row' }, cols.map((c, i) => h('td', { class: c.align === 'right' ? 'num' : '' }, c.total ? String(c.total(result.rows)) : i === 0 ? 'Total' : '')))))),
@@ -83,7 +84,7 @@ function reportView(report, query) {
   const csv = () => download(`${report.key}-${p.from || p.date || p.month || today()}.csv`, toCSV(result.columns.map((c) => ({ label: c.label, csv: (r) => cellText(c, r) })), result.rows));
   return h('div', { class: 'stack' },
     card({
-      title: report.title, sub: `${report.description || ''} · ${periodLabel(p)}`,
+      title: report.title, sub: `${report.description || ''} Period: ${periodLabel(p)}.`,
       actions: [button({ label: 'CSV', icon: 'download', size: 'sm', onClick: csv }), button({ label: 'Print', icon: 'printer', size: 'sm', onClick: () => printReport(report, p, result) })],
       body: h('div', { class: 'stack' }, paramInputs(report, p),
         result.summary?.length ? h('div', { class: 'grid kpis' }, result.summary.map((s) => kpi({ label: s.label, value: s.value, icon: 'chart' }))) : h('p', { class: 'muted small' }, `${result.rows.length} rows`)),

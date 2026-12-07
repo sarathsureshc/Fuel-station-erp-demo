@@ -51,7 +51,7 @@ export function render(el) {
   const all = db.all('advances');
   const open = all.filter((a) => advanceBalance(a) > 0);
   el.append(
-    pageHeader({ title: 'Advances & Loans', crumbs: 'HR', desc: 'Salary advances are recovered in full in the next payroll; loans are recovered in monthly instalments.',
+    pageHeader({ title: 'Advances & loans', desc: 'Salary advances are recovered in full in the next payroll; loans are recovered in monthly instalments.',
       actions: [can('payroll.prepare') && button({ label: 'Issue advance / loan', icon: 'plus', variant: 'primary', onClick: () => openAdvanceForm(null, refresh) })] }),
     h('div', { class: 'grid kpis' },
       kpi({ label: 'Outstanding balance', value: money(open.reduce((a, x) => a + advanceBalance(x), 0)), icon: 'cash', tone: 'accent' }),

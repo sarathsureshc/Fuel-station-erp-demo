@@ -8,7 +8,7 @@ import { pageHeader, kpi, card, button, badge, statusBadge } from '../../compone
 import { table, sum } from '../../components/table.js';
 import { form } from '../../components/form.js';
 import { openDrawer, toast, confirm } from '../../components/overlay.js';
-import { defineResource, resourceView } from '../../components/resource.js';
+import { defineResource, resourceView } from '../shared/resource.js';
 import { urlTabs } from '../../components/page-tabs.js';
 import { supplierName } from '../../services/station.js';
 import { poTotal, receivePO, paySupplier, supplierOutstanding, supplierSummary } from '../../services/purchase.js';
@@ -74,14 +74,14 @@ function ordersView() {
 function deliveriesView() {
   const rows = db.all('fuelReceipts').map((r) => ({ ...r, tank: db.get('tanks', r.tankId), supplier: supplierName(r.supplierId) }));
   return card({
-    title: 'Fuel deliveries', sub: 'Recorded from Tanks & Wet Stock · shortage = invoiced − received by dip', flush: true,
+    title: 'Fuel deliveries', sub: 'Recorded from Tanks & Wet Stock, shortage = invoiced − received by dip', flush: true,
     actions: can('tanks.receive') && button({ label: 'Record delivery', icon: 'truck', size: 'sm', onClick: () => navigate('/tanks') }),
     body: table({
       rows, sortKey: 'date', onRowClick: (r) => navigate(`/tanks/${r.tankId}`),
       columns: [
         { key: 'number', label: 'Receipt', render: (r) => h('span', { class: 'strong' }, r.number) },
         { key: 'date', label: 'Date', render: (r) => date(r.date) },
-        { key: 'tank', label: 'Tank', sort: (r) => r.tank?.code, render: (r) => `${r.tank?.code} · ${db.get('products', r.tank?.productId)?.name}` },
+        { key: 'tank', label: 'Tank', sort: (r) => r.tank?.code, render: (r) => `${r.tank?.code}, ${db.get('products', r.tank?.productId)?.name}` },
         { key: 'invoiceNo', label: 'Supplier inv.' },
         { key: 'tankerNo', label: 'Tanker' },
         { key: 'invoicedLitres', label: 'Invoiced', align: 'right', render: (r) => litres(r.invoicedLitres), total: (all) => litres(sum(all, (r) => r.invoicedLitres)) },

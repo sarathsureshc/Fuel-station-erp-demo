@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FuelDesk user manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<!-- Cover -->
+<div class="sheet">
+  <div class="cover-top">
+    <div class="mark">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0F6B5E"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 4)"><path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/></g></svg>
+      FuelDesk
+    </div>
+    <div class="cover-edition">User manual, edition 1, December 2026</div>
+  </div>
+  <div class="cover-title">
+    <h1>Running your station with FuelDesk</h1>
+    <p>A practical guide for owners, managers, cashiers, accountants and forecourt staff. From the first dip at 05:55 to closing the day.</p>
+  </div>
+  <div class="board">
+    <span><i style="background:#16A34A"></i>Unleaded 91 <b>$1.62</b></span>
+    <span><i style="background:#DC2626"></i>Premium 95 <b>$1.84</b></span>
+    <span><i style="background:#CA8A04"></i>Diesel <b>$1.71</b></span>
+  </div>
+  <img class="cover-shot" src="img/dashboard.jpg" alt="The FuelDesk dashboard">
+</div>
+
+<!-- Contents -->
+<section class="contents">
+  <h1>Contents</h1>
+  <nav class="toc">
+    <a href="#ch1"><span class="n">1</span><span><span class="t">Getting started</span><span class="d">Signing in, roles, and finding your way around the screen.</span></span></a>
+    <a href="#ch7"><span class="n">7</span><span><span class="t">Buying and shop stock</span><span class="d">Purchase orders, supplier bills and the shop shelves.</span></span></a>
+    <a href="#ch2"><span class="n">2</span><span><span class="t">A day at the station</span><span class="d">How the jobs fit together over 24 hours.</span></span></a>
+    <a href="#ch8"><span class="n">8</span><span><span class="t">Your team</span><span class="d">Roster, time clock, attendance, leave and staff sales.</span></span></a>
+    <a href="#ch3"><span class="n">3</span><span><span class="t">Selling at the point of sale</span><span class="d">Fuel by nozzle, shop items, payments and fleet credit.</span></span></a>
+    <a href="#ch9"><span class="n">9</span><span><span class="t">Payroll</span><span class="d">Monthly pay, overtime, deductions, payslips and advances.</span></span></a>
+    <a href="#ch4"><span class="n">4</span><span><span class="t">Running shifts</span><span class="d">Opening, closing with meter readings and cash, approving.</span></span></a>
+    <a href="#ch10"><span class="n">10</span><span><span class="t">The back office</span><span class="d">Expenses, cash and bank, closing the day, reports.</span></span></a>
+    <a href="#ch5"><span class="n">5</span><span><span class="t">Tanks and fuel</span><span class="d">Dips, deliveries, daily reconciliation and pump prices.</span></span></a>
+    <a href="#ch11"><span class="n">11</span><span><span class="t">My HR</span><span class="d">What every employee can see about their own work and pay.</span></span></a>
+    <a href="#ch6"><span class="n">6</span><span><span class="t">Fleet customers and credit</span><span class="d">Credit limits, invoices, payments and ageing.</span></span></a>
+    <a href="#ch12"><span class="n">12</span><span><span class="t">Setting up the station</span><span class="d">Master data, settings, users and the audit log.</span></span></a>
+  </nav>
+  <nav class="toc" style="margin-top:6mm">
+    <a href="#help"><span class="n">A</span><span><span class="t">When something looks wrong</span><span class="d">Common questions and quick fixes.</span></span></a>
+    <a href="#words"><span class="n">B</span><span><span class="t">Words you will see</span><span class="d">Fuel station and FuelDesk terms explained.</span></span></a>
+  </nav>
+  <div class="how-to-read">
+    <div><h4>Read your chapters</h4>Each chapter opens with who uses it. Cashiers need chapters 1 to 4. Managers will use most of the book.</div>
+    <div><h4>Follow the numbers</h4>Numbered steps are done in that order. Button names are printed in <span class="ui">bold</span>, exactly as they appear on screen.</div>
+    <div><h4>Keep the back page</h4>The last page is a quick reference: sign-in PINs, keyboard shortcuts and the daily checklist.</div>
+  </div>
+</section>
+
+<!-- 1 Getting started -->
+<section class="chapter" id="ch1">
+  <header class="ch-head"><div class="ch-num">1</div><div>
+    <h1>Getting started</h1>
+    <p class="lead">FuelDesk runs the whole station in one place: the till, the forecourt, the tanks, the team and the books. You open it in a web browser; there is nothing to install.</p>
+    <div class="who">Used by <span class="role">Everyone</span></div>
+  </div></header>
+
+  <h2>Signing in</h2>
+  <div class="cols">
+    <div>
+      <ol class="steps">
+        <li><b>Choose your name</b> from the list. Under each name you can see what that role is for.</li>
+        <li><b>Type your 4-digit PIN</b> on the keypad, or with your keyboard. FuelDesk signs you in as soon as the fourth digit is entered.</li>
+        <li>You land on your home screen. For most people that is the <b>Dashboard</b>; staff land on <b>My HR</b>.</li>
+      </ol>
+      <p class="muted">To hand over the till, open your name in the top right corner and choose <span class="ui">Switch demo user</span> or <span class="ui">Sign out</span>.</p>
+    </div>
+    <figure><img src="img/signin.jpg" alt="Sign-in screen"><figcaption><b>1.1</b> The sign-in screen shows today's pump prices at the top.</figcaption></figure>
+  </div>
+
+  <h2>Your role decides what you see</h2>
+  <p>Every user has one role. The menu only shows the screens your role can use, and buttons you are not allowed to press are left out. This keeps the cashier selling, the manager approving, the accountant paying and only the owner changing the rules.</p>
+  <table class="matrix">
+    <thead><tr><th>What you can do</th><th>Owner</th><th>Manager</th><th>Cashier</th><th>Accountant</th><th>Staff</th></tr></thead>
+    <tbody>
+      <tr><td>Sell at the point of sale</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td></td><td></td></tr>
+      <tr><td>Void sales, override credit limits, approve shifts</td><td class="yes">✓</td><td class="yes">✓</td><td></td><td></td><td></td></tr>
+      <tr><td>Open and close shifts, record tank dips</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="part">view</td><td></td></tr>
+      <tr><td>Receive fuel, change pump prices</td><td class="yes">✓</td><td class="yes">✓</td><td></td><td class="part">view</td><td></td></tr>
+      <tr><td>Customers, invoices and payments</td><td class="yes">✓</td><td class="yes">✓</td><td class="part">view</td><td class="yes">✓</td><td></td></tr>
+      <tr><td>Purchases, expenses, cash and bank, day close, reports, prepare payroll</td><td class="yes">✓</td><td class="yes">✓</td><td></td><td class="yes">✓</td><td></td></tr>
+      <tr><td>Roster, attendance, leave approval</td><td class="yes">✓</td><td class="yes">✓</td><td class="part">roster</td><td class="part">view</td><td></td></tr>
+      <tr><td>Approve and pay payroll</td><td class="yes">✓</td><td></td><td></td><td class="yes">✓</td><td></td></tr>
+      <tr><td>Settings, users and audit log</td><td class="yes">✓</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>My HR: own hours, sales, leave and payslips</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="new-page">Finding your way around</h2>
+  <figure class="annotated">
+    <img src="img/dashboard.jpg" alt="The FuelDesk screen with numbered areas">
+    <span class="pin" style="left:13%;top:10.7%">1</span>
+    <span class="pin" style="left:41.8%;top:3.4%">2</span>
+    <span class="pin" style="left:62.6%;top:3.4%">3</span>
+    <span class="pin" style="left:74%;top:3.4%">4</span>
+    <span class="pin" style="left:65%;top:14.4%">5</span>
+    <span class="pin" style="left:31%;top:22.5%">6</span>
+    <span class="pin" style="left:36.4%;top:77.2%">7</span>
+  </figure>
+  <ol class="legend">
+    <li><span>1</span><div><b>Menu.</b> Screens grouped by when you use them: Today, Forecourt, Sales &amp; stock, People, Me, Back office, System. Click a group name to fold it. A red number means something there needs you.</div></li>
+    <li><span>2</span><div><b>Shift status.</b> The open shift, <i>No open shift</i> in amber, or shifts waiting for approval. Click it to go there.</div></li>
+    <li><span>3</span><div><b>Search.</b> Press <kbd>Ctrl</kbd> + <kbd>K</kbd> and type two letters to find a customer, number plate, employee, product, receipt, shift or invoice.</div></li>
+    <li><span>4</span><div><b>Time clock, theme and your name.</b> Open the staff kiosk, switch light or dark, switch user or sign out.</div></li>
+    <li><span>5</span><div><b>Quick actions</b> for the jobs done most often on this screen.</div></li>
+    <li><span>6</span><div><b>Needs attention.</b> Only problems, most urgent first, each with a button that takes you straight to the fix.</div></li>
+    <li><span>7</span><div><b>Today's figures</b> with a comparison to the same day last week.</div></li>
+  </ol>
+
+  <h3>Habits that work on every screen</h3>
+  <div class="cols">
+    <ul class="plain">
+      <li><b>Forms open in a panel</b> on the right, so the page you were on stays behind it. <kbd>Esc</kbd> closes it.</li>
+      <li><b>FuelDesk asks before anything final</b>: approving, voiding, closing a day, resetting data.</li>
+      <li><b>Tables</b> sort when you click a column heading, filter with the chips above them, and open a record when you click a row.</li>
+    </ul>
+    <ul class="plain">
+      <li><b>Closed days are locked.</b> Anything dated on or before a closed day can be viewed but not changed.</li>
+      <li><b>Keyboard</b>: <kbd>F2</kbd> opens the point of sale, <kbd>Tab</kbd> moves between fields, <kbd>Enter</kbd> on a row opens it.</li>
+      <li><b>Dark theme</b> is easier on the eyes on a night shift or a dim kiosk.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 A day at the station -->
+<section class="chapter" id="ch2">
+  <header class="ch-head"><div class="ch-num">2</div><div>
+    <h1>A day at the station</h1>
+    <p class="lead">Every screen in FuelDesk belongs to a moment in the station's day. This is the rhythm the system expects, and the chapter that covers each job.</p>
+    <div class="who">Used by <span class="role">Owner</span><span class="role">Manager</span><span class="role">Cashier</span><span class="role">Accountant</span></div>
+  </div></header>
+
+  <ol class="timeline">
+    <li><div class="at">05:55<small>Manager or cashier</small></div><div><h4>Dip every tank</h4><p>Measure each tank with the dipstick before the pumps get busy. This reading is the official closing stock for yesterday. <a href="#ch5">Chapter 5</a></p></div></li>
+    <li><div class="at">06:00<small>Manager</small></div><div><h4>Open the Morning shift</h4><p>Attendants are placed on their nozzles from the roster, the cash float goes in the till, and pump prices lock for the shift. <a href="#ch4">Chapter 4</a></p></div></li>
+    <li><div class="at">06:00<small>Every employee</small></div><div><h4>Clock in at the kiosk</h4><p>Each person types their own PIN on the time clock. Lateness and overtime are worked out from these punches. <a href="#ch8">Chapter 8</a></p></div></li>
+    <li><div class="at">All day<small>Cashier</small></div><div><h4>Sell fuel and shop items</h4><p>Cash, card, mobile and fleet credit, all tied to the shift and the person on the nozzle. <a href="#ch3">Chapter 3</a></p></div></li>
+    <li><div class="at">Any time<small>Manager</small></div><div><h4>Receive a tanker</h4><p>Dip before and after, and FuelDesk shows straight away whether the delivery was short. <a href="#ch5">Chapter 5</a></p></div></li>
+    <li><div class="at">14:00<small>Cashier or manager</small></div><div><h4>Close Morning, open Evening</h4><p>Enter the closing pump meters, count each person's cash, review and close. Then open the next shift. <a href="#ch4">Chapter 4</a></p></div></li>
+    <li><div class="at">22:00<small>Cashier or manager</small></div><div><h4>Close Evening, open Night</h4><p>The same three steps as the afternoon handover.</p></div></li>
+    <li><div class="at">Next morning<small>Manager</small></div><div><h4>Approve last night's shift</h4><p>Check the meter readings and any cash short, then approve. <a href="#ch4">Chapter 4</a></p></div></li>
+    <li><div class="at">Next morning<small>Accountant</small></div><div><h4>Bank the cash and close yesterday</h4><p>Record the deposit, check the tank variance, and close the day so its figures can no longer change. <a href="#ch10">Chapter 10</a></p></div></li>
+  </ol>
+
+  <div class="note"><h4>Every month as well</h4><p>Post recurring expenses on the 1st, invoice fleet customers, fix missing clock-outs and pending leave, then run payroll so salaries are paid by the 5th. <a href="#ch9">Chapter 9</a> and <a href="#ch6">chapter 6</a> explain how.</p></div>
+</section>
+
+<!-- 3 POS -->
+<section class="chapter" id="ch3">
+  <header class="ch-head"><div class="ch-num">3</div><div>
+    <h1>Selling at the point of sale</h1>
+    <p class="lead">The till. Every receipt is linked to a shift, a nozzle and a person, so the cash can be settled at the end of the shift and each employee's sales can be measured.</p>
+    <div class="who">Used by <span class="role">Cashier</span><span class="role">Manager</span><span class="role">Owner</span></div>
+  </div></header>
+
+  <div class="note"><h4>Before you start</h4><p>A shift must be open. If none is, the screen says <i>No open shift</i> and offers <span class="ui">Open shift</span>. Prices are locked for the shift, so the price on the pump always matches the price on the receipt.</p></div>
+
+  <h2>Selling fuel</h2>
+  <figure><img src="img/pos-sale.jpg" alt="Point of sale with a fuel sale entered"><figcaption><b>3.1</b> Nozzles are grouped by dispenser, with the attendant's name on each. The coloured edge shows the fuel.</figcaption></figure>
+  <ol class="steps">
+    <li><b>Tap the nozzle</b> the customer is filling from, for example <i>D2, Nozzle 1, Unleaded 91</i>.</li>
+    <li><b>Choose Amount or Litres</b> and type the figure on the keypad. The other value is worked out for you. The buttons <span class="ui">$10</span>, <span class="ui">$20</span>, <span class="ui">$50</span> and <span class="ui">$100</span> fill in common amounts.</li>
+    <li><b>Choose the payment</b> under the keypad: <span class="ui">Cash</span>, <span class="ui">Card</span>, <span class="ui">Mobile</span> or <span class="ui">Fleet / Credit</span>.</li>
+    <li>Press <span class="ui">Charge</span>. When the sale is complete, choose <span class="ui">Print receipt</span> or <span class="ui">New sale</span>.</li>
+  </ol>
+
+  <div class="pair">
+    <figure><img src="img/pos-complete.jpg" alt="Sale complete"><figcaption><b>3.2</b> The receipt number appears once the sale is saved.</figcaption></figure>
+    <div>
+      <h3 style="margin-top:4mm">Selling shop items</h3>
+      <ol class="steps">
+        <li>Open the <span class="ui">Shop &amp; lubricants</span> tab.</li>
+        <li><b>Tap products</b> to add them to the ticket. Change quantities on the ticket.</li>
+        <li>Add a <b>discount</b> if needed. Tax is already included in the price.</li>
+        <li>Press <span class="ui">Charge</span> and choose the payment.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>Payments that need care</h2>
+  <div class="cols">
+    <div>
+      <h3>Split payment</h3>
+      <p>When a customer pays part by card and the rest in cash, choose <span class="ui">Split payment across methods</span> and enter the amount for each method.</p>
+      <h3>Fleet and credit customers</h3>
+      <ol class="steps">
+        <li>Choose <span class="ui">Fleet / Credit</span>, then the customer and the <b>vehicle</b>.</li>
+        <li>Enter the <b>odometer</b> if the fleet wants it on their invoice.</li>
+        <li>Press <span class="ui">Charge</span>. The sale goes on the customer's account to be invoiced later.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="note warn"><h4>Credit limit exceeded</h4><p>If a sale would take the customer over their credit limit, FuelDesk stops it. A manager can choose <span class="ui">Manager override</span>, give a reason, and <span class="ui">Override &amp; charge</span>. Every override is recorded with the manager's name.</p></div>
+      <div class="note"><h4>Mistakes</h4><p>Open <span class="ui">Sales history</span>, find the receipt and choose <span class="ui">Void sale</span> with a reason. Only managers and owners can void.</p></div>
+      <div class="note"><h4>On a tablet or phone</h4><p>The ticket sits below the products. Tap <span class="ui">Go to ticket</span> at the bottom of the screen to jump to it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Shifts -->
+<section class="chapter" id="ch4">
+  <header class="ch-head"><div class="ch-num">4</div><div>
+    <h1>Running shifts</h1>
+    <p class="lead">A shift is how FuelDesk controls fuel and cash. The pump meters say how many litres left the tanks; litres times price is the money the shift must account for.</p>
+    <div class="who">Used by <span class="role">Cashier</span><span class="role">Manager</span><span class="role">Owner</span></div>
+  </div></header>
+
+  <div class="formula">Expected cash = fuel by meters + shop sales − card − mobile − credit<small>If the cash counted is different, the difference belongs to the person who held that nozzle or till.</small></div>
+
+  <h2>Opening a shift</h2>
+  <ol class="steps">
+    <li>Go to <b>Shifts</b> and press <span class="ui">Open shift</span>. The dashboard and the point of sale have the same button.</li>
+    <li>Check the <b>business date</b> and choose the shift: Morning 06:00 to 14:00, Evening 14:00 to 22:00 or Night 22:00 to 06:00.</li>
+    <li>Attendants are <b>filled in from the roster</b> for each nozzle. Change anyone who swapped.</li>
+    <li>Choose the <b>shop cashier</b> and enter the <b>opening cash float</b>.</li>
+    <li>Press <span class="ui">Open shift</span>. Opening meter readings are taken from the last closing readings, and prices lock.</li>
+  </ol>
+
+  <h2>Closing a shift in three steps</h2>
+  <figure class="short"><img src="img/close-meters.jpg" alt="Closing meter readings"><figcaption><b>4.1</b> Step 1, meter readings. Litres and the fuel amount are worked out for each nozzle as you type.</figcaption></figure>
+  <ol class="steps">
+    <li><b>Meter readings.</b> Enter the closing totaliser reading of every nozzle, and any test litres pumped back into the tank. Press <span class="ui">Next: cash count</span>.</li>
+    <li><b>Cash count.</b> For each person FuelDesk shows fuel, plus shop, minus non-cash, equals expected cash. Type what they handed in. <span class="ui">Count notes</span> opens a note and coin counter that adds it up for you; <span class="ui">Exact</span> copies the expected figure. Press <span class="ui">Next: review</span>.</li>
+    <li><b>Review and close.</b> Check expected against counted for each person, then press <span class="ui">Close shift</span>. Everyone on the shift is clocked out automatically.</li>
+  </ol>
+  <figure class="short"><img src="img/close-cash.jpg" alt="Cash count per employee"><figcaption><b>4.2</b> Step 2, cash count per employee.</figcaption></figure>
+
+  <h2>Approving a shift</h2>
+  <p>A closed shift waits for a manager. The dashboard shows it under <i>Needs attention</i> and the top bar says how many are waiting.</p>
+  <ol class="steps">
+    <li>Open the shift marked <b>Awaiting approval</b>.</li>
+    <li>Check the meter readings and each person's cash result.</li>
+    <li>Press <span class="ui">Approve shift</span> and confirm.</li>
+  </ol>
+  <div class="note"><h4>Small differences are normal</h4><p>A cash result within the <b>cash tolerance</b> (normally $20) is shown as a plain figure. Beyond it, the person is marked <b>Short</b> or <b>Excess</b> and the dashboard raises an alert. Approved shortages can be deducted in payroll, depending on the station's settings.</p></div>
+  <figure class="short"><img src="img/shift-approve.jpg" alt="A shift awaiting approval"><figcaption><b>4.3</b> The shift report. <span class="ui">Print report</span> gives a one-page summary for the file.</figcaption></figure>
+</section>
+
+<!-- 5 Tanks -->
+<section class="chapter" id="ch5">
+  <header class="ch-head"><div class="ch-num">5</div><div>
+    <h1>Tanks and fuel</h1>
+    <p class="lead">Fuel is the biggest asset on site and the easiest to lose, to leaks, theft, meter drift or short deliveries. A daily check of what should be in each tank against what is there finds a loss within a day.</p>
+    <div class="who">Used by <span class="role">Manager</span><span class="role">Cashier</span><span class="role">Owner</span></div>
+  </div></header>
+
+  <div class="formula">Book stock = opening dip + deliveries − meter sales<br>Variance = physical dip − book stock<small>A variance beyond the tolerance, normally 0.5% of sales, is flagged in red.</small></div>
+
+  <figure class="short"><img src="img/tanks.jpg" alt="Tanks and wet stock"><figcaption><b>5.1</b> Each tank as a gauge. The red mark is the reorder level; T4 has dropped below it.</figcaption></figure>
+
+  <h2>Recording a dip</h2>
+  <div class="cols">
+    <ol class="steps">
+      <li>Press <span class="ui">Record dip</span> and choose the tank.</li>
+      <li>Enter the <b>dip reading in millimetres</b> from the dipstick, and any <b>water</b> in millimetres.</li>
+      <li>FuelDesk turns millimetres into litres with the tank's calibration chart and shows the <b>difference against book stock</b>.</li>
+      <li>Press <span class="ui">Save dip</span>.</li>
+    </ol>
+    <div class="note"><h4>The 05:55 rule</h4><p>The dip taken just before the Morning shift is the closing stock for the previous day. That is why the reconciliation for 28 November uses the reading taken early on 29 November.</p></div>
+  </div>
+  <figure class="short"><img src="img/dip.jpg" alt="Record dip form"><figcaption><b>5.2</b> The dip form opens on the right, over the tank list.</figcaption></figure>
+
+  <h2>Receiving a delivery</h2>
+  <ol class="steps">
+    <li>Press <span class="ui">Receive fuel</span> and choose the tank.</li>
+    <li>Enter the <b>supplier</b>, <b>invoice number</b>, <b>tanker number</b>, <b>invoiced litres</b> and <b>cost per litre</b>.</li>
+    <li>Enter the <b>dip before</b> and <b>dip after</b>, and any litres sold from that tank while the tanker was unloading.</li>
+    <li>Watch <b>Received</b> and <b>Shortage vs invoice</b> update as you type. A large shortage shows a warning: raise it with the driver before they leave.</li>
+    <li>Press <span class="ui">Save delivery</span>. Stock goes up, a supplier bill is created and the average cost of the fuel is updated.</li>
+  </ol>
+
+  <h2>The daily reconciliation</h2>
+  <p>The <span class="ui">Reconciliation</span> tab shows, for any day and each tank: opening dip, deliveries, meter sales, book closing, physical dip and variance. Click a tank for its own page with the level, days of cover, every dip and delivery, and a chart of the last 30 days' variance.</p>
+  <figure class="short"><img src="img/tank-detail.jpg" alt="Tank detail"><figcaption><b>5.3</b> Tank detail: current level, average daily sales and how many days the fuel will last.</figcaption></figure>
+
+  <h2>Changing a pump price</h2>
+  <ol class="steps">
+    <li>Go to <b>Fuel pricing</b> and press <span class="ui">Change price</span> on the fuel.</li>
+    <li>Enter the <b>new price per litre</b>, when it is <b>effective from</b>, and the reason.</li>
+    <li>Press <span class="ui">Save price</span>. The new price applies from the next shift, so the open shift still settles at the price it started with.</li>
+  </ol>
+</section>
+
+<!-- 6 Customers -->
+<section class="chapter" id="ch6">
+  <header class="ch-head"><div class="ch-num">6</div><div>
+    <h1>Fleet customers and credit</h1>
+    <p class="lead">Taxi companies, delivery fleets and local firms buy fuel on account. They are good business and a cash-flow risk, so FuelDesk keeps limits, invoices and collections in one place.</p>
+    <div class="who">Used by <span class="role">Accountant</span><span class="role">Manager</span><span class="role">Owner</span> <span class="muted">Cashiers can view accounts.</span></div>
+  </div></header>
+
+  <figure class="short"><img src="img/customers.jpg" alt="Customers and credit"><figcaption><b>6.1</b> Every account with its limit, how much of it is used, and how old the balance is.</figcaption></figure>
+
+  <div class="cols">
+    <div class="keep">
+      <h3>Adding a customer</h3>
+      <ol class="steps">
+        <li>Press <span class="ui">New customer</span>.</li>
+        <li>Enter the name, type (company, individual or fleet), tax ID and address.</li>
+        <li>Set the <b>credit limit</b> and <b>payment terms</b> in days.</li>
+        <li>Add each <b>vehicle</b>: plate number, fuel type and an optional monthly limit.</li>
+      </ol>
+    </div>
+    <div class="keep">
+      <h3>Invoicing</h3>
+      <p><b>One customer:</b> open the customer, go to <span class="ui">Unbilled sales</span> and press <span class="ui">Create invoice</span>.</p>
+      <p><b>Everyone at month end:</b> on the customer list, press <span class="ui">Generate invoices</span>.</p>
+      <h3>Receiving a payment</h3>
+      <p>Open the customer, press <span class="ui">Receive payment</span>, enter the amount and method (bank transfer, cheque, cash or card) and press <span class="ui">Record payment</span>. The oldest invoices are paid off first.</p>
+    </div>
+  </div>
+  <figure class="short"><img src="img/customer.jpg" alt="Customer account"><figcaption><b>6.2</b> A customer's account: balance, available credit, ledger, invoices, unbilled sales and vehicles. <span class="ui">Statement</span> prints a statement of account.</figcaption></figure>
+</section>
+
+<!-- 7 Purchases and stock -->
+<section class="chapter" id="ch7">
+  <header class="ch-head"><div class="ch-num">7</div><div>
+    <h1>Buying and shop stock</h1>
+    <p class="lead">What the station ordered, what arrived, what it owes and to whom, plus the lubricants, car care and convenience items on the shop shelves.</p>
+    <div class="who">Used by <span class="role">Manager</span><span class="role">Accountant</span><span class="role">Owner</span></div>
+  </div></header>
+
+  <h2>Purchases</h2>
+  <table>
+    <thead><tr><th style="width:34mm">Tab</th><th>What to do there</th></tr></thead>
+    <tbody>
+      <tr><td>Purchase orders</td><td><span class="ui">New order</span>: choose the supplier and dates, add product lines with quantity and cost, and save as <i>Draft</i> or <i>Sent to supplier</i>. When the goods arrive, press <span class="ui">Receive goods</span>: stock goes up and a bill is created.</td></tr>
+      <tr><td>Fuel deliveries</td><td>Every tanker received. <span class="ui">Record delivery</span> opens the same form as on the Tanks screen.</td></tr>
+      <tr><td>Supplier bills</td><td>What is owed, with due dates and the balance left on each bill.</td></tr>
+      <tr><td>Payments</td><td><span class="ui">Pay supplier</span>: choose the supplier, amount and method, then <span class="ui">Record payment</span>.</td></tr>
+      <tr><td>Suppliers</td><td>Contacts, tax IDs, payment terms and opening balances.</td></tr>
+    </tbody>
+  </table>
+  <figure class="shorter"><img src="img/purchases.jpg" alt="Purchases"><figcaption><b>7.1</b> Purchases, with the total payable and any delivery shortages in the last 30 days.</figcaption></figure>
+
+  <h2>Shop inventory</h2>
+  <p>Each product shows stock on hand, its reorder level, average cost, price and margin. Items below their reorder level are flagged here and on the dashboard.</p>
+  <h3>Adjusting stock</h3>
+  <ol class="steps">
+    <li>Press <span class="ui">Adjust stock</span> and choose the product.</li>
+    <li>Choose the type: <b>Physical count</b> sets the quantity to what you counted; <b>Damaged / expired</b> removes stock; <b>Correction</b> adds or removes a few.</li>
+    <li>Enter the quantity and a reason, then press <span class="ui">Save adjustment</span>.</li>
+  </ol>
+  <figure class="shorter"><img src="img/inventory.jpg" alt="Shop inventory"><figcaption><b>7.2</b> Stock on hand. The <span class="ui">Movements</span> tab lists every stock in and out.</figcaption></figure>
+</section>
+
+<!-- 8 Team -->
+<section class="chapter" id="ch8">
+  <header class="ch-head"><div class="ch-num">8</div><div>
+    <h1>Your team</h1>
+    <p class="lead">Who works when, who turned up, who is away, and what each person sold. All of it links back to the shifts and nozzles they worked.</p>
+    <div class="who">Used by <span class="role">Manager</span><span class="role">Owner</span> <span class="muted">The accountant can view. Everyone uses the time clock.</span></div>
+  </div></header>
+
+  <h2>Employees</h2>
+  <p>The staff directory. Click a person for their profile: personal details, job and pay, documents with expiry dates, and tabs for daily timings, attendance, sales, leave, advances and payslips. <span class="ui">New employee</span> adds someone, including their pay and their time clock PIN.</p>
+  <figure class="shorter"><img src="img/profile.jpg" alt="Employee profile"><figcaption><b>8.1</b> An employee profile with today's status.</figcaption></figure>
+
+  <h2>Roster</h2>
+  <p>Plan who works which shift and post each day. The roster fills in the attendants when a shift is opened, and sets the start time used to measure lateness.</p>
+  <ol class="steps">
+    <li>Move between weeks with the arrows or <span class="ui">This week</span>.</li>
+    <li>Click a cell to set that person's shift and post for the day, or mark them off.</li>
+    <li>Press <span class="ui">Copy last week</span> to start from last week's plan, then make changes.</li>
+    <li>Cells outlined in red have a problem: a double booking, too little rest between shifts or too many hours in the week.</li>
+  </ol>
+  <figure class="short"><img src="img/roster.jpg" alt="Roster planner"><figcaption><b>8.2</b> The roster planner. The colour on each cell shows the shift.</figcaption></figure>
+
+  <h2>Time clock</h2>
+  <div class="cols">
+    <div>
+      <p>A full-screen kiosk for a tablet at the station. It does not need anyone signed in. Open it from the sign-in screen with <span class="ui">Staff time clock</span>.</p>
+      <ol class="steps">
+        <li>Type your own <b>4-digit PIN</b>.</li>
+        <li>Check your name, today's shift and your post.</li>
+        <li>Press <span class="ui">Clock in</span>, <span class="ui">Start break</span>, <span class="ui">End break</span> or <span class="ui">Clock out</span>.</li>
+      </ol>
+    </div>
+    <figure><img src="img/time-clock.jpg" alt="Time clock"><figcaption><b>8.3</b> After the PIN, the kiosk shows the person's shift and status.</figcaption></figure>
+  </div>
+
+  <h2>Attendance</h2>
+  <p><span class="ui">Today</span> shows who is on duty, late, not clocked in or on leave. <span class="ui">Monthly register</span> gives a code for every person and day. <span class="ui">Timesheets</span> compare scheduled times with actual punches.</p>
+  <div class="note"><h4>Fixing a missing clock-out</h4><p>Open the timesheet row, correct the time and enter a <b>reason for correction</b>, then <span class="ui">Save correction</span>. The reason is required and recorded. Lateness only counts after a grace period, normally 10 minutes.</p></div>
+  <figure class="short"><img src="img/attendance.jpg" alt="Attendance today"><figcaption><b>8.4</b> Attendance today.</figcaption></figure>
+
+  <h2>Leave</h2>
+  <p>Approve or reject requests under <span class="ui">Requests</span>; a rejection needs a reason. The <span class="ui">Calendar</span> shows who is away, <span class="ui">Balances</span> shows what each person has left, and <span class="ui">Holidays</span> lists public holidays. Standard entitlements: 21 days annual leave (carried forward), 10 sick, 6 casual, and unpaid leave.</p>
+
+  <h2>Staff sales</h2>
+  <p>Sales done by each employee, from their nozzle meter readings and POS receipts. Pick a period and the leaderboard ranks everyone by litres, sales, transactions, sales per hour, incentive earned and cash short or excess. Click a person for their daily trend.</p>
+  <figure class="shorter"><img src="img/staff-sales.jpg" alt="Staff sales performance"><figcaption><b>8.5</b> Staff sales. Incentives follow the station's rules, for example a bonus per litre above 1,500 litres a day.</figcaption></figure>
+</section>
+
+<!-- 9 Payroll -->
+<section class="chapter" id="ch9">
+  <header class="ch-head"><div class="ch-num">9</div><div>
+    <h1>Payroll</h1>
+    <p class="lead">Monthly pay built from the records the station already keeps: attendance, overtime, incentives, cash shortages, advances and loans. Nothing is typed in twice.</p>
+    <div class="who">Prepared by <span class="role">Manager</span><span class="role">Accountant</span> Approved and paid by <span class="role">Accountant</span><span class="role">Owner</span></div>
+  </div></header>
+
+  <h2>Running payroll</h2>
+  <ol class="steps">
+    <li>Go to <b>Payroll</b>, press <span class="ui">Run payroll</span>, choose the month and press <span class="ui">Build draft</span>.</li>
+    <li>FuelDesk works out a line for every employee:
+      <ul>
+        <li><b>Paid days</b>: present days, paid leave, holidays and weekly offs. Absent and unpaid days are loss of pay.</li>
+        <li><b>Overtime</b>: hours beyond the rostered shift, paid at 1.5 times the hourly rate.</li>
+        <li><b>Incentives</b> from the incentive rules.</li>
+        <li><b>Deductions</b>: advance recovery, loan instalments and the month's cash shortages (normally capped at 10% of gross pay).</li>
+      </ul>
+    </li>
+    <li>Check the <b>salary register</b>. Use <span class="ui">Adjust</span> to add other earnings or deductions, and <span class="ui">Recalculate</span> if records have changed.</li>
+    <li>Press <span class="ui">Approve payroll</span>. The figures are frozen.</li>
+    <li>Press <span class="ui">Mark as paid</span>, then <span class="ui">Pay now</span>. Advances and loans go down and salary payments appear in the cash book or bank.</li>
+    <li>Press <span class="ui">Print payslips</span> for everyone, or open one person's <span class="ui">Payslip</span>.</li>
+  </ol>
+  <figure class="short"><img src="img/payroll-run.jpg" alt="Payroll run"><figcaption><b>9.1</b> A payroll run with gross pay, overtime, incentives, deductions and net pay.</figcaption></figure>
+  <div class="note"><h4>Why two people</h4><p>The person who prepares payroll is not the person who releases the money. Managers can prepare; only the accountant or owner can approve and pay.</p></div>
+
+  <h2>Advances and loans</h2>
+  <ol class="steps">
+    <li>Go to <b>Advances &amp; loans</b> and press <span class="ui">Issue advance / loan</span>.</li>
+    <li>Choose the employee and the type. A <b>salary advance</b> is recovered in full from the next payroll; a <b>loan</b> is recovered in monthly instalments that you set.</li>
+    <li>Enter the amount, date and purpose, and press <span class="ui">Issue</span>.</li>
+  </ol>
+  <p>Recovery happens automatically in payroll. Staff can see what they owe in My HR.</p>
+</section>
+
+<!-- 10 Back office -->
+<section class="chapter" id="ch10">
+  <header class="ch-head"><div class="ch-num">10</div><div>
+    <h1>The back office</h1>
+    <p class="lead">Where the money went, where it is now, whether the month made a profit, and the daily lock that keeps agreed figures from changing.</p>
+    <div class="who">Used by <span class="role">Accountant</span><span class="role">Manager</span><span class="role">Owner</span></div>
+  </div></header>
+
+  <h2>Expenses</h2>
+  <p>Press <span class="ui">New expense</span>, choose the category, where it was <b>paid from</b> (cash, the shift till or the bank), the amount, a description and the receipt number. Rent, internet and security are recurring: <span class="ui">Post now</span> enters this month's amounts in one go.</p>
+
+  <h2>Cash and bank</h2>
+  <p>The <span class="ui">Cash book</span> lists money in and out of cash with a running balance. <span class="ui">Bank</span> does the same for the bank account. <span class="ui">Profit &amp; loss</span> shows net sales, cost of sales, gross profit, expenses and net profit.</p>
+  <p>Press <span class="ui">Bank transaction</span> to record a <b>cash deposit</b> (the daily banking), a <b>withdrawal</b>, a <b>card or mobile settlement</b> from the card company, or a <b>bank charge</b>.</p>
+  <figure class="shorter"><img src="img/cash-bank.jpg" alt="Cash and bank"><figcaption><b>10.1</b> Cash on hand and the bank balance right now.</figcaption></figure>
+
+  <h2>Closing the day</h2>
+  <figure class="short"><img src="img/day-close.jpg" alt="Day close"><figcaption><b>10.2</b> The closing checklist and day summary.</figcaption></figure>
+  <ol class="steps">
+    <li>Go to <b>Day close</b> and pick the business date, usually yesterday.</li>
+    <li>Work through the <b>checklist</b>: every shift closed and approved, every tank dipped, the cash deposit recorded.</li>
+    <li>Read the <b>day summary</b> (fuel sold, fuel and shop sales, non-cash, cash collected, cash short or excess) and the tank reconciliation.</li>
+    <li>Press <span class="ui">Close day</span> and confirm.</li>
+  </ol>
+  <div class="note warn"><h4>Closing is final</h4><p>Once a day is closed, every sale, dip, expense and timesheet dated that day or earlier becomes read-only, everywhere in FuelDesk. Check the figures first.</p></div>
+
+  <h2>Reports</h2>
+  <p>Twenty-seven reports, each with a summary, a chart where it helps, the full table, <span class="ui">CSV</span> for Excel and <span class="ui">Print</span>. Pick a report on the left and set its date, month or date range.</p>
+  <table class="keep">
+    <thead><tr><th style="width:34mm">Group</th><th>Reports</th></tr></thead>
+    <tbody>
+      <tr><td>Operations</td><td>Daily sales report (DSR), shift report, sales by product, by payment method and by hour, tank reconciliation, fuel deliveries, price change history</td></tr>
+      <tr><td>HR</td><td>Roster, daily timesheet, attendance register, late and overtime, leave, staff sales performance, incentives, salary register, advances and loans, document expiry</td></tr>
+      <tr><td>Inventory</td><td>Stock valuation, stock movements</td></tr>
+      <tr><td>Money owed</td><td>Customer ageing, customer statement summary, supplier outstanding</td></tr>
+      <tr><td>Finance</td><td>Expense report, cash book, profit and loss, audit log</td></tr>
+    </tbody>
+  </table>
+  <figure class="shorter"><img src="img/reports.jpg" alt="Daily sales report"><figcaption><b>10.3</b> The daily sales report: per fuel, opening dip, deliveries, meter sales, book against physical stock, and amounts.</figcaption></figure>
+</section>
+
+<!-- 11 My HR -->
+<section class="chapter" id="ch11">
+  <header class="ch-head"><div class="ch-num">11</div><div>
+    <h1>My HR</h1>
+    <p class="lead">Every employee can see their own hours, sales, leave and pay without asking the office. Staff sign in straight to this screen and see nothing else.</p>
+    <div class="who">Used by <span class="role">Everyone</span></div>
+  </div></header>
+
+  <figure class="short"><img src="img/my-hr.jpg" alt="My HR"><figcaption><b>11.1</b> My HR overview: this month's hours and overtime, sales, incentive, leave balance and the roster for this week and next.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:34mm">Tab</th><th>What you see</th></tr></thead>
+    <tbody>
+      <tr><td>Overview</td><td>Hours and overtime this month, sales today and this month, incentive earned, leave left, and your roster for this week and next.</td></tr>
+      <tr><td>My timesheet</td><td>Every day's clock-in, breaks, clock-out, lateness and overtime.</td></tr>
+      <tr><td>My sales</td><td>Your sales day by day, and any cash short or excess.</td></tr>
+      <tr><td>Leave</td><td>Your balances and requests. Press <span class="ui">Request leave</span>, choose the type and dates (half days allowed), add a reason and press <span class="ui">Submit request</span>.</td></tr>
+      <tr><td>Advances</td><td>What you were given and what has been taken back through payroll.</td></tr>
+      <tr><td>Payslips</td><td>Every payslip, ready to view and print.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><h4>Something missing?</h4><p>If My HR says <i>No employee record linked</i>, ask the owner to link your user to your employee record in Settings.</p></div>
+</section>
+
+<!-- 12 Setup -->
+<section class="chapter" id="ch12">
+  <header class="ch-head"><div class="ch-num">12</div><div>
+    <h1>Setting up the station</h1>
+    <p class="lead">The master data and rules every other screen depends on. Set them once, correctly, and prices, alerts, nozzle mapping, leave and incentives all follow.</p>
+    <div class="who">Station setup: <span class="role">Owner</span><span class="role">Manager</span> Settings and audit log: <span class="role">Owner</span></div>
+  </div></header>
+
+  <h2>Station setup</h2>
+  <table>
+    <thead><tr><th style="width:34mm">Tab</th><th>What you set</th></tr></thead>
+    <tbody>
+      <tr><td>Products</td><td>Fuels, lubricants and shop items: category, unit, fuel colour, price including tax, cost, tax rate and reorder level.</td></tr>
+      <tr><td>Tanks</td><td>Code, fuel, capacity, diameter, low-level alert and safe fill. The calibration chart from millimetres to litres is generated for you.</td></tr>
+      <tr><td>Dispensers and nozzles</td><td>Each nozzle's dispenser, number, the tank it draws from and its current totaliser reading.</td></tr>
+      <tr><td>Payment methods</td><td>The names shown at the till.</td></tr>
+      <tr><td>Expense categories</td><td>Names, and which are recurring with a monthly amount.</td></tr>
+      <tr><td>Leave types and holidays</td><td>Days per year, paid or unpaid, carry forward, and public holiday dates.</td></tr>
+      <tr><td>Incentive rules</td><td>A rate per litre above a daily threshold, a percentage of shop sales, or a fixed bonus on a monthly target, and who each rule applies to.</td></tr>
+    </tbody>
+  </table>
+  <figure class="shorter"><img src="img/setup.jpg" alt="Station setup"><figcaption><b>12.1</b> Station setup. Click a row to edit it; deactivate items instead of deleting them.</figcaption></figure>
+
+  <h2>Settings</h2>
+  <table>
+    <thead><tr><th style="width:34mm">Tab</th><th>Main settings</th></tr></thead>
+    <tbody>
+      <tr><td>General</td><td>Station name, address and tax ID; currency and volume unit; wet-stock tolerance (0.5%); <b>cash variance tolerance</b> ($20); low-tank alert (25%); whether going over a credit limit <b>blocks</b> the sale or only <b>warns</b>; opening cash balance; theme.</td></tr>
+      <tr><td>Shift templates</td><td>Name, start, end and break for each shift.</td></tr>
+      <tr><td>HR &amp; payroll</td><td>Late grace (10 minutes), overtime multiplier (1.5), maximum weekly hours (48), minimum rest between shifts (8 hours), working days per month (26), payroll due day (5th), and how cash shortages are deducted.</td></tr>
+      <tr><td>Users &amp; roles</td><td>Each user's name, job title, role, PIN and linked employee.</td></tr>
+      <tr><td>Data</td><td><span class="ui">Export backup</span>, <span class="ui">Import backup</span> and <span class="ui">Reset demo data</span>.</td></tr>
+    </tbody>
+  </table>
+  <div class="note warn"><h4>Keep a backup</h4><p>FuelDesk keeps its data in this browser on this computer. Clearing the browser's data, or opening FuelDesk in another browser, starts from empty. Use <span class="ui">Export backup</span> regularly and keep the file somewhere safe.</p></div>
+
+  <h2>Audit log</h2>
+  <p>Every change to sales, shifts, stock, money and staff records is logged: who, when, which area and which record. Filter by user, area or action, and press <span class="ui">Export CSV</span> for an outside auditor.</p>
+</section>
+
+<!-- A Help -->
+<section class="chapter" id="help">
+  <header class="ch-head"><div class="ch-num">A</div><div>
+    <h1>When something looks wrong</h1>
+    <p class="lead">Most surprises in FuelDesk are a rule doing its job. Here is what each one means and what to do.</p>
+  </div></header>
+  <table>
+    <thead><tr><th style="width:62mm">What you see</th><th>Why, and what to do</th></tr></thead>
+    <tbody>
+      <tr><td>The point of sale says <i>No open shift</i></td><td>Sales must settle against a shift. Press <span class="ui">Open shift</span>, or ask a manager to.</td></tr>
+      <tr><td>A fleet sale was stopped</td><td>The customer is over their credit limit. A manager can override with a reason, the customer can pay first, or the owner can switch the rule to <i>warn only</i>.</td></tr>
+      <tr><td>I can't edit a sale, dip or expense</td><td>Its date is on or before a closed day, so it is locked on purpose.</td></tr>
+      <tr><td>A menu item is missing</td><td>Your role doesn't include it. Typing its address sends you back to your home screen.</td></tr>
+      <tr><td>A shift is a few dollars short but not marked <i>Short</i></td><td>It is within the cash tolerance, normally $20. The owner can change it in Settings.</td></tr>
+      <tr><td>Today's sales on the dashboard differ from the shift report</td><td>While a shift is open, fuel figures are estimates from POS receipts. After closing they come from the meters, which are the final word.</td></tr>
+      <tr><td>My HR says <i>No employee record linked</i></td><td>The owner links your user to your employee record in Settings, Users &amp; roles.</td></tr>
+      <tr><td>A tank shows a large variance</td><td>Check the dip was read correctly and entered in millimetres, check for unrecorded deliveries or test litres, then look for leaks or meter drift.</td></tr>
+      <tr><td>My data has disappeared</td><td>You are probably in another browser or a private window. Data lives in one browser; restore from your last backup in Settings, Data.</td></tr>
+      <tr><td>The demo dates look old</td><td>The demo history is created on the day it is first opened. <span class="ui">Reset demo data</span> in Settings moves it to today.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- B Glossary -->
+<section class="chapter" id="words">
+  <header class="ch-head"><div class="ch-num">B</div><div>
+    <h1>Words you will see</h1>
+  </div></header>
+  <table>
+    <tbody>
+      <tr><td style="width:40mm">Book stock</td><td>What should be in a tank: opening dip plus deliveries minus meter sales.</td></tr>
+      <tr><td>Calibration chart</td><td>The table that turns a dip depth in millimetres into litres for one tank.</td></tr>
+      <tr><td>Day close</td><td>Locking a business day so its records can no longer change.</td></tr>
+      <tr><td>Dip</td><td>Measuring the depth of fuel in a tank with a dipstick.</td></tr>
+      <tr><td>DSR</td><td>Daily sales report, the standard one-page summary of a fuel station's day.</td></tr>
+      <tr><td>Expected cash</td><td>What the drawer should hold: fuel by meters plus shop sales minus card, mobile and credit.</td></tr>
+      <tr><td>Float</td><td>Cash put in the till at the start of a shift for giving change.</td></tr>
+      <tr><td>Loss of pay</td><td>Unpaid absent days taken off a salary.</td></tr>
+      <tr><td>Meter, totaliser</td><td>The running litre counter on each nozzle. Closing minus opening is the litres sold.</td></tr>
+      <tr><td>Nozzle</td><td>One hose on a dispenser. Each nozzle draws from one tank.</td></tr>
+      <tr><td>Override</td><td>A manager allowing something the rules would stop, with a reason that is recorded.</td></tr>
+      <tr><td>Short, excess</td><td>Counted cash minus expected cash, for one person on one shift.</td></tr>
+      <tr><td>Shortage</td><td>On a delivery: litres invoiced minus litres actually received.</td></tr>
+      <tr><td>Ullage</td><td>The empty space left in a tank, up to its safe fill level.</td></tr>
+      <tr><td>Variance</td><td>Physical dip minus book stock. Small is normal; large needs investigating.</td></tr>
+      <tr><td>Weighted average cost</td><td>The average buying price of stock on hand, used for stock value and margin.</td></tr>
+      <tr><td>Wet stock</td><td>Fuel held in the tanks.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Back page -->
+<div class="sheet back">
+  <h1>Quick reference</h1>
+  <p class="lead">Keep this page by the till.</p>
+  <div class="ref">
+    <section>
+      <h3>Sign in</h3>
+      <table><tbody>
+        <tr><td>Alex Morgan</td><td>Owner</td><td>1111</td></tr>
+        <tr><td>Daniel Brooks</td><td>Manager</td><td>2222</td></tr>
+        <tr><td>Sofia Alvarez</td><td>Cashier</td><td>3333</td></tr>
+        <tr><td>Priya Nair</td><td>Accountant</td><td>4444</td></tr>
+        <tr><td>James Carter</td><td>Staff</td><td>5555</td></tr>
+      </tbody></table>
+      <p class="muted" style="margin:2mm 0 0;font-size:8.4pt">Time clock PINs in the demo: the last two digits of the employee code, twice. EMP-007 uses 0707.</p>
+    </section>
+    <section>
+      <h3>Keyboard</h3>
+      <table><tbody>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Search anything</td></tr>
+        <tr><td><kbd>F2</kbd></td><td>Point of sale</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>Next field</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Open the selected row</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Close a panel or dialog</td></tr>
+      </tbody></table>
+    </section>
+    <section>
+      <h3>Every day</h3>
+      <ol>
+        <li>05:55 dip every tank</li>
+        <li>06:00 open Morning shift, staff clock in</li>
+        <li>14:00 close Morning, open Evening</li>
+        <li>22:00 close Evening, open Night</li>
+        <li>Morning after: approve the night shift</li>
+        <li>Bank the cash, then close yesterday</li>
+      </ol>
+    </section>
+    <section>
+      <h3>Every month</h3>
+      <ol>
+        <li>Post recurring expenses</li>
+        <li>Generate fleet invoices</li>
+        <li>Fix missing clock-outs, settle pending leave</li>
+        <li>Run, approve and pay payroll by the 5th</li>
+        <li>Export a backup</li>
+      </ol>
+    </section>
+  </div>
+  <div class="back-foot"><span>FuelDesk user manual, edition 1</span><span>December 2026</span></div>
+</div>
+
+</body>
+</html>

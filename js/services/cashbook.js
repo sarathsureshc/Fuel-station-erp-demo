@@ -12,14 +12,14 @@ const catName = (id) => name('expenseCategories', id);
 function payrollPayments(mode) {
   return db.all('payrollRuns').flatMap((run) => (run.lines || [])
     .filter((l) => l.paidAt && (l.payMode || 'cash') === mode)
-    .map((l) => ({ date: dateOf(l.paidAt), type: 'Payroll', ref: `${run.month} · ${employeeName(l.employeeId)}`, amount: l.net })));
+    .map((l) => ({ date: dateOf(l.paidAt), type: 'Payroll', ref: `${run.month}, ${employeeName(l.employeeId)}`, amount: l.net })));
 }
 
 export function cashEntries() {
   const rows = [
-    ...db.filter('shifts', (s) => s.status !== 'open').map((s) => ({ date: s.date, type: 'Shift cash', ref: `${s.number} · ${s.template}`, in: sumBy(s.settlements || [], (x) => x.counted), out: 0, link: `/shifts/${s.id}` })),
+    ...db.filter('shifts', (s) => s.status !== 'open').map((s) => ({ date: s.date, type: 'Shift cash', ref: `${s.number}, ${s.template}`, in: sumBy(s.settlements || [], (x) => x.counted), out: 0, link: `/shifts/${s.id}` })),
     ...db.filter('customerPayments', (p) => p.method === 'cash').map((p) => ({ date: p.date, type: 'Customer receipt', ref: customerName(p.customerId), in: p.amount, out: 0 })),
-    ...db.filter('expenses', (e) => e.paidFrom === 'cash' || e.paidFrom === 'till').map((e) => ({ date: e.date, type: 'Expense', ref: `${catName(e.categoryId)} · ${e.note || ''}`, in: 0, out: e.amount })),
+    ...db.filter('expenses', (e) => e.paidFrom === 'cash' || e.paidFrom === 'till').map((e) => ({ date: e.date, type: 'Expense', ref: `${catName(e.categoryId)}, ${e.note || ''}`, in: 0, out: e.amount })),
     ...db.filter('supplierPayments', (p) => p.method === 'cash').map((p) => ({ date: p.date, type: 'Supplier payment', ref: supplierName(p.supplierId), in: 0, out: p.amount })),
     ...payrollPayments('cash').map((p) => ({ ...p, in: 0, out: p.amount })),
     ...db.all('advances').map((a) => ({ date: a.date, type: a.type === 'loan' ? 'Staff loan' : 'Salary advance', ref: employeeName(a.employeeId), in: 0, out: a.amount })),
@@ -34,9 +34,9 @@ export function bankEntries() {
   const txIn = { deposit: 'Cash deposit', settlement: 'Card / mobile settlement', withdrawal: null, charge: null };
   const rows = [
     ...db.all('bankTxns').map((t) => ({ date: t.date, type: txIn[t.type] || (t.type === 'charge' ? 'Bank charges' : 'Withdrawal'), ref: t.ref, in: txIn[t.type] ? t.amount : 0, out: txIn[t.type] ? 0 : t.amount })),
-    ...db.filter('customerPayments', (p) => p.method !== 'cash').map((p) => ({ date: p.date, type: 'Customer receipt', ref: `${customerName(p.customerId)} · ${p.method}`, in: p.amount, out: 0 })),
-    ...db.filter('supplierPayments', (p) => p.method !== 'cash').map((p) => ({ date: p.date, type: 'Supplier payment', ref: `${supplierName(p.supplierId)} · ${p.ref || ''}`, in: 0, out: p.amount })),
-    ...db.filter('expenses', (e) => e.paidFrom === 'bank').map((e) => ({ date: e.date, type: 'Expense', ref: `${catName(e.categoryId)} · ${e.note || ''}`, in: 0, out: e.amount })),
+    ...db.filter('customerPayments', (p) => p.method !== 'cash').map((p) => ({ date: p.date, type: 'Customer receipt', ref: `${customerName(p.customerId)}, ${p.method}`, in: p.amount, out: 0 })),
+    ...db.filter('supplierPayments', (p) => p.method !== 'cash').map((p) => ({ date: p.date, type: 'Supplier payment', ref: `${supplierName(p.supplierId)}, ${p.ref || ''}`, in: 0, out: p.amount })),
+    ...db.filter('expenses', (e) => e.paidFrom === 'bank').map((e) => ({ date: e.date, type: 'Expense', ref: `${catName(e.categoryId)}, ${e.note || ''}`, in: 0, out: e.amount })),
     ...payrollPayments('bank').map((p) => ({ ...p, in: 0, out: p.amount })),
   ];
   return { opening, rows: rows.sort((a, b) => a.date.localeCompare(b.date)) };

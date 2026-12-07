@@ -12,16 +12,16 @@ import { today } from '../../core/time.js';
 
 function lineEditor(lines, onChange) {
   const body = h('tbody');
-  const totalEl = h('div', { class: 'big-total', style: { fontSize: '22px' } });
+  const totalEl = h('div', { class: 'big-total sm' });
   const products = shopProducts();
   const draw = () => {
     body.replaceChildren(...lines.map((l, i) => h('tr',
       h('td', h('select', { class: 'select', 'aria-label': 'Product', onChange: (e) => { l.productId = e.target.value; l.cost = db.get('products', l.productId)?.cost || 0; draw(); } },
         products.map((p) => h('option', { value: p.id, selected: p.id === l.productId }, `${p.name} (stock ${p.stockQty})`)))),
-      h('td', { style: { width: '90px' } }, h('input', { class: 'input num', type: 'number', min: 1, value: l.qty, 'aria-label': 'Quantity', onInput: (e) => { l.qty = Number(e.target.value); paint(); } })),
-      h('td', { style: { width: '110px' } }, h('input', { class: 'input num', type: 'number', step: '0.01', min: 0, value: l.cost, 'aria-label': 'Unit cost', onInput: (e) => { l.cost = Number(e.target.value); paint(); } })),
-      h('td', { class: 'num', style: { width: '100px' } }, money(l.qty * l.cost)),
-      h('td', { style: { width: '40px' } }, button({ icon: 'trash', variant: 'ghost', size: 'sm', title: 'Remove line', onClick: () => { lines.splice(i, 1); draw(); } })))));
+      h('td', { class: 'w-sm' }, h('input', { class: 'input num', type: 'number', min: 1, value: l.qty, 'aria-label': 'Quantity', onInput: (e) => { l.qty = Number(e.target.value); paint(); } })),
+      h('td', { class: 'w-md' }, h('input', { class: 'input num', type: 'number', step: '0.01', min: 0, value: l.cost, 'aria-label': 'Unit cost', onInput: (e) => { l.cost = Number(e.target.value); paint(); } })),
+      h('td', { class: 'num w-md' }, money(l.qty * l.cost)),
+      h('td', { class: 'w-icon' }, button({ icon: 'trash', variant: 'ghost', size: 'sm', title: 'Remove line', onClick: () => { lines.splice(i, 1); draw(); } })))));
     paint();
   };
   const paint = () => {
@@ -37,7 +37,7 @@ function lineEditor(lines, onChange) {
   draw();
   return h('div', { class: 'stack tight' },
     h('table', { class: 'line-editor' }, h('thead', h('tr', h('th', 'Product'), h('th', { class: 'num' }, 'Qty'), h('th', { class: 'num' }, 'Unit cost'), h('th', { class: 'num' }, 'Line total'), h('th', ''))), body),
-    h('div', { class: 'row between' }, button({ label: 'Add line', icon: 'plus', size: 'sm', onClick: add }), h('div', { style: { textAlign: 'right' } }, h('div', { class: 'xs muted' }, 'Order total'), totalEl)));
+    h('div', { class: 'row between' }, button({ label: 'Add line', icon: 'plus', size: 'sm', onClick: add }), h('div', { class: 'text-right' }, h('div', { class: 'xs muted' }, 'Order total'), totalEl)));
 }
 
 export function openPODrawer(onSaved) {
@@ -73,7 +73,7 @@ export function openPODrawer(onSaved) {
 
 export function openPOView(po, actions = []) {
   const d = openDrawer({
-    title: po.number, sub: `${supplierName(po.supplierId)} · ${date(po.date)}`, wide: true,
+    title: po.number, sub: `${supplierName(po.supplierId)}, ${date(po.date)}`, wide: true,
     body: h('div', { class: 'stack' },
       statList([{ label: 'Status', value: statusBadge(po.status) }, { label: 'Expected', value: date(po.expectedDate) }, po.receivedAt && { label: 'Received', value: date(po.receivedAt) }, { label: 'Total', value: money(poTotal(po)), total: true }]),
       h('table', { class: 'table' }, h('thead', h('tr', h('th', 'Product'), h('th', { class: 'num' }, 'Ordered'), h('th', { class: 'num' }, 'Received'), h('th', { class: 'num' }, 'Cost'), h('th', { class: 'num' }, 'Total'))),

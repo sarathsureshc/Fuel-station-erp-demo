@@ -1,7 +1,7 @@
 // Customer-area resource configs and drawers shared by the list and detail pages.
 import { h } from '../../core/dom.js';
 import { db } from '../../core/db.js';
-import { defineResource } from '../../components/resource.js';
+import { defineResource } from '../shared/resource.js';
 import { form } from '../../components/form.js';
 import { openDrawer, toast } from '../../components/overlay.js';
 import { button, statList } from '../../components/ui.js';

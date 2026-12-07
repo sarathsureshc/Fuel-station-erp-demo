@@ -65,7 +65,7 @@ export function recordReceipt({ tankId, supplierId, invoiceNo, tankerNo, invoice
   const supplier = db.get('suppliers', supplierId);
   db.insert('supplierBills', {
     number: db.nextNumber('BILL'), supplierId, date: rec.date, dueDate: addDays(rec.date, supplier?.termsDays || 7),
-    amount: round2(invoicedLitres * costPerLitre), ref: `${rec.number} · Inv ${invoiceNo}`,
+    amount: round2(invoicedLitres * costPerLitre), ref: `${rec.number}, Inv ${invoiceNo}`,
   });
   return rec;
 }

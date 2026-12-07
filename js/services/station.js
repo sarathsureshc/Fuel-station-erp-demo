@@ -11,7 +11,7 @@ export const productOfNozzle = (nozzle) => db.get('products', tankOf(nozzle)?.pr
 
 export function nozzleLabel(nozzle) {
   const d = db.get('dispensers', nozzle.dispenserId);
-  return `${d?.code || 'D?'} · N${nozzle.number}`;
+  return `${d?.code || 'D?'}-N${nozzle.number}`;
 }
 
 // Price effective at a moment (latest price whose effectiveFrom <= at).
@@ -23,7 +23,8 @@ export function priceAt(productId, at = new Date().toISOString()) {
 
 export const employeeName = (id) => db.get('employees', id)?.name || '—';
 export const userName = (id) => db.get('users', id)?.name || 'System';
-export const productName = (id) => db.get('products', id)?.name || '—';
+export const productById = (id) => db.get('products', id);
+export const productName = (id) => productById(id)?.name || '—';
 export const customerName = (id) => db.get('customers', id)?.name || '—';
 export const supplierName = (id) => db.get('suppliers', id)?.name || '—';
 export const activeEmployees = () => db.filter('employees', (e) => e.status !== 'resigned');

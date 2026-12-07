@@ -66,27 +66,27 @@ export function render(el, { id }) {
   const totalVar = sum(recon, (r) => r.variance || 0);
   el.append(
     pageHeader({
-      crumbs: h('a', { href: '#/tanks' }, '← Tanks'), title: `Tank ${tank.code} · ${productName(tank.productId)}`,
-      desc: `${litres(tank.capacity)} horizontal cylinder · ${tank.diameterMm || '—'} mm diameter`,
+      crumbs: h('a', { href: '#/tanks' }, '← Tanks'), title: `Tank ${tank.code}, ${productName(tank.productId)}`,
+      desc: `${litres(tank.capacity)} horizontal cylinder, ${tank.diameterMm || '—'} mm diameter`,
       actions: [
         can('tanks.dip') && button({ label: 'Record dip', icon: 'droplet', onClick: () => openDipDrawer(refresh, tank.id) }),
         can('tanks.receive') && button({ label: 'Receive fuel', icon: 'truck', variant: 'primary', onClick: () => openReceiptDrawer(refresh, tank.id) }),
       ],
     }),
     h('div', { class: 'grid c2' },
-      card({ title: 'Current level', body: h('div', { class: 'row wrap', style: { gap: '24px', alignItems: 'flex-start' } },
-        tankGauge({ tank, stock }),
+      card({ title: 'Current level', body: h('div', { class: 'row wrap gap-6 items-start' },
+        tankGauge({ tank, product: db.get('products', tank.productId), stock }),
         h('div', { class: 'grow' }, statList([
           { label: 'Book stock', value: litres(stock), total: true },
           { label: 'Ullage to safe fill', value: litres(tank.capacity * (tank.safeFillPct / 100) - stock) },
           { label: 'Avg daily sales (7d)', value: litres(avgDailySales(tank.id)) },
           { label: 'Days of cover', value: cover === null ? '—' : cover.toFixed(1), tone: cover !== null && cover < 2 ? 'neg' : '' },
-          { label: 'Last dip', value: dip ? `${litres(dip.litres)} · ${dateTime(dip.at)}` : '—' },
-          { label: 'Last delivery', value: lastRec ? `${litres(lastRec.receivedLitres)} · ${fmtDate(lastRec.date)}` : '—' },
+          { label: 'Last dip', value: dip ? `${litres(dip.litres)}, ${dateTime(dip.at)}` : '—' },
+          { label: 'Last delivery', value: lastRec ? `${litres(lastRec.receivedLitres)}, ${fmtDate(lastRec.date)}` : '—' },
           { label: '30-day net variance', value: litres(totalVar), tone: totalVar < 0 ? 'neg' : 'pos' },
         ]))) }),
-      card({ title: 'Daily variance — last 30 days', sub: `Shaded band = ±${tol}% tolerance · red bars need investigation`, body: varianceChart(recon.map((r) => ({ date: r.date, pct: r.pct })), tol) })),
-    card({ flush: true, body: [h('div', { style: { padding: '0 16px' } }, tabHost), body] }),
+      card({ title: 'Daily variance — last 30 days', sub: `Shaded band = ±${tol}% tolerance, red bars need investigation`, body: varianceChart(recon.map((r) => ({ date: r.date, pct: r.pct })), tol) })),
+    card({ flush: true, body: [h('div', { class: 'px-4' }, tabHost), body] }),
   );
   draw();
 }
